@@ -1,0 +1,9 @@
+# Private Tagebuchdaten und lokale Sicherungen nicht veröffentlichen.
+*.fitbackup
+*.fitbackup.*
+*.pem
+*.key
+.env
+.env.*
+node_modules/
+qa-local/
