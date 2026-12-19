@@ -52,3 +52,16 @@ Persönliche Gesundheitsdaten, Fotos, Sicherungsdateien und Zugangsdaten gehöre
 
 Die gemeinsame HTML-App wird um die für die Handy-Installation und Offline-Nutzung nötigen Dateien ergänzt. Ein Test im Browser ersetzt keinen Test auf einem echten iPhone. Die Withings-Anbindung ist vorerst zurückgestellt.
 
+
+
+## Version 0.3 – Testphase und Tracking ab 1. Jänner 2027
+
+Das persönliche Tagebuch enthält einen getrennten, ebenfalls verschlüsselten Testbereich. Vor dem 1. Jänner 2027 startet die App nach dem Entsperren dort. Ab diesem Datum öffnet sie standardmäßig das reguläre Tracking; maßgeblich ist Europe/Vienna. Der Wechsel wird beim nächsten Öffnen/Entsperren oder bei laufender App ohne offenen Entwurf erkannt. Ein offener Testentwurf bleibt ein Testeintrag. Über die Bereichsschaltfläche kann man jederzeit bewusst wechseln.
+
+Testmahlzeiten, Fotos, Vorlagen, Notizen, Korrekturstände, Gewichte und Tagesbestätigungen werden von regulären Auswertungen getrennt. Profil und Ziele gelten gemeinsam. Im Fotoablauf kann ein Testfoto auch ohne Nährwertauswertung gespeichert werden; unbekannte Werte werden nicht als null Kalorien behandelt.
+
+**Testdaten löschen** zeigt zuerst den Umfang und verlangt eine Bestätigung. Dabei wird nur der Testbereich auf diesem Gerät geleert. Reguläre Daten, Profil, Ziele und Passwort bleiben erhalten. Die Testdaten werden am Startdatum nicht ungefragt gelöscht. Kopien in exportierten Sicherungen, der Fotos-App oder externen Chats sind separat zu entfernen.
+
+Bereits vorhandene Einträge vor dem Startdatum bleiben bei der Aktualisierung erhalten und werden aus der regulären Ansicht ausgeschlossen. Über **Frühere Einträge prüfen** kann man sie nach Vorschau ausdrücklich in den Testbereich verschieben und dort gesammelt löschen. Reguläre Einträge ab dem Startdatum bleiben erhalten.
+
+Sicherungen enthalten beide Bereiche. Bisherige Daten und Sicherungen aus Version 0.2 lassen sich öffnen. Die innere Datenversion wird auf v2 aktualisiert, damit ältere App-Versionen die neuen Testdaten nicht versehentlich überschreiben. Verwende die aktuelle App auf beiden Geräten. Der Browser-Speicherschlüssel und das Passwort bleiben erhalten.
