@@ -1,5 +1,33 @@
 # FiTTool
 
+## Version 0.4 – Essen, Etikett oder Text
+
+Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erfasste Kalorien, Rest beziehungsweise Überschreitung und Makronährstoffe. Die neue Timeline ordnet nach Essenszeit; alternativ lassen sich Einträge nach Frühstück, Mittagessen, Abendessen, Snack und Getränk gruppieren oder filtern. Die Angaben sind dein Ernährungstagebuch, keine Messung deines Energieverbrauchs.
+
+### Drei Erfassungswege
+
+1. **Essen fotografieren:** Kamera oder Mediathek auswählen. Die externe Fotoanalyse erfolgt weiterhin bewusst und manuell über den vorbereiteten ChatGPT-Text. Ergebnisse werden geprüft übernommen. Ein Foto kann auch zunächst als offener Eintrag gespeichert und später ausgewertet werden.
+2. **Nährwerttabelle:** Etikettfoto hinzufügen, die Werte je 100 g, 100 ml oder bekannter Herstellerportion eintragen und die verzehrte Menge angeben. Alternativ kopierten Etiketttext übernehmen, beispielsweise über Live Text auf dem iPhone. Die App liest diesen eingefügten Text lokal; eine automatische OCR des Bildes in der App ist nicht enthalten. Mehrdeutige Tabellen erfordern eine manuelle Prüfung. Originalwerte bleiben für spätere Mengenänderungen erhalten.
+3. **Schriftlich:** Zum Beispiel „150 g Joghurt, 40 g Haferflocken und eine Banane“. Vorschläge entstehen lokal aus dem kleinen Offlinekatalog und deinen gespeicherten Produkten. Mengen, Zuordnung und unbekannte Werte werden vor dem Speichern geprüft. Eigene Produkte sind bei der Etiketterfassung wiederverwendbar.
+
+**Woche** zeigt Montag bis Sonntag mit Tageskarten und einem Diagramm nach Mahlzeiten. Fehlende, unvollständige und zukünftige Tage bleiben erkennbar. Durchschnittswerte verwenden bestätigte Tage mit vollständigen Kalorien; jeder weitere Nährstoff erhält seine eigene Datengrundlage. Tage vor dem Trackingstart und zukünftige Tage fließen nicht in die Durchschnittswerte ein.
+
+### Datenerhalt und Aktualisierung
+
+Der getrennte Testbereich und der Trackingstart **1. Jänner 2027** bleiben erhalten. Die innere Datenversion wird auf v3 aktualisiert. Vorhandene v1-/v2-Daten und verschlüsselte Sicherungen werden gelesen; die Verschlüsselung, das Passwort und der Browser-Speicherschlüssel bleiben gleich. Alte App-Versionen verweigern v3-Daten, statt neue Felder unbemerkt zu verwerfen. Verwende deshalb auf beiden Geräten die aktuelle Version.
+
+Das persönliche Kalorienziel wird bei der einmaligen Migration auf 2.000 kcal mit Gültigkeit ab 20. Dezember 2026 gesetzt. Ein früherer undatierter Zielwert bleibt als Referenz erhalten, ohne ihm erfundene historische Gültigkeitsdaten zuzuweisen. Weitere Zieländerungen werden mit einem Gültigkeitsdatum gespeichert.
+
+Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.4**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
+
+### Entwicklung und Prüfung
+
+Die nachvollziehbaren Quellen stehen unter `development/`; die veröffentlichte Anwendung bleibt die statische `index.html` im Hauptverzeichnis. Im Repository-Hauptverzeichnis lässt sich die Datei mit `python3 development/build.py index.html` neu erzeugen. Die funktionalen Prüfungen laufen mit `node --test development/tests/*.test.cjs`. Die Datei `qa-responsive.html` bietet feste Browserbreiten für die Darstellungsprüfung; sie ersetzt keinen Kameratest auf einem echten iPhone.
+
+Die Anwendung enthält keine kostenpflichtige API und sendet weder Foto noch Tagebuch automatisch an einen Auswertungsdienst. Für die freiwillige ChatGPT-Auswertung gelten die Bedingungen und Nutzungsgrenzen des vorhandenen Zugangs. Withings und automatischer Geräteabgleich bleiben offen.
+
+Offizielle Hilfe für kopierten Etiketttext: [Apple Live Text](https://support.apple.com/de-at/120004).
+
 Dein privates Ernährungs- und Gewichtstagebuch auf HTML-Basis. Die Oberfläche funktioniert am Computer und auf dem iPhone. Die App-Dateien werden über GitHub Pages bereitgestellt; persönliche Tagebuchdaten werden verschlüsselt im jeweiligen Browser gespeichert.
 
 ## Auf dem iPhone starten
