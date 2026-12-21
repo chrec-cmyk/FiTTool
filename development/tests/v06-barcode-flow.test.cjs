@@ -22,7 +22,7 @@ function makeApp(){
   for(const name of ['core.js','vault.js','foods.js','intake.js','../barcode.js'])
     vm.runInContext(fs.readFileSync(path.join(base,name),'utf8'),ctx);
   let scanned=0,lookups=0;
-  sandbox.FitBarcode.scanPhoto=async()=>{scanned++;return '4006381333931';};
+  sandbox.FitBarcode={...sandbox.FitBarcode,scanPhoto:async()=>{scanned++;return '4006381333931';}};
   sandbox.FitBarcode.lookup=async code=>{
     lookups++;assert.equal(code,'4006381333931');
     return {code,name:'Produkt aus Foto',brand:'Testmarke',packaging:'500 g',unit:'g',
