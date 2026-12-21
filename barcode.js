@@ -1,160 +1,194 @@
-/* FiTTool 0.5 – local barcode decoding and read-only product lookup.
- * Barcode photos stay on the device. Only the product number is sent to Open Food Facts.
- * Quagga2 (MIT) is loaded from a pinned CDN on browsers without BarcodeDetector.
- */
-(function (root) {
-  'use strict';
-  const LIBRARY = 'https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.14.1/dist/quagga.min.js';
-  const KEYS = {
-    kcal: 'energy-kcal', protein: 'proteins', fat: 'fat', carbs: 'carbohydrates',
-    fiber: 'fiber', sugar: 'sugars', saturatedFat: 'saturated-fat', salt: 'salt'
-  };
-  let quaggaPromise = null;
 
-  function normalizeCode(input) {
-    const code = String(input == null ? '' : input).replace(/[\s-]/g, '');
-    if (!/^(?:[0-9]{8}|[0-9]{12}|[0-9]{13})$/.test(code))
-      throw new Error('Bitte einen EAN-8-, UPC-A- oder EAN-13-Barcode mit 8, 12 oder 13 Ziffern eingeben.');
-    const digits = code.length === 12 ? '0' + code : code;
-    let checksum = 0;
-    for (let i = 0; i < digits.length; i++)
-      checksum += Number(digits[i]) * (digits.length === 8 ? (i % 2 ? 1 : 3) : (i % 2 ? 3 : 1));
-    if (checksum % 10 !== 0) throw new Error('Die Prüfziffer des Barcodes stimmt nicht. Bitte die Nummer auf der Verpackung kontrollieren.');
+/* FiTTool 0.6 – local barcode decoding, product lookup, and quantity entry.
+ * Photo stays in the browser; requests to Open Food Facts contain only the barcode.
+ * Quagga2 is loaded from pinned public CDNs only when the browser lacks a scanner.
+ */
+(function(root){
+  'use strict';
+  const LIBRARIES=[
+    'https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.14.1/dist/quagga.min.js',
+    'https://unpkg.com/@ericblade/quagga2@1.14.1/dist/quagga.min.js'
+  ];
+  const NUTRIENTS={kcal:'energy-kcal',protein:'proteins',fat:'fat',carbs:'carbohydrates',fiber:'fiber',sugar:'sugars',saturatedFat:'saturated-fat',salt:'salt'};
+  let libraryPromise=null;
+  function normalizeCode(value){
+    const code=String(value==null?'':value).replace(/[\s-]/g,'');
+    if(!/^(?:\d{8}|\d{12}|\d{13})$/.test(code)) throw Error('Bitte eine gültige EAN-8-, UPC-A- oder EAN-13-Nummer eingeben (8, 12 oder 13 Ziffern).');
+    const digits=code.length===12?'0'+code:code;
+    let sum=0;
+    for(let i=0;i<digits.length;i++) sum+=Number(digits[i])*(digits.length===8?(i%2?1:3):(i%2?3:1));
+    if(sum%10!==0) throw Error('Prüfziffer des Barcodes stimmt nicht. Bitte Foto oder Nummer kontrollieren.');
     return code;
   }
-  function sameCode(a, b) {
-    const one = normalizeCode(a), two = normalizeCode(b);
-    return (one.length === 12 ? '0' + one : one) === (two.length === 12 ? '0' + two : two);
+  function sameCode(a,b){
+    const x=normalizeCode(a),y=normalizeCode(b);
+    return (x.length===12?'0'+x:x)===(y.length===12?'0'+y:y);
   }
-  function nutritionValue(value) {
-    if (typeof value !== 'number' && typeof value !== 'string') return null;
-    if (String(value).trim() === '') return null;
-    const n = Number(String(value).replace(',', '.'));
-    return Number.isFinite(n) && n >= 0 && n <= 100000 ? n : null;
+  function number(value){
+    if(value===null||value===undefined||value==='')return null;
+    const n=Number(String(value).replace(',','.'));
+    return Number.isFinite(n)&&n>=0&&n<=100000?n:null;
   }
-  function parseProduct(payload, requestedCode) {
-    const code = normalizeCode(requestedCode);
-    if (!payload || Number(payload.status) !== 1 || !payload.product) return null;
-    const p = payload.product;
-    if (p.code && !sameCode(p.code, code)) throw new Error('Die Datenbank hat einen anderen Barcode zurückgegeben. Bitte erneut prüfen.');
-    const n = p.nutriments || {};
-    const nutrients = {};
-    for (const [key, remote] of Object.entries(KEYS))
-      nutrients[key] = nutritionValue(n[remote + '_100g']);
-    if (nutrients.kcal === null) {
-      const kj = nutritionValue(n['energy-kj_100g']) ?? nutritionValue(n.energy_100g);
-      if (kj !== null) nutrients.kcal = kj / 4.184;
+  function limited(value,max=240){
+    return typeof value==='string'?value.trim().slice(0,max):'';
+  }
+  function parseProduct(payload,lookupCode){
+    const code=normalizeCode(lookupCode);
+    if(!payload||Number(payload.status)!==1||!payload.product)return null;
+    const p=payload.product,n=p.nutriments||{};
+    if(p.code&&!sameCode(p.code,code))throw Error('Der Datenbanktreffer gehört zu einem anderen Barcode.');
+    const nutrients={};
+    for(const [key,field] of Object.entries(NUTRIENTS))nutrients[key]=number(n[field+'_100g']);
+    if(nutrients.kcal===null){
+      const kj=number(n['energy-kj_100g'])??number(n.energy_100g);
+      if(kj!==null)nutrients.kcal=kj/4.184;
     }
-    const identity = x => typeof x === 'string' ? x.trim().slice(0, 180) : '';
-    const name = identity(p.product_name_de) || identity(p.product_name) || 'Lebensmittel (' + code + ')';
-    const brand = identity(p.brands);
-    const packaging = identity(p.quantity);
-    const unitHint = String(p.product_quantity_unit || '').toLowerCase();
-    const nutritionHint = String(p.nutrition_data_per || '').toLowerCase();
-    const fluid = unitHint === 'ml' || unitHint === 'l' ||
-      (unitHint !== 'g' && unitHint !== 'kg' && /(?:^|\s)[\d.,]+\s*(?:ml|l)\b/i.test(packaging)) ||
-      nutritionHint === '100ml';
-    const unit = fluid ? 'ml' : 'g';
-    const hasNutrients = Object.values(nutrients).some(x => x !== null);
-    return {code, name, brand, packaging, unit, nutrients, hasNutrients,
-      retrievedAt: new Date().toISOString(),
-      sourceURL: 'https://world.openfoodfacts.org/product/' + encodeURIComponent(code),
-      warnings: [
-        !hasNutrients ? 'Für dieses Produkt fehlen Nährwertangaben. Bitte vom Etikett ergänzen.' : '',
-        'Daten von Nutzern eingetragen: Produkt, Einheit und Nährwerte bitte mit der Verpackung vergleichen.'
-      ].filter(Boolean)};
+    const pack=limited(p.quantity),hint=limited(p.product_quantity_unit).toLowerCase();
+    const nutritionHint=limited(p.nutrition_data_per).toLowerCase();
+    const unit=hint==='ml'||hint==='l'||nutritionHint==='100ml'||(!['g','kg'].includes(hint)&&/\d\s*(ml|l)\b/i.test(pack))?'ml':'g';
+    const name=limited(p.product_name_de)||limited(p.product_name)||'Produkt '+code;
+    const hasNutrients=Object.values(nutrients).some(x=>x!==null);
+    const allergens=limited(p.allergens_from_ingredients||p.allergens,800);
+    return {
+      code,name,brand:limited(p.brands),packaging:pack,unit,nutrients,hasNutrients,
+      ingredients:limited(p.ingredients_text_de||p.ingredients_text,1600),
+      allergens,categories:limited(p.categories,280),serving:limited(p.serving_size,100),
+      imageURL:typeof p.image_front_small_url==='string'&&/^https:\/\//.test(p.image_front_small_url)?p.image_front_small_url:'',
+      retrievedAt:new Date().toISOString(),
+      sourceURL:'https://world.openfoodfacts.org/product/'+encodeURIComponent(code),
+      warnings:[
+        !hasNutrients?'Keine Nährwertangaben vorhanden. Bitte die Etikettwerte ergänzen.':'',
+        'Offene Produktdatenbank: Angaben bitte mit der Verpackung vergleichen.'
+      ].filter(Boolean)
+    };
   }
-  async function lookup(code, signal) {
-    const validated = normalizeCode(code);
-    const fields = 'code,product_name,product_name_de,brands,quantity,product_quantity_unit,nutrition_data_per,nutriments,serving_size';
-    const url = 'https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(validated) +
-      '.json?fields=' + encodeURIComponent(fields);
-    const controller = new AbortController();
-    const onAbort = () => controller.abort();
-    if (signal) {
-      if (signal.aborted) controller.abort();
-      else signal.addEventListener('abort', onAbort, {once:true});
-    }
-    const timer = setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch(url, {method:'GET', mode:'cors', cache:'no-store',
-        credentials:'omit', referrerPolicy:'no-referrer',
-        headers:{'Accept':'application/json'}, signal:controller.signal});
-      if (!response.ok) throw new Error(response.status === 429 ? 'Open Food Facts erhält gerade zu viele Anfragen. Bitte später nochmals probieren.' : 'Produktdaten konnten nicht geladen werden (HTTP ' + response.status + ').');
-      const body = await response.text();
-      if (body.length > 200000) throw new Error('Die Produktantwort ist unerwartet groß.');
-      return parseProduct(JSON.parse(body), validated);
-    } catch (error) {
-      if (controller.signal.aborted) throw new Error('Die Produktsuche wurde abgebrochen oder hat zu lange gedauert. Du kannst die Nährwerte manuell erfassen.');
-      if (error instanceof SyntaxError) throw new Error('Die Produktdaten sind ungültig. Bitte die Werte manuell eingeben.');
-      throw error instanceof TypeError ? new Error('Open Food Facts ist gerade nicht erreichbar. Prüfe deine Internetverbindung oder verwende die manuelle Eingabe.') : error;
-    } finally {
+  async function lookup(code,signal){
+    const normalized=normalizeCode(code);
+    const fields='code,product_name,product_name_de,brands,quantity,product_quantity_unit,nutrition_data_per,nutriments,serving_size,ingredients_text_de,ingredients_text,allergens,allergens_from_ingredients,categories,image_front_small_url';
+    const attempts=[normalized];
+    if(normalized.length===12)attempts.push('0'+normalized);
+    const controller=new AbortController();
+    const onAbort=()=>controller.abort();
+    if(signal){if(signal.aborted)controller.abort();else signal.addEventListener('abort',onAbort,{once:true});}
+    const timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      for(const attempt of attempts){
+        const url='https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(attempt)+'.json?fields='+encodeURIComponent(fields);
+        const response=await fetch(url,{mode:'cors',method:'GET',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',headers:{Accept:'application/json'},signal:controller.signal});
+        if(response.status===429)throw Error('Zu viele Anfragen an Open Food Facts. Bitte später erneut versuchen.');
+        if(!response.ok)throw Error('Produktsuche nicht verfügbar (HTTP '+response.status+').');
+        const result=await response.text();
+        if(result.length>250000)throw Error('Die Produktantwort ist unerwartet groß.');
+        let data;
+        try{data=JSON.parse(result);}catch(_){throw Error('Die Produktdaten konnten nicht gelesen werden.');}
+        const product=parseProduct(data,normalized);
+        if(product)return product;
+      }
+      return null;
+    }catch(error){
+      if(controller.signal.aborted)throw Error('Die Produktsuche wurde abgebrochen oder hat zu lange gedauert.');
+      if(error instanceof TypeError)throw Error('Keine Verbindung zu Open Food Facts. Bitte Internet prüfen oder Etikettwerte selbst eingeben.');
+      throw error;
+    }finally{
       clearTimeout(timer);
-      if (signal) signal.removeEventListener('abort', onAbort);
+      if(signal)signal.removeEventListener('abort',onAbort);
     }
   }
-  function loadQuagga() {
-    if (root.Quagga && typeof root.Quagga.decodeSingle === 'function') return Promise.resolve(root.Quagga);
-    if (quaggaPromise) return quaggaPromise;
-    quaggaPromise = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      const timer = setTimeout(() => {s.remove();reject(new Error('Der Barcode-Leser ist derzeit nicht verfügbar. Bitte die Ziffern eingeben.'));}, 15000);
-      s.src = LIBRARY; s.async = true; s.referrerPolicy = 'no-referrer';
-      s.onload = () => {clearTimeout(timer);root.Quagga?.decodeSingle ? resolve(root.Quagga) : reject(new Error('Der Barcode-Leser konnte nicht gestartet werden.'));};
-      s.onerror = () => {clearTimeout(timer);reject(new Error('Der Barcode-Leser konnte nicht geladen werden. Internet prüfen oder Barcode eintippen.'));};
-      document.head.appendChild(s);
-    }).catch(error => {quaggaPromise = null;throw error;});
-    return quaggaPromise;
+  function loadScript(src){
+    return new Promise((resolve,reject)=>{
+      const el=document.createElement('script');
+      const timer=setTimeout(()=>{el.remove();reject(Error('Zeitüberschreitung beim Laden der Barcode-Bibliothek.'));},12000);
+      el.src=src;el.async=true;el.referrerPolicy='no-referrer';
+      el.onload=()=>{clearTimeout(timer);root.Quagga&&typeof root.Quagga.decodeSingle==='function'?resolve(root.Quagga):reject(Error('Barcode-Bibliothek nicht gestartet.'));};
+      el.onerror=()=>{clearTimeout(timer);el.remove();reject(Error('Barcode-Bibliothek konnte nicht geladen werden.'));};
+      document.head.appendChild(el);
+    });
   }
-  async function tryNative(file) {
-    if (typeof root.BarcodeDetector !== 'function') return null;
-    try {
-      const formats = await root.BarcodeDetector.getSupportedFormats();
-      const usable = ['ean_13','ean_8','upc_a'].filter(f => formats.includes(f));
-      if (!usable.length) return null;
-      const detector = new root.BarcodeDetector({formats:usable});
-      const image = await createImageBitmap(file);
-      try {
-        const results = await detector.detect(image);
-        for (const found of results) {
-          try {return normalizeCode(found.rawValue);} catch (_) { /* invalid candidate */ }
-        }
-      } finally {image.close?.();}
-    } catch (_) { /* use Quagga2 when native detector is unavailable */ }
+  async function loadQuagga(){
+    if(root.Quagga&&typeof root.Quagga.decodeSingle==='function')return root.Quagga;
+    if(!libraryPromise)libraryPromise=(async()=>{
+      let failure;
+      for(const src of LIBRARIES){
+        try{return await loadScript(src);}catch(error){failure=error;}
+      }
+      throw failure||Error('Der Barcode-Leser ist nicht verfügbar.');
+    })().catch(error=>{libraryPromise=null;throw error;});
+    return libraryPromise;
+  }
+  async function detectNative(file){
+    if(typeof root.BarcodeDetector!=='function')return null;
+    try{
+      const supported=await root.BarcodeDetector.getSupportedFormats();
+      const formats=['ean_13','ean_8','upc_a'].filter(x=>supported.includes(x));
+      if(!formats.length)return null;
+      const detector=new root.BarcodeDetector({formats});
+      let image;
+      try{
+        image=await createImageBitmap(file);
+        const results=await detector.detect(image);
+        for(const candidate of results){try{return normalizeCode(candidate.rawValue);}catch(_){}}
+      }finally{if(image&&image.close)image.close();}
+    }catch(_){}
     return null;
   }
-  async function scanPhoto(file) {
-    if (!(file instanceof Blob) || file.size < 1 || file.size > 20 * 1024 * 1024)
-      throw new Error('Bitte ein Barcodefoto mit maximal 20 MB auswählen.');
-    if (file.type && !/^image\/(?:jpeg|png|webp|heic|heif)$/.test(file.type))
-      throw new Error('Bitte JPEG, PNG oder WebP wählen. Falls HEIC nicht gelesen wird, das Foto als JPEG aufnehmen.');
-    const native = await tryNative(file);
-    if (native) return native;
-    const quagga = await loadQuagga();
-    const src = URL.createObjectURL(file);
-    try {
-      return await new Promise((resolve, reject) => {
-        let settled = false;
-        const timer = setTimeout(() => finish(null, new Error('Die Bilderkennung hat zu lange gedauert. Bitte den Barcode erneut fotografieren oder die Ziffern eingeben.')), 20000);
-        function finish(code, error) {
-          if (settled) return;settled = true;clearTimeout(timer);
-          if (error) reject(error);else resolve(code);
-        }
-        try {
-          quagga.decodeSingle({
-            src, numOfWorkers:0, locate:true,
-            inputStream:{size:1600, singleChannel:false},
-            locator:{patchSize:'medium',halfSample:true},
-            decoder:{readers:['ean_reader','ean_8_reader','upc_reader']}
-          }, result => {
-            const found = result?.codeResult?.code;
-            if (!found) return finish(null, new Error('Kein gut lesbarer Barcode erkannt. Bitte näher, gerade und bei gutem Licht fotografieren oder die Nummer eintippen.'));
-            try {finish(normalizeCode(found));}
-            catch (err) {finish(null,err);}
-          });
-        } catch (error) {finish(null,new Error('Das Barcodefoto konnte nicht verarbeitet werden. Bitte eine andere Aufnahme verwenden.'));}
-      });
-    } finally {URL.revokeObjectURL(src);}
+  function decodeQuagga(quagga,src,options){
+    return new Promise((resolve,reject)=>{
+      let finished=false;
+      const timer=setTimeout(()=>finish(null,Error('Die Bilderkennung hat zu lange gedauert.')),9500);
+      function finish(code,error){
+        if(finished)return;finished=true;clearTimeout(timer);
+        error?reject(error):resolve(code);
+      }
+      try{
+        quagga.decodeSingle({
+          src,numOfWorkers:0,locate:true,
+          inputStream:{size:options.size||1400,singleChannel:!!options.grayscale},
+          locator:{patchSize:'medium',halfSample:!!options.halfSample},
+          decoder:{readers:['ean_reader','ean_8_reader','upc_reader']}
+        },result=>{
+          try{finish(result&&result.codeResult?normalizeCode(result.codeResult.code):null);}catch(_){finish(null);}
+        });
+      }catch(error){finish(null,error);}
+    });
   }
-  root.FitBarcode = Object.freeze({normalizeCode,sameCode,parseProduct,lookup,scanPhoto});
-})(typeof window !== 'undefined' ? window : globalThis);
+  async function highContrastSource(file){
+    const url=URL.createObjectURL(file);
+    try{
+      const img=new Image();
+      await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('Das Barcodebild kann nicht geöffnet werden.'));img.src=url;});
+      const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      if(!ctx)throw Error('Fotoverarbeitung ist auf diesem Gerät nicht verfügbar.');
+      ctx.filter='grayscale(100%) contrast(160%)';
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL('image/png');
+    }finally{URL.revokeObjectURL(url);}
+  }
+  async function scanPhoto(file){
+    if(typeof Blob==='undefined'||!(file instanceof Blob)||!file.size||file.size>20*1024*1024)
+      throw Error('Bitte ein Foto des Barcodes mit höchstens 20 MB auswählen.');
+    if(file.type&&!/^image\/(?:jpeg|png|webp|heic|heif)$/i.test(file.type))
+      throw Error('Unterstützt: JPEG, PNG, WebP oder auf deinem Gerät lesbare HEIC-Fotos.');
+    const native=await detectNative(file);
+    if(native)return native;
+    const quagga=await loadQuagga();
+    const url=URL.createObjectURL(file);
+    try{
+      const direct=await decodeQuagga(quagga,url,{size:1800});
+      if(direct)return direct;
+      const smaller=await decodeQuagga(quagga,url,{size:1100,halfSample:false});
+      if(smaller)return smaller;
+      let enhanced;
+      try{enhanced=await highContrastSource(file);}catch(_){}
+      if(enhanced){
+        const contrast=await decodeQuagga(quagga,enhanced,{size:1600,grayscale:true});
+        if(contrast)return contrast;
+      }
+      throw Error('Kein gut lesbarer Barcode erkannt. Bitte den Strichcode nah, gerade und bei gutem Licht fotografieren. Alternativ Ziffern eingeben.');
+    }finally{URL.revokeObjectURL(url);}
+  }
+  root.FitBarcode=Object.freeze({normalizeCode,sameCode,parseProduct,lookup,scanPhoto});
+})(typeof window!=='undefined'?window:globalThis);
