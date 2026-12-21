@@ -88,3 +88,42 @@ test('mocked online lookup identifies product and preserves unknown nutrients', 
     assert.equal(product.nutrients.sugar,0);
   } finally {globalThis.fetch=priorFetch;}
 });
+
+test('printed numbers above and below barcode are accepted only with valid checksums',()=>{
+  assert.deepEqual(barcode.extractPrintedCodes('EAN 4006381333931'),['4006381333931']);
+  assert.deepEqual(barcode.extractPrintedCodes('4 006381 333931'),['4006381333931']);
+  assert.deepEqual(barcode.extractPrintedCodes('9638 5074'),['96385074']);
+  assert.deepEqual(barcode.extractPrintedCodes('0 36000 29145 2'),['036000291452']);
+  assert.deepEqual(barcode.extractPrintedCodes('4 006381 333932'),[]);
+  assert.deepEqual(barcode.extractPrintedCodes('Zutaten: 100g 3.5g 2026'),[]);
+});
+test('local OCR fallback reads printed EAN from photo when line detection fails',async()=>{
+  const previous={BarcodeDetector:globalThis.BarcodeDetector,Quagga:globalThis.Quagga,Tesseract:globalThis.Tesseract};
+  let calls=0;
+  try{
+    globalThis.BarcodeDetector=undefined;
+    globalThis.Quagga={decodeSingle(_settings,cb){cb(null);}};
+    globalThis.Tesseract={
+      PSM:{SPARSE_TEXT:11,SINGLE_LINE:7},
+      async createWorker(){
+        return {
+          async setParameters(params){assert.match(params.tessedit_char_whitelist,/0123456789/);},
+          async recognize(){calls++;return {data:{text:'4 006381 333931'}};},
+          async terminate(){}
+        };
+      }
+    };
+    const result=await barcode.scanPhoto(new Blob(['photo'],{type:'image/jpeg'}));
+    assert.equal(result,'4006381333931');
+    assert.equal(calls,1);
+  }finally{Object.assign(globalThis,previous);}
+});
+test('printed-code OCR does not silently pick between two valid different numbers',async()=>{
+  const before=globalThis.Tesseract;
+  try{
+    globalThis.Tesseract={PSM:{SPARSE_TEXT:11},async createWorker(){
+      return {async setParameters(){},async recognize(){return {data:{text:'4006381333931\n96385074'}};},async terminate(){}};
+    }};
+    await assert.rejects(()=>barcode.recognizePrintedNumber(new Blob(['photo'],{type:'image/jpeg'})),/Mehrere gültige Nummern/);
+  }finally{globalThis.Tesseract=before;}
+});
