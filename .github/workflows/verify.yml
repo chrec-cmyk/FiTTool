@@ -34,7 +34,8 @@ jobs:
             development/tests/core.test.cjs \
             development/tests/testmode.test.cjs \
             development/tests/v04-app.test.cjs \
-            development/tests/v04-intake.test.cjs
+            development/tests/v04-intake.test.cjs \
+            development/tests/v06-barcode-flow.test.cjs
       - name: Check generated index matches build sources
         run: |
           python3 development/build.py /tmp/fittool-build.html
