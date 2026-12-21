@@ -2764,7 +2764,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   function barcodeBody(){
     const b=barcodeState,p=b.product;
     return `<div class="capture-form barcode-workflow">
-      <div class="notice info"><strong>1 · Barcode fotografieren</strong><p>Fotografiere den Strichcode auf der Verpackung. Das Foto bleibt auf deinem Gerät. Danach genügt ein Klick auf „Foto verarbeiten“.</p></div>
+      <div class="notice info"><strong>1 · Barcode fotografieren</strong><p>Fotografiere den Strichcode mitsamt der aufgedruckten Nummer darüber oder darunter. Das Foto bleibt auf deinem Gerät. Danach genügt ein Klick auf „Foto verarbeiten“.</p></div>
       <div class="capture-camera-actions"><label class="btn secondary" for="barcode-camera">${icon('camera')}Foto aufnehmen<input class="sr-only" type="file" id="barcode-camera" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment"></label><label class="btn ghost" for="barcode-gallery">${icon('upload')}Bild auswählen<input class="sr-only" type="file" id="barcode-gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label></div>
       ${b.previewURL?`<div class="barcode-photo-preview"><img src="${esc(b.previewURL)}" alt="Gewähltes Barcodefoto"><p class="fineprint">Foto ausgewählt, noch nicht verarbeitet</p></div>`:''}
       <p class="small-text" role="status" aria-live="polite">${esc(b.status||'Bitte den Barcode aufnehmen.')}</p>
