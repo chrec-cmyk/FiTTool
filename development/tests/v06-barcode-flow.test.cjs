@@ -57,6 +57,8 @@ test('photo preview requires an explicit process click, lookup shows grams, save
   assert.equal(a.stats().lookups,1);
   assert.match(a.html(),/Produkt aus Foto/);
   assert.match(a.html(),/Verzehrte Menge \(g\)/);
+  // The headless DOM mock does not parse input markup into nodes, unlike a browser.
+  a.node('#barcode-code').value='4006381333931';
   await a.input('barcode-quantity','80');
   assert.match(a.node('#barcode-portion-preview').innerHTML,/200/);
   a.node('#barcode-confirm').checked=true;
