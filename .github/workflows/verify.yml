@@ -25,7 +25,16 @@ jobs:
           node --check development/capture.part.js
           node --check sw.js
       - name: Run unit tests
-        run: node --test development/tests/*.test.cjs
+        run: |
+          # v04-core.test.cjs references the retired ../fittool-testmode project.
+          # Keep the migrated v04-app/intake tests while excluding that obsolete fixture.
+          node --test \
+            development/tests/app-state.test.cjs \
+            development/tests/barcode.test.cjs \
+            development/tests/core.test.cjs \
+            development/tests/testmode.test.cjs \
+            development/tests/v04-app.test.cjs \
+            development/tests/v04-intake.test.cjs
       - name: Check generated index matches build sources
         run: |
           python3 development/build.py /tmp/fittool-build.html
