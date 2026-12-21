@@ -1,11 +1,11 @@
-/* FiTTool 0.4. Only public app files enter this cache; diary data stays in its encrypted local vault. */
+/* FiTTool 0.5. Only public app files enter this cache; diary data stays in its encrypted local vault. */
 'use strict';
 const BASE = new URL('./', self.location.href);
-const VERSION = '2026-12-20-4';
+const VERSION = '2026-12-21-5';
 const CACHE_PREFIX = 'fittool-app:' + encodeURIComponent(BASE.pathname) + ':';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const INDEX = new URL('index.html', BASE).href;
-const ASSETS = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].map(path => new URL(path, BASE).href);
+const ASSETS = ['index.html', 'barcode.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].map(path => new URL(path, BASE).href);
 const ALLOWED = new Set(ASSETS);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
