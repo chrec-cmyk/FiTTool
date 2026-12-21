@@ -131,8 +131,9 @@
     if(p.seed)return {...C.clone(p.seed),id:C.uuid()};
     return {id:C.uuid(),name:p.name,estimated:false,source:{name:'Barcode · Open Food Facts',url:p.sourceURL||'https://world.openfoodfacts.org/product/'+encodeURIComponent(code),reference:'barcode:'+code,basis:'Daten je 100 '+p.unit,retrievedAt:p.retrievedAt||new Date().toISOString()},nutritionBasis:{quantity:100,unit:p.unit,nutrients:C.clone(p.nutrients),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:p.unit},grams:p.unit==='g'?100:null,nutrients:C.clone(p.nutrients),notes:p.brand?'Marke: '+p.brand:'',assumptions:[]};
   }
-  async function barcodeLookup(force=false){
-    barcodeRead();const B=window.FitBarcode;
+  async function barcodeLookup(force=false,detectedCode=null){
+    if(detectedCode===null)barcodeRead();else barcodeState.code=detectedCode;
+    const B=window.FitBarcode;
     if(!B)throw Error('Barcode-Erkennung nicht verfügbar. Bitte FiTTool online neu öffnen.');
     const code=B.normalizeCode(barcodeState.code),token=++barcodeToken;
     barcodeState.code=code;barcodeState.product=null;barcodeState.reviewed=false;barcodeState.processing=true;barcodeState.warning='';barcodeState.status='Produktdaten werden geladen …';
@@ -166,7 +167,7 @@
       const code=await B.scanPhoto(file);
       if(token!==barcodeToken||modal?.kind!=='barcode')return;
       barcodeState.code=code;barcodeState.processing=false;barcodeState.status='Barcode erkannt: '+code;
-      renderModal();await barcodeLookup();
+      renderModal();await barcodeLookup(false,code);
     }catch(err){
       if(token!==barcodeToken||modal?.kind!=='barcode')return;
       barcodeState.processing=false;barcodeState.warning=err.message||'Barcode nicht erkennbar.';
