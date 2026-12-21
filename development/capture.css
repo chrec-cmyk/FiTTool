@@ -7,3 +7,16 @@
 /* 0.5: four entry methods, readable on narrow iPhone screens. */
 @media (max-width:620px){.capture-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.capture-choice{min-height:110px}.barcode-result.card{padding:16px;margin-top:12px}.barcode-workflow .capture-camera-actions{display:flex;flex-wrap:wrap}}
 @media (min-width:621px){.capture-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* FiTTool 0.6: barcode image review and product / portion flow. */
+.barcode-photo-preview{border:1px solid var(--border);background:var(--page);border-radius:16px;padding:12px;margin:12px 0}
+.barcode-photo-preview img{display:block;max-height:270px;max-width:100%;width:auto;object-fit:contain;margin:0 auto;border-radius:10px}
+.barcode-photo-preview .fineprint{margin-top:8px;text-align:center}
+.barcode-workflow .barcode-manual-entry{margin:14px 0}
+.barcode-workflow .barcode-manual-entry summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.barcode-workflow .barcode-result{margin:16px 0;padding:20px;box-shadow:none}
+.barcode-workflow .barcode-result .subheading{margin-top:18px;margin-bottom:12px}
+.barcode-workflow .barcode-result .capture-preview{margin:14px 0}
+.barcode-workflow .barcode-result .button-row{display:flex;flex-wrap:wrap;gap:8px}
+.barcode-workflow .capture-preview-values{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:620px){.barcode-workflow .capture-preview-values{grid-template-columns:repeat(2,minmax(0,1fr))}.barcode-workflow .barcode-result{padding:14px}.barcode-workflow .capture-camera-actions{display:flex;flex-wrap:wrap}.barcode-workflow .button-row .btn{min-height:44px}}
