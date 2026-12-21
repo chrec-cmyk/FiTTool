@@ -638,7 +638,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
 @media(max-width:370px){.capture-preview-values{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.capture-camera-actions{flex-direction:column}.capture-row-actions{flex-direction:column}}
 
 </style></head>
-<body><a class="skip-link" href="#page">Zum Inhalt</a><div id="app"></div><div id="modal-root"></div><div id="toasts" class="toast-stack" aria-live="polite" aria-atomic="true"></div><noscript>Bitte JavaScript aktivieren, um das lokale Tagebuch zu verwenden.</noscript><script>(function (root, factory) {
+<body><a class="skip-link" href="#page">Zum Inhalt</a><div id="app"></div><div id="modal-root"></div><div id="toasts" class="toast-stack" aria-live="polite" aria-atomic="true"></div><noscript>Bitte JavaScript aktivieren, um das lokale Tagebuch zu verwenden.</noscript><script src="./barcode.js" defer></script><script>(function (root, factory) {
   'use strict';
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -653,7 +653,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   const ANALYSIS_SCHEMA = 'fittool-analysis-v1';
   const NUTRIENTS = Object.freeze(['kcal', 'protein', 'fat', 'carbs', 'fiber', 'sugar', 'saturatedFat', 'salt']);
   const CATEGORIES = Object.freeze(['Frühstück', 'Mittagessen', 'Abendessen', 'Snack', 'Getränk']);
-  const SOURCES = Object.freeze(['manual', 'chat-photo', 'catalog', 'example', 'template', 'label', 'text']);
+  const SOURCES = Object.freeze(['manual', 'chat-photo', 'catalog', 'example', 'template', 'label', 'text', 'barcode']);
   const MAX_PHOTO_LENGTH = 2_000_000;
   const UNSAFE = new Set(['__proto__', 'prototype', 'constructor']);
   const fail = (message) => { throw new TypeError(message); };
@@ -2275,12 +2275,12 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     weight:'M4 5h16l2 16H2zM8 8a6 6 0 0 1 8 0M12 9l2-3', download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5', upload:'M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4',
     check:'m5 12 4 4L19 6', clock:'M12 8v5l3 2M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0', info:'M12 10v7M12 7h.01M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0',
     watch:'M8 3h8l1 4M8 21h8l1-4M7 7h10v10H7zM12 9v3l2 1', leaf:'M20 3C10 2 3 7 5 14s14 5 15-11zM4 21l11-12', cup:'M4 5h13v9a6 6 0 0 1-12 0V5M17 6h3v5h-3M4 21h14',
-    copy:'M8 8h13v13H8zM16 8V3H3v13h5', search:'M21 21l-5-5M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0', export:'M12 3v12M8 7l4-4 4 4M4 12v9h16v-9', spark:'m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'
+    copy:'M8 8h13v13H8zM16 8V3H3v13h5', search:'M21 21l-5-5M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0', export:'M12 3v12M8 7l4-4 4 4M4 12v9h16v-9', spark:'m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',barcode:'M2 5v14M5 5v14M9 5v14M12 5v14M14 5v14M18 5v14M21 5v14'
   };
   const icon = (name) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]||icons.meal}"/></svg>`;
   const btn = (label, action, cls='secondary', attrs='', ic='') => `<button type="button" class="btn ${cls}" data-action="${action}" ${attrs}>${ic?icon(ic):''}${label}</button>`;
   const field = (label, name, value='', type='text', extra='') => `<div class="field"><label for="${name}">${label}</label><input id="${name}" name="${name}" type="${type}" class="text-input" value="${esc(value)}" ${extra}></div>`;
-  const sourceNames = {'manual':'Manuell erfasst','catalog':'Nährwertkatalog','chat-photo':'Foto · im Chat ausgewertet','template':'Wiederverwendete Mahlzeit','example':'Beispieldaten','label':'Nährwerttabelle','text':'Schriftlich erfasst'};
+  const sourceNames = {'barcode':'Barcode · Produkt','manual':'Manuell erfasst','catalog':'Nährwertkatalog','chat-photo':'Foto · im Chat ausgewertet','template':'Wiederverwendete Mahlzeit','example':'Beispieldaten','label':'Nährwerttabelle','text':'Schriftlich erfasst'};
   const nutrientNames = {kcal:'Kalorien',protein:'Eiweiß',fat:'Fett',carbs:'Kohlenhydrate',fiber:'Ballaststoffe',sugar:'Zucker',saturatedFat:'Gesättigte Fettsäuren',salt:'Salz'};
   const nutrition = ['protein','fat','carbs'];
   let mode = hasVault() ? 'locked' : 'example', S = null, page='today', selectedDate=C.localDate(), range=7, modal=null, draft=null, dirty=false, busy=false, modalError='', restoreState=null, photoTemp=null, lastFocus=null;
@@ -2334,12 +2334,13 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(captureClose(force))return;
     if(!force&&(modal?.kind==='discard'||modal?.kind==='delete-confirm')&&draft){returnEditor();return;}
     if(!force&&(modal?.kind==='food'||modal?.kind==='item')){modal={kind:'editor',data:{}};modalError='';renderModal();return;}
+    if(!force&&modal?.kind==='barcode'&&draft?.items?.length){barcodeReset();returnEditor();return;}
     if(!force&&modal?.kind==='photo'&&draft?.items?.length){modal={kind:'editor',data:{}};modalError='';renderModal();return;}
     if(modal?.kind==='editor'&&dirty&&!force){readDraft();openModal('discard',{restore:{kind:'editor',data:{}}});return;}
-    captureReset();modal=null;modalError='';restoreState=null;photoTemp=null;photoResultText='';draft=null;dirty=false;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;lastFocus?.focus?.();
+    captureReset();barcodeReset();modal=null;modalError='';restoreState=null;photoTemp=null;photoResultText='';draft=null;dirty=false;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;lastFocus?.focus?.();
   }
   function switchExample(){sessionVersion++;vault.lock();draft=null;fullState=null;mode='example';S=exampleState();selectedDate=C.localDate();page='today';lastSaved='';closeModal(true);render();}
-  function lockNow(){captureReset();sessionVersion++;vault.lock();fullState=null;S=null;mode='locked';draft=null;photoTemp=null;restoreState=null;itemSeed=null;photoContext='';photoPhase='empty';photoResultText='';modalError='';lastFocus=null;dirty=false;modal=null;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;render();}
+  function lockNow(){captureReset();barcodeReset();sessionVersion++;vault.lock();fullState=null;S=null;mode='locked';draft=null;photoTemp=null;restoreState=null;itemSeed=null;photoContext='';photoPhase='empty';photoResultText='';modalError='';lastFocus=null;dirty=false;modal=null;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;render();}
   function armAutoLock(){clearTimeout(autoLockTimer);if(mode==='personal'){const minutes=S.preferences.autoLockMinutes;autoLockTimer=setTimeout(()=>{lockNow();toast(`Das Tagebuch wurde nach ${minutes} Minuten Pause gesperrt. Ungespeicherte Eingaben wurden verworfen.`);},minutes*60*1000);}}
   const displayTotal=(t,k,dec=k==='kcal'?0:1)=>t[k]===null?(t.completeness[k].knownCount?`≥ ${fmt(t.known[k],dec)}`:'—'):fmt(t[k],dec);
   const emptyCard=(title,text,action,label)=>`<div class="empty-state"><span class="icon-tile">${icon('meal')}</span><h3>${title}</h3><p>${text}</p>${action?btn(label,action,'secondary'):''}</div>`;
@@ -2377,7 +2378,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     return '<section class="card"><h2 class="card-title">Testphase & Trackingstart</h2><p class="small-text">Start: <strong>'+trackingDateText()+'</strong></p><p class="small-text">Gespeichert im Testbereich: '+testCountText(count)+'.</p><p class="fineprint">Profil, Ziele und Sicherheitseinstellungen gelten für beide Bereiche. Beim Löschen der Testdaten bleiben sie sowie deine regulären Einträge erhalten.</p><div class="button-row">'+btn('Testdaten löschen','clear-tests','danger small',count.total?'':'disabled','trash')+btn(workspace==='test'?'Zum Tracking':'Zum Testbereich','workspace','secondary small','data-workspace="'+(workspace==='test'?'tracking':'test')+'"')+'</div></section>';
   }
   function workspaceDialogNote() {
-    if (mode!=='personal' || !['editor','photo','weight','capture-label','capture-text'].includes(modal?.kind)) return '';
+    if (mode!=='personal' || !['editor','photo','weight','capture-label','capture-text','barcode'].includes(modal?.kind)) return '';
     return '<div class="notice '+(workspace==='test'?'warning':'info')+'"><strong>'+ (workspace==='test'?'Testeintrag':'Reguläres Tracking')+'</strong><p>'+(workspace==='test'?'Wird getrennt von deinem Tracking gespeichert und kann mit allen Testdaten gelöscht werden.':'Wird deinem Tracking ab '+trackingDateText()+' zugeordnet.')+'</p></div>';
   }
   function testDeleteBody() {
@@ -2397,7 +2398,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(mode==='locked'){renderAuth();return;}
     const title=page==='today'?'Dein Tag im Blick':page==='week'?'Deine Woche im Blick':page==='history'?'Deine Entwicklung':'Dein FiTTool';
     const nav=`${[['today','home','Heute'],['week','calendar','Woche'],['history','chart','Verlauf'],['profile','user','Profil']].map(([p,i,l])=>`<button class="nav-btn ${page===p?'active':''}" data-action="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}`;
-    $('#app').innerHTML=`<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-symbol">${icon('leaf')}</div><div class="brand-name">FiTTool<small>DEIN TAG. DEIN RHYTHMUS.</small></div></div><nav class="nav-links" aria-label="Hauptnavigation">${nav}</nav><div class="side-foot"><div class="coming-soon-icon">${icon('shield')}<strong>Für dich gemacht.</strong></div><p class="mini">Dein Ernährungstagebuch.<br>Auf deinem Gerät.</p><span class="badge muted">Version 0.4 · Dezember 2026</span></div></aside><div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">DEIN PERSÖNLICHER ÜBERBLICK</span><strong>FiTTool</strong></div><div class="topbar-actions"><span class="secure-label">${icon('lock')}${mode==='personal'?'Lokal verschlüsselt':'Beispielansicht'}</span>${mode==='personal'?btn('Sperren','lock','ghost small','','lock'):btn(hasVault()?'Tagebuch öffnen':'Eigenes Tagebuch starten','personal','primary small','','lock')}</div></header><main id="page" class="page-content"><div class="demo-banner" ${mode!=='example'?'hidden':''}><div><strong>Du probierst gerade Beispieldaten aus.</strong><span> Alle Werte sind fiktiv und von deinem persönlichen Tagebuch getrennt.</span></div>${btn('Mit eigenen Daten starten','personal','ghost small')}</div>${workspaceBanner()}<div class="page-header"><div><h1>${title}</h1><p class="page-subtitle">${page==='today'?dateLabel(selectedDate,true):page==='week'?'Sieben Tage. Ein klarer Überblick.':page==='history'?'Muster erkennen. Deinen Fortschritt verstehen.':'Deine Angaben, deine Vorlagen und deine Sicherung.'}</p></div>${page==='today'?dateControls():''}</div>${page==='today'?todayPage():page==='week'?weekPage():page==='history'?historyPage():profilePage()}${deviceHelp()}<footer class="footer-note">FiTTool · ${mode==='personal'?'Deine Daten werden in diesem Browser verschlüsselt gespeichert.':'Beispieldemo ohne persönliche Angaben.'} Keine automatische Übertragung.</footer></main></div></div>`;
+    $('#app').innerHTML=`<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-symbol">${icon('leaf')}</div><div class="brand-name">FiTTool<small>DEIN TAG. DEIN RHYTHMUS.</small></div></div><nav class="nav-links" aria-label="Hauptnavigation">${nav}</nav><div class="side-foot"><div class="coming-soon-icon">${icon('shield')}<strong>Für dich gemacht.</strong></div><p class="mini">Dein Ernährungstagebuch.<br>Auf deinem Gerät.</p><span class="badge muted">Version 0.5 · Dezember 2026</span></div></aside><div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">DEIN PERSÖNLICHER ÜBERBLICK</span><strong>FiTTool</strong></div><div class="topbar-actions"><span class="secure-label">${icon('lock')}${mode==='personal'?'Lokal verschlüsselt':'Beispielansicht'}</span>${mode==='personal'?btn('Sperren','lock','ghost small','','lock'):btn(hasVault()?'Tagebuch öffnen':'Eigenes Tagebuch starten','personal','primary small','','lock')}</div></header><main id="page" class="page-content"><div class="demo-banner" ${mode!=='example'?'hidden':''}><div><strong>Du probierst gerade Beispieldaten aus.</strong><span> Alle Werte sind fiktiv und von deinem persönlichen Tagebuch getrennt.</span></div>${btn('Mit eigenen Daten starten','personal','ghost small')}</div>${workspaceBanner()}<div class="page-header"><div><h1>${title}</h1><p class="page-subtitle">${page==='today'?dateLabel(selectedDate,true):page==='week'?'Sieben Tage. Ein klarer Überblick.':page==='history'?'Muster erkennen. Deinen Fortschritt verstehen.':'Deine Angaben, deine Vorlagen und deine Sicherung.'}</p></div>${page==='today'?dateControls():''}</div>${page==='today'?todayPage():page==='week'?weekPage():page==='history'?historyPage():profilePage()}${deviceHelp()}<footer class="footer-note">FiTTool · ${mode==='personal'?'Deine Daten werden in diesem Browser verschlüsselt gespeichert.':'Beispieldemo ohne persönliche Angaben.'} Keine automatische Übertragung.</footer></main></div></div>`;
     armAutoLock();
   }
   function earliestDate(){return mode==='personal'&&workspace==='tracking'?fullState.trackingStartDate:'1900-01-01';}
@@ -2424,7 +2425,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   }
   function captureActions(category=''){
     const attrs=category?` data-category="${esc(category)}"`:'';
-    return `<div class="capture-actions" aria-label="Mahlzeit erfassen"><button type="button" data-action="photo"${attrs} class="capture-choice"><span class="capture-icon">${icon('camera')}</span><strong>Essen</strong><small>fotografieren</small></button><button type="button" data-action="entry-label"${attrs} class="capture-choice"><span class="capture-icon label-icon">${icon('label')}</span><strong>Nährwerttabelle</strong><small>+ gegessene Menge</small></button><button type="button" data-action="entry-text"${attrs} class="capture-choice"><span class="capture-icon text-icon">${icon('edit')}</span><strong>Schriftlich</strong><small>eingeben</small></button></div>`;
+    return `<div class="capture-actions" aria-label="Mahlzeit erfassen"><button type="button" data-action="photo"${attrs} class="capture-choice"><span class="capture-icon">${icon('camera')}</span><strong>Essen</strong><small>fotografieren</small></button><button type="button" data-action="entry-label"${attrs} class="capture-choice"><span class="capture-icon label-icon">${icon('label')}</span><strong>Nährwerttabelle</strong><small>+ gegessene Menge</small></button><button type="button" data-action="entry-text"${attrs} class="capture-choice"><span class="capture-icon text-icon">${icon('edit')}</span><strong>Schriftlich</strong><small>eingeben</small></button><button type="button" data-action="entry-barcode"${attrs} class="capture-choice"><span class="capture-icon">${icon('barcode')}</span><strong>Barcode</strong><small>Produkt + Menge</small></button></div>`;
   }
   function todayPage(){
     const sum=C.daySummary(S,selectedDate),entries=sum.entries.slice().sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
@@ -2523,7 +2524,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     $('#app').inert=true;
     const kind=modal.kind;let title='',body='',footer='',wide=false;
     const capture=captureModalSpec(kind);
-    if(capture){title=capture.title;body=capture.body;footer=capture.foot||'';wide=!!capture.wide;}else if(kind==='setup'||kind==='unlock'){
+    if(kind==='barcode'){title='Barcode · Produkt + Menge';body=barcodeBody();footer=btn('Zurück','close-modal','secondary');wide=true;}else if(capture){title=capture.title;body=capture.body;footer=capture.foot||'';wide=!!capture.wide;}else if(kind==='setup'||kind==='unlock'){
       const create=kind==='setup';title=create?'Dein Testbereich & Tagebuch':'Tagebuch entsperren';
       body=`<p class="dialog-content-note">${create?'Du startest mit einem leeren Testbereich und einem getrennten Tagebuch für dein Tracking ab 1. Jänner 2027. Dein Passwort schützt beide Bereiche. Vor dem Startdatum öffnet sich der Testbereich automatisch.':'Deine verschlüsselten Einträge sind in diesem Browser gespeichert.'}</p><form data-form="${create?'setup':'unlock'}" id="auth-modal-form">${field('Passwort (mindestens 10 Zeichen)',create?'new-password':'unlock-password','','password',`required minlength="10" autocomplete="${create?'new-password':'current-password'}"`)}${create?field('Passwort wiederholen','confirm-password','','password','required minlength="10" autocomplete="new-password"'):''}<div class="notice info"><p>Merke dir dein Passwort gut. Es gibt keine Passwort-Zurücksetzung. Eine verschlüsselte Sicherungsdatei schützt zusätzlich vor Geräteverlust.</p></div></form>`;
       footer=`<button type="submit" form="auth-modal-form" class="btn primary" data-save-action>${icon('lock')}${create?'Leeres Tagebuch anlegen':'Entsperren'}</button>`;
@@ -2640,9 +2641,11 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
 
     // Capture UI: all values stay on this device. Embedded inside the app closure.
   let captureState = null;
+  let barcodeState=null,barcodeToken=0;
   const captureUnits = {g:'g', ml:'ml', portion:'Portion(en)'};
   const captureEmptyNutrients = () => Object.fromEntries(C.NUTRIENTS.map(k=>[k,null]));
   function captureReset(){ captureState=null; }
+  function barcodeReset(){barcodeState=null;barcodeToken++;}
   function captureRead(){
     if(!captureState)return;
     if(modal?.kind==='capture-label' && $('#capture-label-form')){
@@ -2713,6 +2716,77 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     const s=captureState;
     return `<form id="capture-text-form" data-form="capture-text" class="capture-form"><p class="dialog-content-note">Schreibe, was und wie viel du gegessen hast. Vorschläge entstehen lokal aus deinem Katalog und gespeicherten Produkten.</p><div class="field"><label for="capture-description">Deine Mahlzeit</label><textarea class="text-input" id="capture-description" rows="4" maxlength="6000" placeholder="150 g Joghurt, 40 g Haferflocken und eine Banane" autofocus>${esc(s.rawText)}</textarea><small>Mehrere Lebensmittel mit Komma, „und“ oder Zeilenumbruch trennen. Du kannst auch über deine iPhone-Tastatur diktieren.</small></div>${btn(s.items.length?'Vorschläge neu erstellen':'Vorschläge erstellen','capture-parse-text','primary','','spark')}${s.messages.length?`<div class="notice warning margintop"><ul>${s.messages.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}${s.items.length?`<div class="divider"></div>${field('Name der Mahlzeit','capture-text-title',s.title,'text','required maxlength="200"')}<div class="capture-text-results">${s.items.map(captureTextRow).join('')}</div><p class="fineprint">Unbekannte Lebensmittel bleiben als offene Angaben erhalten. Mit „Prüfen“ kannst du ihre Menge und Nährwerte ergänzen.</p><label class="checkbox-row"><input type="checkbox" id="capture-text-reviewed" ${s.reviewed?'checked':''} required><span>Die Vorschläge geprüft; offene Werte sind mir bekannt.</span></label>`:'<div class="capture-text-empty"><span>'+icon('edit')+'</span><h3>Ein Satz genügt zum Starten.</h3><p>Du prüfst die gefundenen Lebensmittel, bevor etwas in deinem Tagebuch gespeichert wird.</p></div>'}</form>`;
   }
+
+  function barcodeSaved(code){
+    if(!window.FitBarcode)return null;
+    for(const entry of [...S.templates,...S.entries.slice().reverse()])for(const item of entry.items||[]){
+      const ref=item.source?.reference||'';
+      if(!ref.startsWith('barcode:')||!item.nutritionBasis)continue;
+      try{if(window.FitBarcode.sameCode(ref.slice(8),code))return C.clone(item);}catch(_){}
+    }
+    return null;
+  }
+  function barcodeRead(){
+    if(!barcodeState)return;
+    if($('#barcode-code'))barcodeState.code=val('#barcode-code');
+    if($('#barcode-quantity'))barcodeState.quantity=val('#barcode-quantity');
+  }
+  function barcodeBody(){
+    const b=barcodeState,p=b?.product;
+    return `<div class="capture-form"><div class="notice info"><strong>Barcode fotografieren oder Nummer eingeben</strong><p>Das Bild wird nur auf deinem Gerät gelesen. Zur Produktsuche wird nur die Nummer an Open Food Facts geschickt. Menge und Tagebuch bleiben lokal.</p></div>
+      <div class="capture-camera-actions"><label class="btn secondary" for="barcode-camera">${icon('camera')}Fotografieren<input class="sr-only" type="file" id="barcode-camera" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment"></label><label class="btn ghost" for="barcode-gallery">${icon('upload')}Bild auswählen<input class="sr-only" type="file" id="barcode-gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label></div>
+      <div class="field"><label for="barcode-code">Barcode-Nummer (EAN-8, EAN-13, UPC-A)</label><input id="barcode-code" class="text-input" type="text" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Barcode-Ziffern" value="${esc(b.code)}"></div>
+      <div class="button-row">${btn('Produkt suchen','barcode-lookup','primary','','search')}${p?btn('Online erneut prüfen','barcode-online','ghost small'):''}</div>
+      <p class="small-text" role="status" aria-live="polite">${esc(b.status)}</p>
+      ${b.warning?`<div class="notice warning"><p>${esc(b.warning)}</p></div>`:''}
+      ${p?`<div class="barcode-result card"><span class="badge muted">${p.fromLocal?'Bereits lokal gespeichert':'Open Food Facts'}</span><h3>${esc(p.name)}</h3><p class="small-text">${esc([p.brand,p.packaging,'Barcode '+p.code].filter(Boolean).join(' · '))}</p><p class="hint">Angaben je 100 ${p.unit} · Bitte mit Verpackung vergleichen!</p><div class="capture-preview-values">${['kcal','protein','carbs','fat'].map(k=>`<div><span>${nutrientNames[k]}</span><strong>${fmt(p.nutrients[k],k==='kcal'?0:1)} <small>${k==='kcal'?'kcal':'g'}</small></strong></div>`).join('')}</div>
+      ${field('Wie viel davon gegessen/getrunken ('+p.unit+')?','barcode-quantity',b.quantity,'text','inputmode="decimal" placeholder="z. B. 80"')}
+      ${btn('Menge und Nährwerte prüfen','barcode-use','primary','','check')}</div>`:''}
+      <div class="divider"></div><p class="fineprint">Produkt nicht gefunden? Du kannst die Etikettwerte selbst eintragen. Das Barcodefoto wird nicht gespeichert und nicht hochgeladen. Die kostenlose Bilderkennung benötigt unter Umständen beim ersten Laden Internet.</p>
+      ${btn('Nährwerte selbst eingeben','barcode-manual','secondary','','edit')}</div>`;
+  }
+  async function barcodeLookup(force=false){
+    barcodeRead();const B=window.FitBarcode;
+    if(!B)throw Error('Barcode-Erkennung nicht verfügbar. Bitte FiTTool online neu laden.');
+    const code=B.normalizeCode(barcodeState.code),token=++barcodeToken;
+    barcodeState.code=code;barcodeState.product=null;barcodeState.status='Produktsuche läuft …';barcodeState.warning='';
+    if(!force){
+      const own=barcodeSaved(code);
+      if(own){
+        barcodeState.product={code,name:own.name,brand:'',packaging:'',unit:own.nutritionBasis.unit,nutrients:C.clone(own.nutritionBasis.nutrients),fromLocal:true,seed:own};
+        barcodeState.status='Aus deinem verschlüsselten Tagebuch übernommen.';renderModal();return;
+      }
+    }
+    renderModal();
+    try{
+      const data=await B.lookup(code);
+      if(token!==barcodeToken||modal?.kind!=='barcode')return;
+      barcodeState.product=data;
+      barcodeState.status=data?'Produkt gefunden – Verpackungsangaben prüfen.':'Für diesen Barcode gibt es noch keinen Eintrag.';
+      barcodeState.warning=data?.warnings?.join(' ')||'';
+    }catch(err){
+      if(token!==barcodeToken||modal?.kind!=='barcode')return;
+      barcodeState.warning=err.message;barcodeState.status='Keine automatische Übernahme.';
+    }
+    renderModal();
+  }
+  function barcodeContinue(withProduct){
+    barcodeRead();
+    const b=barcodeState,B=window.FitBarcode,code=B.normalizeCode(b.code),p=withProduct?b.product:null;
+    if(withProduct&&!p)throw Error('Bitte zuerst das Produkt nachschlagen.');
+    let seed;
+    if(p){
+      seed=p.seed?C.clone(p.seed):{id:C.uuid(),name:p.name,estimated:false,source:{name:'Barcode · Open Food Facts',url:p.sourceURL||'https://world.openfoodfacts.org/product/'+encodeURIComponent(code),reference:'barcode:'+code,basis:'Originalangaben je 100 '+p.unit,retrievedAt:p.retrievedAt||new Date().toISOString()},nutritionBasis:{quantity:100,unit:p.unit,nutrients:C.clone(p.nutrients),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:p.unit},nutrients:C.clone(p.nutrients),grams:p.unit==='g'?100:null,notes:p.brand?'Marke: '+p.brand:'',assumptions:[]};
+    }else{
+      seed={id:C.uuid(),name:'',estimated:false,source:{name:'Barcode · eigene Angaben',url:'',reference:'barcode:'+code,basis:'Verpackung manuell geprüft'},nutritionBasis:{quantity:100,unit:'g',nutrients:captureEmptyNutrients(),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:'g'},grams:100,nutrients:captureEmptyNutrients(),assumptions:[]};
+    }
+    captureState=captureLabelState(seed);
+    captureState.originEditor=b.fromEditor;
+    if(b.quantity)captureState.quantity=b.quantity;
+    captureState.messages=p?.warnings||[];
+    barcodeReset();openModal('capture-label');
+  }
+
   function captureModalSpec(kind){
     if(kind==='capture-discard')return {title:'Eingabe verlassen?',body:'<p class="dialog-content-note">Deine Änderungen in dieser Eingabemaske sind noch nicht übernommen. Möchtest du sie verwerfen?</p>',foot:btn('Weiter bearbeiten','capture-keep','secondary')+btn('Änderungen verwerfen','capture-discard-confirm','danger'),wide:false};
     if(!captureState)return null;
@@ -2741,6 +2815,20 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     return true;
   }
   async function captureAction(action,target){
+    if(action==='entry-barcode'){
+      const fromEditor=modal?.kind==='editor',fromChoose=modal?.kind==='choose-entry';
+      if(fromEditor)readDraft();
+      if(!fromEditor&&!fromChoose)newDraft('barcode');
+      if(!draft)newDraft('barcode');
+      const category=target?.dataset?.category||(fromChoose?draft?.category:null);
+      if(C.CATEGORIES.includes(category))draft.category=category;
+      if(!fromEditor)draft.source='barcode';
+      barcodeState={code:'',quantity:'',product:null,status:'',warning:'',fromEditor};
+      openModal('barcode');return true;
+    }
+    if(action==='barcode-lookup'||action==='barcode-online'){await barcodeLookup(action==='barcode-online');return true;}
+    if(action==='barcode-use'){barcodeContinue(true);return true;}
+    if(action==='barcode-manual'){barcodeContinue(false);return true;}
     if(action==='entry-label'||action==='entry-text'){
       const fromEditor=modal?.kind==='editor',fromChoose=modal?.kind==='choose-entry';
       if(fromEditor)readDraft();
@@ -3002,6 +3090,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   });
   document.addEventListener('input',event=>{
     armAutoLock();const el=event.target;
+    if(el.id==='barcode-code'||el.id==='barcode-quantity'){barcodeRead();return;}
     if(el.id==='food-search'){foodQuery=el.value;$('#food-results').innerHTML=foodResults();}
     if(el.id==='photo-context')photoContext=el.value;
     if(captureInput(el))return;
@@ -3012,6 +3101,22 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   });
   document.addEventListener('change',async(event)=>{
     const el=event.target;try{
+      if((el.id==='barcode-camera'||el.id==='barcode-gallery')&&modal?.kind==='barcode'){
+        const file=el.files?.[0];if(!file)return;
+        const token=++barcodeToken;
+        barcodeState.status='Foto wird auf deinem Gerät gelesen …';barcodeState.warning='';barcodeState.product=null;renderModal();
+        try{
+          const code=await window.FitBarcode.scanPhoto(file);
+          if(token!==barcodeToken||modal?.kind!=='barcode')return;
+          barcodeState.code=code;barcodeState.status='Barcode erkannt: '+code;
+          await barcodeLookup();
+        }catch(error){
+          if(token!==barcodeToken||modal?.kind!=='barcode')return;
+          barcodeState.warning=error.message||'Barcode nicht erkannt.';
+          barcodeState.status='Bitte erneut fotografieren oder Ziffern eingeben.';renderModal();
+        }
+        return;
+      }
       if(await captureChange(el))return;
       if(el.id==='selected-date'){if(!C.validDate(el.value))throw Error('Bitte ein gültiges Datum wählen.');selectedDate=displayDate(el.value);render();}
       else if(el.dataset.change==='day-complete'){const previous=!!S.days[selectedDate]?.complete;if(!(await commit(C.setDayComplete(S,selectedDate,el.checked),el.checked?'Tag als vollständig markiert.':'Tag wieder als teilweise erfasst markiert.')))el.checked=previous;else render();}
