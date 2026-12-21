@@ -13,7 +13,7 @@
   const ANALYSIS_SCHEMA = 'fittool-analysis-v1';
   const NUTRIENTS = Object.freeze(['kcal', 'protein', 'fat', 'carbs', 'fiber', 'sugar', 'saturatedFat', 'salt']);
   const CATEGORIES = Object.freeze(['Frühstück', 'Mittagessen', 'Abendessen', 'Snack', 'Getränk']);
-  const SOURCES = Object.freeze(['manual', 'chat-photo', 'catalog', 'example', 'template', 'label', 'text']);
+  const SOURCES = Object.freeze(['manual', 'chat-photo', 'catalog', 'example', 'template', 'label', 'text', 'barcode']);
   const MAX_PHOTO_LENGTH = 2_000_000;
   const UNSAFE = new Set(['__proto__', 'prototype', 'constructor']);
   const fail = (message) => { throw new TypeError(message); };
