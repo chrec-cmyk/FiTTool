@@ -3150,7 +3150,14 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   });
   document.addEventListener('input',event=>{
     armAutoLock();const el=event.target;
-    if(el.id==='barcode-code'||el.id==='barcode-quantity'){barcodeRead();return;}
+    if(el.id==='barcode-code'||el.id==='barcode-quantity'){
+      barcodeRead();
+      if(el.id==='barcode-quantity'&&barcodeState?.product){
+        const preview=$('#barcode-portion-preview');
+        if(preview)preview.innerHTML=barcodePreview();
+      }
+      return;
+    }
     if(el.id==='food-search'){foodQuery=el.value;$('#food-results').innerHTML=foodResults();}
     if(el.id==='photo-context')photoContext=el.value;
     if(captureInput(el))return;
@@ -3163,19 +3170,15 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     const el=event.target;try{
       if((el.id==='barcode-camera'||el.id==='barcode-gallery')&&modal?.kind==='barcode'){
         const file=el.files?.[0];if(!file)return;
-        const token=++barcodeToken;
-        barcodeState.status='Foto wird auf deinem Gerät gelesen …';barcodeState.warning='';barcodeState.product=null;renderModal();
-        try{
-          const code=await window.FitBarcode.scanPhoto(file);
-          if(token!==barcodeToken||modal?.kind!=='barcode')return;
-          barcodeState.code=code;barcodeState.status='Barcode erkannt: '+code;
-          renderModal();await barcodeLookup();
-        }catch(error){
-          if(token!==barcodeToken||modal?.kind!=='barcode')return;
-          barcodeState.warning=error.message||'Barcode nicht erkannt.';
-          barcodeState.status='Bitte erneut fotografieren oder Ziffern eingeben.';renderModal();
-        }
-        return;
+        if(!file.size||file.size>20*1024*1024)throw Error('Das Barcodefoto muss zwischen 1 Byte und 20 MB groß sein.');
+        if(file.type&&!['image/jpeg','image/png','image/webp','image/heic','image/heif'].includes(file.type))throw Error('Bitte JPEG, PNG, WebP oder ein unterstütztes HEIC-Foto wählen.');
+        barcodeToken++;
+        if(barcodeState.previewURL)URL.revokeObjectURL(barcodeState.previewURL);
+        barcodeState.photoFile=file;barcodeState.previewURL=URL.createObjectURL(file);
+        barcodeState.product=null;barcodeState.code='';barcodeState.quantity='';barcodeState.reviewed=false;
+        barcodeState.processing=false;barcodeState.warning='';
+        barcodeState.status='Foto ausgewählt. Jetzt „Foto verarbeiten“ antippen.';
+        renderModal();return;
       }
       if(await captureChange(el))return;
       if(el.id==='selected-date'){if(!C.validDate(el.value))throw Error('Bitte ein gültiges Datum wählen.');selectedDate=displayDate(el.value);render();}
