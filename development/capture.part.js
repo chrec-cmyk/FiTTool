@@ -87,7 +87,7 @@
   }
   function barcodeRead(){
     if(!barcodeState)return;
-    if($('#barcode-code'))barcodeState.code=val('#barcode-code');
+    if($('#barcode-code')){const next=val('#barcode-code');if(next!==barcodeState.code){barcodeState.product=null;barcodeState.warning='';barcodeState.status='Barcode geändert. Bitte erneut suchen.';}barcodeState.code=next;}
     if($('#barcode-quantity'))barcodeState.quantity=val('#barcode-quantity');
   }
   function barcodeBody(){
