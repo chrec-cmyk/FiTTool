@@ -2776,7 +2776,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(withProduct&&!p)throw Error('Bitte zuerst das Produkt nachschlagen.');
     let seed;
     if(p){
-      seed=p.seed?C.clone(p.seed):{id:C.uuid(),name:p.name,estimated:false,source:{name:'Barcode · Open Food Facts',url:p.sourceURL||'https://world.openfoodfacts.org/product/'+encodeURIComponent(code),reference:'barcode:'+code,basis:'Originalangaben je 100 '+p.unit,retrievedAt:p.retrievedAt||new Date().toISOString()},nutritionBasis:{quantity:100,unit:p.unit,nutrients:C.clone(p.nutrients),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:p.unit},nutrients:C.clone(p.nutrients),grams:p.unit==='g'?100:null,notes:p.brand?'Marke: '+p.brand:'',assumptions:[]};
+      seed=p.seed?{...C.clone(p.seed),id:C.uuid()}: {id:C.uuid(),name:p.name,estimated:false,source:{name:'Barcode · Open Food Facts',url:p.sourceURL||'https://world.openfoodfacts.org/product/'+encodeURIComponent(code),reference:'barcode:'+code,basis:'Originalangaben je 100 '+p.unit,retrievedAt:p.retrievedAt||new Date().toISOString()},nutritionBasis:{quantity:100,unit:p.unit,nutrients:C.clone(p.nutrients),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:p.unit},nutrients:C.clone(p.nutrients),grams:p.unit==='g'?100:null,notes:p.brand?'Marke: '+p.brand:'',assumptions:[]};
     }else{
       seed={id:C.uuid(),name:'',estimated:false,source:{name:'Barcode · eigene Angaben',url:'',reference:'barcode:'+code,basis:'Verpackung manuell geprüft'},nutritionBasis:{quantity:100,unit:'g',nutrients:captureEmptyNutrients(),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:'g'},grams:100,nutrients:captureEmptyNutrients(),assumptions:[]};
     }
@@ -3109,7 +3109,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
           const code=await window.FitBarcode.scanPhoto(file);
           if(token!==barcodeToken||modal?.kind!=='barcode')return;
           barcodeState.code=code;barcodeState.status='Barcode erkannt: '+code;
-          await barcodeLookup();
+          renderModal();await barcodeLookup();
         }catch(error){
           if(token!==barcodeToken||modal?.kind!=='barcode')return;
           barcodeState.warning=error.message||'Barcode nicht erkannt.';
@@ -3164,7 +3164,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   'use strict';
   let offlineReady=false;
   function status(message){window.FitPWAStatus=message;document.querySelectorAll('.pwa-status').forEach(el=>{el.textContent=message;});}
-  function updateStatus(){status(offlineReady?(navigator.onLine?'Für Offline-Nutzung vorbereitet · FiTTool 0.4':'Offline · Einträge bleiben auf diesem Gerät'):'Offline-Nutzung wird vorbereitet …');}
+  function updateStatus(){status(offlineReady?(navigator.onLine?'Für Offline-Nutzung vorbereitet · FiTTool 0.5':'Offline · Einträge bleiben auf diesem Gerät'):'Offline-Nutzung wird vorbereitet …');}
   window.addEventListener('online',updateStatus);window.addEventListener('offline',updateStatus);
   if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:'){status('Offline-Installation benötigt die HTTPS-Webadresse.');return;}
   window.addEventListener('load',async()=>{
