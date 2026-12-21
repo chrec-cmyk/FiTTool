@@ -1,4 +1,4 @@
-/* FiTTool 0.5: clear diary, calm colour, and a compact mobile workspace. */
+/* FiTTool 0.6: clear diary, calm colour, and a compact mobile workspace. */
 :root{--page:#f4f7f5;--ink:#1b3430;--muted:#60736e;--soft:#82918b;--border:#e0e8e3;--primary:#197c6e;--primary-dark:#116457;--primary-light:#e4f2ec;--protein:#7966bc;--fat:#ba812d;--carbs:#278d94;--shadow:0 6px 24px rgba(27,65,48,.035)}
 .page-content{padding:0}.brand-symbol{display:grid;place-items:center;background:var(--primary);color:white;width:40px;height:40px;border-radius:13px;flex-shrink:0}
 .brand-name{letter-spacing:-.05em}.brand-name small{letter-spacing:.07em;font-size:.57rem;white-space:nowrap;margin-top:3px}
