@@ -8,7 +8,7 @@
 @media (max-width:620px){.capture-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.capture-choice{min-height:110px}.barcode-result.card{padding:16px;margin-top:12px}.barcode-workflow .capture-camera-actions{display:flex;flex-wrap:wrap}}
 @media (min-width:621px){.capture-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* FiTTool 0.6: barcode image review and product / portion flow. */
+/* FiTTool 0.7: barcode image review and product / portion flow. */
 .barcode-photo-preview{border:1px solid var(--border);background:var(--page);border-radius:16px;padding:12px;margin:12px 0}
 .barcode-photo-preview img{display:block;max-height:270px;max-width:100%;width:auto;object-fit:contain;margin:0 auto;border-radius:10px}
 .barcode-photo-preview .fineprint{margin-top:8px;text-align:center}
