@@ -1,6 +1,6 @@
 # FiTTool
 
-## Version 0.6 – Barcodefoto mit einem Klick verarbeiten
+## Version 0.7 – zusätzlich gedruckte Barcode-Ziffern aus dem Foto lesen
 
 Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erfasste Kalorien, Rest beziehungsweise Überschreitung und Makronährstoffe. Die neue Timeline ordnet nach Essenszeit; alternativ lassen sich Einträge nach Frühstück, Mittagessen, Abendessen, Snack und Getränk gruppieren oder filtern. Die Angaben sind dein Ernährungstagebuch, keine Messung deines Energieverbrauchs.
 
@@ -20,7 +20,7 @@ Der getrennte Testbereich und der Trackingstart **1. Jänner 2027** bleiben erha
 
 Das persönliche Kalorienziel wird bei der einmaligen Migration auf 2.000 kcal mit Gültigkeit ab 20. Dezember 2026 gesetzt. Ein früherer undatierter Zielwert bleibt als Referenz erhalten, ohne ihm erfundene historische Gültigkeitsdaten zuzuweisen. Weitere Zieländerungen werden mit einem Gültigkeitsdatum gespeichert.
 
-Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.6**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
+Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.7**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
 
 ### Entwicklung und Prüfung
 
@@ -95,3 +95,8 @@ Testmahlzeiten, Fotos, Vorlagen, Notizen, Korrekturstände, Gewichte und Tagesbe
 Bereits vorhandene Einträge vor dem Startdatum bleiben bei der Aktualisierung erhalten und werden aus der regulären Ansicht ausgeschlossen. Über **Frühere Einträge prüfen** kann man sie nach Vorschau ausdrücklich in den Testbereich verschieben und dort gesammelt löschen. Reguläre Einträge ab dem Startdatum bleiben erhalten.
 
 Sicherungen enthalten beide Bereiche. Bisherige Daten und Sicherungen aus Version 0.2 lassen sich öffnen. Die innere Datenversion wird auf v2 aktualisiert, damit ältere App-Versionen die neuen Testdaten nicht versehentlich überschreiben. Verwende die aktuelle App auf beiden Geräten. Der Browser-Speicherschlüssel und das Passwort bleiben erhalten.
+
+
+### Gedruckte Barcode-Nummer erkennen (0.7)
+
+FiTTool versucht bei „Foto verarbeiten“ zuerst den Strichcode zu lesen und nutzt danach, falls erforderlich, eine zusätzliche **lokale Texterkennung** der Ziffern ober- oder unterhalb. Die Zahlen werden ohne Leerstellen geprüft; nur EAN-8, EAN-13 und UPC-A mit gültiger Prüfziffer werden verwendet. Die Texterkennung basiert auf Tesseract.js 6.0.1 und benötigt beim ersten Laden eine Internetverbindung. Text und Foto werden dafür auf dem Gerät verarbeitet; an Open Food Facts geht anschließend nur die Barcode-Nummer. Ist der Aufdruck unscharf, abgeschnitten oder ergibt die Erkennung mehrere gültige Codes, muss die Nummer manuell bestätigt bzw. eingegeben werden. Ein Gerätetest in Safari bzw. auf dem iPhone ist noch offen.
