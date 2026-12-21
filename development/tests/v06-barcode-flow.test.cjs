@@ -43,6 +43,7 @@ function makeApp(){
 
 test('photo preview requires an explicit process click, lookup shows grams, saves once',async()=>{
   const a=makeApp();
+  const baseline=JSON.parse(a.qa.state()).entries.length;
   await a.click('entry-barcode',{category:'Frühstück'});
   assert.equal(a.qa.modal(),'barcode');
   assert.match(a.html(),/Foto verarbeiten/);
@@ -64,11 +65,13 @@ test('photo preview requires an explicit process click, lookup shows grams, save
   a.node('#barcode-confirm').checked=true;
   await a.click('barcode-save');
   const state=JSON.parse(a.qa.state());
-  assert.equal(state.entries.length,1);
-  assert.equal(state.entries[0].category,'Frühstück');
-  assert.equal(state.entries[0].items[0].nutrients.kcal,200);
-  assert.equal(state.entries[0].items[0].nutrients.protein,8);
-  assert.equal(state.entries[0].items[0].nutrients.sugar,0);
-  assert.equal(state.entries[0].items[0].nutrients.fiber,null);
+  assert.equal(state.entries.length,baseline+1);
+  const added=state.entries.find(e=>e.title==='Produkt aus Foto');
+  assert.ok(added);
+  assert.equal(added.category,'Frühstück');
+  assert.equal(added.items[0].nutrients.kcal,200);
+  assert.equal(added.items[0].nutrients.protein,8);
+  assert.equal(added.items[0].nutrients.sugar,0);
+  assert.equal(added.items[0].nutrients.fiber,null);
   assert.equal(a.qa.modal(),undefined);
 });
