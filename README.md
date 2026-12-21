@@ -1,6 +1,6 @@
 # FiTTool
 
-## Version 0.5 – zusätzlich Barcode erfassen
+## Version 0.6 – Barcodefoto mit einem Klick verarbeiten
 
 Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erfasste Kalorien, Rest beziehungsweise Überschreitung und Makronährstoffe. Die neue Timeline ordnet nach Essenszeit; alternativ lassen sich Einträge nach Frühstück, Mittagessen, Abendessen, Snack und Getränk gruppieren oder filtern. Die Angaben sind dein Ernährungstagebuch, keine Messung deines Energieverbrauchs.
 
@@ -10,7 +10,7 @@ Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erf
 2. **Nährwerttabelle:** Etikettfoto hinzufügen, die Werte je 100 g, 100 ml oder bekannter Herstellerportion eintragen und die verzehrte Menge angeben. Alternativ kopierten Etiketttext übernehmen, beispielsweise über Live Text auf dem iPhone. Die App liest diesen eingefügten Text lokal; eine automatische OCR des Bildes in der App ist nicht enthalten. Mehrdeutige Tabellen erfordern eine manuelle Prüfung. Originalwerte bleiben für spätere Mengenänderungen erhalten.
 3. **Schriftlich:** Zum Beispiel „150 g Joghurt, 40 g Haferflocken und eine Banane“. Vorschläge entstehen lokal aus dem kleinen Offlinekatalog und deinen gespeicherten Produkten. Mengen, Zuordnung und unbekannte Werte werden vor dem Speichern geprüft. Eigene Produkte sind bei der Etiketterfassung wiederverwendbar.
 
-4. **Barcode erfassen:** Barcode mit der iPhone-Kamera fotografieren, Bild auswählen oder Ziffern eingeben. EAN-8, EAN-13 und UPC-A werden anhand ihrer Prüfziffer geprüft. Bei Bedarf werden die Produktdaten über die kostenlose Open-Food-Facts-Schnittstelle abgerufen. Der Barcode enthält keine Kalorienwerte; diese stammen aus der Datenbank. Produkt und Nährwertbasis vor dem Übernehmen mit der Verpackung vergleichen. Danach die tatsächlich gegessene Menge eingeben und die Portion in der vorhandenen Nährwert-Prüfmaske bestätigen. Bereits im eigenen Tagebuch gespeicherte Barcodeprodukte sind im aktiven Datenbereich wiederverwendbar. Bei fehlendem Treffer lässt sich die Tabelle manuell erfassen. Das Barcodefoto wird lokal analysiert und nicht an Open Food Facts übermittelt; an den externen Dienst geht lediglich die Produktnummer samt technisch erforderlichen Verbindungsdaten. Bilderkennung über die browserseitige BarcodeDetector-API bzw. Quagga2 1.14.1 (MIT, bei Bedarf vom versionierten jsDelivr-CDN geladen). Die Kamera-Funktion ist noch nicht auf einem echten iPhone getestet; manuelle Eingabe bleibt als Alternative verfügbar.
+4. **Barcode erfassen:** Barcode mit der iPhone-Kamera fotografieren oder Bild auswählen. Nach der Fotoaufnahme erscheint zuerst eine Vorschau; erst der ausdrückliche Klick auf **„Foto verarbeiten“** startet die lokale Barcode-Erkennung und die automatische Suche bei Open Food Facts. Bei einem Treffer zeigt FiTTool Produktname, Marke, Packungsangaben, verfügbare Nährwerte sowie Zutaten und Allergene, soweit vorhanden. Direkt darunter steht die Eingabe für die tatsächlich verzehrte Menge (Gramm bzw. bei Getränken Milliliter), mit sofortiger Portionsberechnung. Nach Abgleich mit der Verpackung kann ein einzelnes Produkt direkt als Mahlzeit gespeichert werden. Die zugeordnete Mahlzeitenkategorie bleibt erhalten. Bei einem zusammengesetzten Essen lässt sich das Produkt einem begonnenen Eintrag hinzufügen. Bereits lokal bestätigte Barcodeprodukte werden wiederverwendet; unbekannte Produkte können manuell erfasst werden. Die Barcode-Fotodatei wird nicht in das Tagebuch übernommen. Die externe Produktsuche benötigt Internet; die Bildlesebibliothek Quagga2 1.14.1 (MIT) wird bei Bedarf geladen. Ein echter iPhone-Kameratest steht weiterhin aus.
 
 **Woche** zeigt Montag bis Sonntag mit Tageskarten und einem Diagramm nach Mahlzeiten. Fehlende, unvollständige und zukünftige Tage bleiben erkennbar. Durchschnittswerte verwenden bestätigte Tage mit vollständigen Kalorien; jeder weitere Nährstoff erhält seine eigene Datengrundlage. Tage vor dem Trackingstart und zukünftige Tage fließen nicht in die Durchschnittswerte ein.
 
@@ -20,7 +20,7 @@ Der getrennte Testbereich und der Trackingstart **1. Jänner 2027** bleiben erha
 
 Das persönliche Kalorienziel wird bei der einmaligen Migration auf 2.000 kcal mit Gültigkeit ab 20. Dezember 2026 gesetzt. Ein früherer undatierter Zielwert bleibt als Referenz erhalten, ohne ihm erfundene historische Gültigkeitsdaten zuzuweisen. Weitere Zieländerungen werden mit einem Gültigkeitsdatum gespeichert.
 
-Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.5**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
+Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.6**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
 
 ### Entwicklung und Prüfung
 
