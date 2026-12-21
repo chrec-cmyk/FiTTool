@@ -2749,7 +2749,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(!barcodeState)return;
     const c=$('#barcode-code');
     if(c){
-      const code=c.value.replace(/[\\s-]/g,'');
+      const code=c.value.replace(/[\s-]/g,'');
       if(code!==barcodeState.code){barcodeState.code=code;barcodeState.product=null;barcodeState.reviewed=false;barcodeToken++;}
     }
     const q=$('#barcode-quantity');if(q)barcodeState.quantity=q.value;
