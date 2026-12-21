@@ -1,0 +1,32 @@
+name: FiTTool quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repository
+        uses: actions/checkout@v4
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify JavaScript syntax
+        run: |
+          node --check barcode.js
+          node --check development/core.js
+          node --check development/app.js
+          node --check development/capture.part.js
+          node --check sw.js
+      - name: Run unit tests
+        run: node --test development/tests/*.test.cjs
+      - name: Check generated index matches build sources
+        run: |
+          python3 development/build.py /tmp/fittool-build.html
+          cmp index.html /tmp/fittool-build.html
