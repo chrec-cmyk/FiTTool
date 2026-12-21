@@ -1,8 +1,10 @@
   // Capture UI: all values stay on this device. Embedded inside the app closure.
   let captureState = null;
+  let barcodeState=null,barcodeToken=0;
   const captureUnits = {g:'g', ml:'ml', portion:'Portion(en)'};
   const captureEmptyNutrients = () => Object.fromEntries(C.NUTRIENTS.map(k=>[k,null]));
   function captureReset(){ captureState=null; }
+  function barcodeReset(){barcodeState=null;barcodeToken++;}
   function captureRead(){
     if(!captureState)return;
     if(modal?.kind==='capture-label' && $('#capture-label-form')){
@@ -50,7 +52,7 @@
     const oldBasis=seed.nutritionBasis,valuesChanged=oldBasis&&C.NUTRIENTS.some(k=>oldBasis.nutrients[k]!==basis.nutrients[k]);
     const source=seed.source?C.clone(seed.source):{name:'Nährwerttabelle · manuell geprüft',url:'',reference:'',basis:''};
     source.basis='Originalwerte je '+fmt(basis.quantity,3)+' '+captureUnits[basis.unit]+(basis.preparation?' · '+basis.preparation:'')+(basis.energyNote?' · '+basis.energyNote:'');
-    if(valuesChanged&&seed.catalogId){source.name+=' · Werte manuell angepasst';}
+    if(valuesChanged&&(seed.catalogId||source.reference?.startsWith('barcode:'))){source.name='Barcode · lokal korrigiert';}
     const item=C.nutritionItem({...seed,id:seed.id||C.uuid(),name:s.name.trim(),nutritionBasis:{quantity:basis.quantity,unit:basis.unit,nutrients:basis.nutrients,preparation:basis.preparation,rawText:basis.rawText},consumedQuantity:{quantity:amount,unit:basis.unit},source,estimated:seed.estimated===true||!!(valuesChanged&&seed.catalogId),catalogId:valuesChanged?'':seed.catalogId||'',notes:seed.notes||'',assumptions:seed.assumptions||[],labelPhoto:s.photo===seed.labelPhoto?seed.labelPhoto:(S.preferences.storePhotos?s.photo:null)});
     return item;
   }
@@ -73,6 +75,77 @@
     const s=captureState;
     return `<form id="capture-text-form" data-form="capture-text" class="capture-form"><p class="dialog-content-note">Schreibe, was und wie viel du gegessen hast. Vorschläge entstehen lokal aus deinem Katalog und gespeicherten Produkten.</p><div class="field"><label for="capture-description">Deine Mahlzeit</label><textarea class="text-input" id="capture-description" rows="4" maxlength="6000" placeholder="150 g Joghurt, 40 g Haferflocken und eine Banane" autofocus>${esc(s.rawText)}</textarea><small>Mehrere Lebensmittel mit Komma, „und“ oder Zeilenumbruch trennen. Du kannst auch über deine iPhone-Tastatur diktieren.</small></div>${btn(s.items.length?'Vorschläge neu erstellen':'Vorschläge erstellen','capture-parse-text','primary','','spark')}${s.messages.length?`<div class="notice warning margintop"><ul>${s.messages.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}${s.items.length?`<div class="divider"></div>${field('Name der Mahlzeit','capture-text-title',s.title,'text','required maxlength="200"')}<div class="capture-text-results">${s.items.map(captureTextRow).join('')}</div><p class="fineprint">Unbekannte Lebensmittel bleiben als offene Angaben erhalten. Mit „Prüfen“ kannst du ihre Menge und Nährwerte ergänzen.</p><label class="checkbox-row"><input type="checkbox" id="capture-text-reviewed" ${s.reviewed?'checked':''} required><span>Die Vorschläge geprüft; offene Werte sind mir bekannt.</span></label>`:'<div class="capture-text-empty"><span>'+icon('edit')+'</span><h3>Ein Satz genügt zum Starten.</h3><p>Du prüfst die gefundenen Lebensmittel, bevor etwas in deinem Tagebuch gespeichert wird.</p></div>'}</form>`;
   }
+
+  function barcodeSaved(code){
+    if(!window.FitBarcode)return null;
+    for(const entry of [...S.templates,...S.entries.slice().reverse()])for(const item of entry.items||[]){
+      const ref=item.source?.reference||'';
+      if(!ref.startsWith('barcode:')||!item.nutritionBasis)continue;
+      try{if(window.FitBarcode.sameCode(ref.slice(8),code))return C.clone(item);}catch(_){}
+    }
+    return null;
+  }
+  function barcodeRead(){
+    if(!barcodeState)return;
+    if($('#barcode-code'))barcodeState.code=val('#barcode-code');
+    if($('#barcode-quantity'))barcodeState.quantity=val('#barcode-quantity');
+  }
+  function barcodeBody(){
+    const b=barcodeState,p=b?.product;
+    return `<div class="capture-form"><div class="notice info"><strong>Barcode fotografieren oder Nummer eingeben</strong><p>Das Bild wird nur auf deinem Gerät gelesen. Zur Produktsuche wird nur die Nummer an Open Food Facts geschickt. Menge und Tagebuch bleiben lokal.</p></div>
+      <div class="capture-camera-actions"><label class="btn secondary" for="barcode-camera">${icon('camera')}Fotografieren<input class="sr-only" type="file" id="barcode-camera" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment"></label><label class="btn ghost" for="barcode-gallery">${icon('upload')}Bild auswählen<input class="sr-only" type="file" id="barcode-gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label></div>
+      <div class="field"><label for="barcode-code">Barcode-Nummer (EAN-8, EAN-13, UPC-A)</label><input id="barcode-code" class="text-input" type="text" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Barcode-Ziffern" value="${esc(b.code)}"></div>
+      <div class="button-row">${btn('Produkt suchen','barcode-lookup','primary','','search')}${p?btn('Online erneut prüfen','barcode-online','ghost small'):''}</div>
+      <p class="small-text" role="status" aria-live="polite">${esc(b.status)}</p>
+      ${b.warning?`<div class="notice warning"><p>${esc(b.warning)}</p></div>`:''}
+      ${p?`<div class="barcode-result card"><span class="badge muted">${p.fromLocal?'Bereits lokal gespeichert':'Open Food Facts'}</span><h3>${esc(p.name)}</h3><p class="small-text">${esc([p.brand,p.packaging,'Barcode '+p.code].filter(Boolean).join(' · '))}</p><p class="hint">Angaben je 100 ${p.unit} · Bitte mit Verpackung vergleichen!</p><div class="capture-preview-values">${['kcal','protein','carbs','fat'].map(k=>`<div><span>${nutrientNames[k]}</span><strong>${fmt(p.nutrients[k],k==='kcal'?0:1)} <small>${k==='kcal'?'kcal':'g'}</small></strong></div>`).join('')}</div>
+      ${field('Wie viel davon gegessen/getrunken ('+p.unit+')?','barcode-quantity',b.quantity,'text','inputmode="decimal" placeholder="z. B. 80"')}
+      ${btn('Menge und Nährwerte prüfen','barcode-use','primary','','check')}</div>`:''}
+      <div class="divider"></div><p class="fineprint">Produkt nicht gefunden? Du kannst die Etikettwerte selbst eintragen. Das Barcodefoto wird nicht gespeichert und nicht hochgeladen. Die kostenlose Bilderkennung benötigt unter Umständen beim ersten Laden Internet.</p>
+      ${btn('Nährwerte selbst eingeben','barcode-manual','secondary','','edit')}</div>`;
+  }
+  async function barcodeLookup(force=false){
+    barcodeRead();const B=window.FitBarcode;
+    if(!B)throw Error('Barcode-Erkennung nicht verfügbar. Bitte FiTTool online neu laden.');
+    const code=B.normalizeCode(barcodeState.code),token=++barcodeToken;
+    barcodeState.code=code;barcodeState.product=null;barcodeState.status='Produktsuche läuft …';barcodeState.warning='';
+    if(!force){
+      const own=barcodeSaved(code);
+      if(own){
+        barcodeState.product={code,name:own.name,brand:'',packaging:'',unit:own.nutritionBasis.unit,nutrients:C.clone(own.nutritionBasis.nutrients),fromLocal:true,seed:own};
+        barcodeState.status='Aus deinem verschlüsselten Tagebuch übernommen.';renderModal();return;
+      }
+    }
+    renderModal();
+    try{
+      const data=await B.lookup(code);
+      if(token!==barcodeToken||modal?.kind!=='barcode')return;
+      barcodeState.product=data;
+      barcodeState.status=data?'Produkt gefunden – Verpackungsangaben prüfen.':'Für diesen Barcode gibt es noch keinen Eintrag.';
+      barcodeState.warning=data?.warnings?.join(' ')||'';
+    }catch(err){
+      if(token!==barcodeToken||modal?.kind!=='barcode')return;
+      barcodeState.warning=err.message;barcodeState.status='Keine automatische Übernahme.';
+    }
+    renderModal();
+  }
+  function barcodeContinue(withProduct){
+    barcodeRead();
+    const b=barcodeState,B=window.FitBarcode,code=B.normalizeCode(b.code),p=withProduct?b.product:null;
+    if(withProduct&&!p)throw Error('Bitte zuerst das Produkt nachschlagen.');
+    let seed;
+    if(p){
+      seed=p.seed?{...C.clone(p.seed),id:C.uuid()}: {id:C.uuid(),name:p.name,estimated:false,source:{name:'Barcode · Open Food Facts',url:p.sourceURL||'https://world.openfoodfacts.org/product/'+encodeURIComponent(code),reference:'barcode:'+code,basis:'Originalangaben je 100 '+p.unit,retrievedAt:p.retrievedAt||new Date().toISOString()},nutritionBasis:{quantity:100,unit:p.unit,nutrients:C.clone(p.nutrients),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:p.unit},nutrients:C.clone(p.nutrients),grams:p.unit==='g'?100:null,notes:p.brand?'Marke: '+p.brand:'',assumptions:[]};
+    }else{
+      seed={id:C.uuid(),name:'',estimated:false,source:{name:'Barcode · eigene Angaben',url:'',reference:'barcode:'+code,basis:'Verpackung manuell geprüft'},nutritionBasis:{quantity:100,unit:'g',nutrients:captureEmptyNutrients(),preparation:'',rawText:''},consumedQuantity:{quantity:100,unit:'g'},grams:100,nutrients:captureEmptyNutrients(),assumptions:[]};
+    }
+    captureState=captureLabelState(seed);
+    captureState.originEditor=b.fromEditor;
+    if(b.quantity)captureState.quantity=b.quantity;
+    captureState.messages=p?.warnings||[];
+    barcodeReset();openModal('capture-label');
+  }
+
   function captureModalSpec(kind){
     if(kind==='capture-discard')return {title:'Eingabe verlassen?',body:'<p class="dialog-content-note">Deine Änderungen in dieser Eingabemaske sind noch nicht übernommen. Möchtest du sie verwerfen?</p>',foot:btn('Weiter bearbeiten','capture-keep','secondary')+btn('Änderungen verwerfen','capture-discard-confirm','danger'),wide:false};
     if(!captureState)return null;
@@ -101,6 +174,20 @@
     return true;
   }
   async function captureAction(action,target){
+    if(action==='entry-barcode'){
+      const fromEditor=modal?.kind==='editor',fromChoose=modal?.kind==='choose-entry';
+      if(fromEditor)readDraft();
+      if(!fromEditor&&!fromChoose)newDraft('barcode');
+      if(!draft)newDraft('barcode');
+      const category=target?.dataset?.category||(fromChoose?draft?.category:null);
+      if(C.CATEGORIES.includes(category))draft.category=category;
+      if(!fromEditor)draft.source='barcode';
+      barcodeState={code:'',quantity:'',product:null,status:'',warning:'',fromEditor};
+      openModal('barcode');return true;
+    }
+    if(action==='barcode-lookup'||action==='barcode-online'){await barcodeLookup(action==='barcode-online');return true;}
+    if(action==='barcode-use'){barcodeContinue(true);return true;}
+    if(action==='barcode-manual'){barcodeContinue(false);return true;}
     if(action==='entry-label'||action==='entry-text'){
       const fromEditor=modal?.kind==='editor',fromChoose=modal?.kind==='choose-entry';
       if(fromEditor)readDraft();
