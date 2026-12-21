@@ -1,14 +1,16 @@
 # FiTTool
 
-## Version 0.4 – Essen, Etikett oder Text
+## Version 0.5 – zusätzlich Barcode erfassen
 
 Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erfasste Kalorien, Rest beziehungsweise Überschreitung und Makronährstoffe. Die neue Timeline ordnet nach Essenszeit; alternativ lassen sich Einträge nach Frühstück, Mittagessen, Abendessen, Snack und Getränk gruppieren oder filtern. Die Angaben sind dein Ernährungstagebuch, keine Messung deines Energieverbrauchs.
 
-### Drei Erfassungswege
+### Vier Erfassungswege
 
 1. **Essen fotografieren:** Kamera oder Mediathek auswählen. Die externe Fotoanalyse erfolgt weiterhin bewusst und manuell über den vorbereiteten ChatGPT-Text. Ergebnisse werden geprüft übernommen. Ein Foto kann auch zunächst als offener Eintrag gespeichert und später ausgewertet werden.
 2. **Nährwerttabelle:** Etikettfoto hinzufügen, die Werte je 100 g, 100 ml oder bekannter Herstellerportion eintragen und die verzehrte Menge angeben. Alternativ kopierten Etiketttext übernehmen, beispielsweise über Live Text auf dem iPhone. Die App liest diesen eingefügten Text lokal; eine automatische OCR des Bildes in der App ist nicht enthalten. Mehrdeutige Tabellen erfordern eine manuelle Prüfung. Originalwerte bleiben für spätere Mengenänderungen erhalten.
 3. **Schriftlich:** Zum Beispiel „150 g Joghurt, 40 g Haferflocken und eine Banane“. Vorschläge entstehen lokal aus dem kleinen Offlinekatalog und deinen gespeicherten Produkten. Mengen, Zuordnung und unbekannte Werte werden vor dem Speichern geprüft. Eigene Produkte sind bei der Etiketterfassung wiederverwendbar.
+
+4. **Barcode erfassen:** Barcode mit der iPhone-Kamera fotografieren, Bild auswählen oder Ziffern eingeben. EAN-8, EAN-13 und UPC-A werden anhand ihrer Prüfziffer geprüft. Bei Bedarf werden die Produktdaten über die kostenlose Open-Food-Facts-Schnittstelle abgerufen. Der Barcode enthält keine Kalorienwerte; diese stammen aus der Datenbank. Produkt und Nährwertbasis vor dem Übernehmen mit der Verpackung vergleichen. Danach die tatsächlich gegessene Menge eingeben und die Portion in der vorhandenen Nährwert-Prüfmaske bestätigen. Bereits im eigenen Tagebuch gespeicherte Barcodeprodukte sind im aktiven Datenbereich wiederverwendbar. Bei fehlendem Treffer lässt sich die Tabelle manuell erfassen. Das Barcodefoto wird lokal analysiert und nicht an Open Food Facts übermittelt; an den externen Dienst geht lediglich die Produktnummer samt technisch erforderlichen Verbindungsdaten. Bilderkennung über die browserseitige BarcodeDetector-API bzw. Quagga2 1.14.1 (MIT, bei Bedarf vom versionierten jsDelivr-CDN geladen). Die Kamera-Funktion ist noch nicht auf einem echten iPhone getestet; manuelle Eingabe bleibt als Alternative verfügbar.
 
 **Woche** zeigt Montag bis Sonntag mit Tageskarten und einem Diagramm nach Mahlzeiten. Fehlende, unvollständige und zukünftige Tage bleiben erkennbar. Durchschnittswerte verwenden bestätigte Tage mit vollständigen Kalorien; jeder weitere Nährstoff erhält seine eigene Datengrundlage. Tage vor dem Trackingstart und zukünftige Tage fließen nicht in die Durchschnittswerte ein.
 
@@ -18,13 +20,13 @@ Der getrennte Testbereich und der Trackingstart **1. Jänner 2027** bleiben erha
 
 Das persönliche Kalorienziel wird bei der einmaligen Migration auf 2.000 kcal mit Gültigkeit ab 20. Dezember 2026 gesetzt. Ein früherer undatierter Zielwert bleibt als Referenz erhalten, ohne ihm erfundene historische Gültigkeitsdaten zuzuweisen. Weitere Zieländerungen werden mit einem Gültigkeitsdatum gespeichert.
 
-Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.4**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
+Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.5**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
 
 ### Entwicklung und Prüfung
 
 Die nachvollziehbaren Quellen stehen unter `development/`; die veröffentlichte Anwendung bleibt die statische `index.html` im Hauptverzeichnis. Im Repository-Hauptverzeichnis lässt sich die Datei mit `python3 development/build.py index.html` neu erzeugen. Die funktionalen Prüfungen laufen mit `node --test development/tests/*.test.cjs`. Die Datei `qa-responsive.html` bietet feste Browserbreiten für die Darstellungsprüfung; sie ersetzt keinen Kameratest auf einem echten iPhone.
 
-Die Anwendung enthält keine kostenpflichtige API und sendet weder Foto noch Tagebuch automatisch an einen Auswertungsdienst. Für die freiwillige ChatGPT-Auswertung gelten die Bedingungen und Nutzungsgrenzen des vorhandenen Zugangs. Withings und automatischer Geräteabgleich bleiben offen.
+Die Anwendung enthält keine kostenpflichtige API. Für Barcode-Produktabfragen wird nach deiner Aktion die Nummer an Open Food Facts gesendet; dein Foto, die Menge und dein Tagebuch nicht. Produktdaten sind Community-Angaben, keine garantierten Messwerte. Für die freiwillige ChatGPT-Auswertung gelten die Bedingungen und Nutzungsgrenzen des vorhandenen Zugangs. Withings und automatischer Geräteabgleich bleiben offen.
 
 Offizielle Hilfe für kopierten Etiketttext: [Apple Live Text](https://support.apple.com/de-at/120004).
 
