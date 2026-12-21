@@ -1,5 +1,5 @@
 
-/* FiTTool 0.6 – local barcode decoding, product lookup, and quantity entry.
+/* FiTTool 0.7 – local barcode and printed-number decoding, product lookup, and quantity entry.
  * Photo stays in the browser; requests to Open Food Facts contain only the barcode.
  * Quagga2 is loaded from pinned public CDNs only when the browser lacks a scanner.
  */
@@ -167,6 +167,113 @@
       return canvas.toDataURL('image/png');
     }finally{URL.revokeObjectURL(url);}
   }
+
+  // A barcode often has its GTIN/EAN digits printed immediately below (or above)
+  // the bars. Tesseract OCR is an optional local fallback if bar decoding fails.
+  const OCR_LIBRARIES=[
+    'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@6.0.1/dist/tesseract.min.js'
+  ];
+  let ocrLibraryPromise=null;
+  function extractPrintedCodes(input){
+    if(typeof input!=='string'||input.length>30000)return [];
+    const candidates=[],seen=new Set();
+    function add(value){
+      const digits=value.replace(/[^0-9]/g,'');
+      if(![8,12,13].includes(digits.length))return;
+      try{
+        const code=normalizeCode(digits);
+        if(!seen.has(code)){seen.add(code);candidates.push(code);}
+      }catch(_){ /* OCR result did not pass EAN/UPC check digit validation */ }
+    }
+    const lines=input.normalize('NFKC').split(/\r?\n/);
+    for(const line of lines){
+      // OCR often reads "4 006381 333931" instead of "4006381333931".
+      // Avoid concatenating unrelated numbers separated by words/letters.
+      const chunks=line.match(/[0-9][0-9 \t-]{5,32}[0-9]/g)||[];
+      for(const chunk of chunks)add(chunk);
+      add(line);
+    }
+    // Some OCR engines split the three groups of an EAN into separate lines.
+    if(!candidates.length&&lines.length<=4)add(lines.join(''));
+    return candidates;
+  }
+  async function loadTesseract(){
+    if(root.Tesseract&&typeof root.Tesseract.createWorker==='function')return root.Tesseract;
+    if(!ocrLibraryPromise)ocrLibraryPromise=(async()=>{
+      let lastError;
+      for(const src of OCR_LIBRARIES){
+        try{
+          await new Promise((resolve,reject)=>{
+            const script=document.createElement('script');
+            const timeout=setTimeout(()=>{script.remove();reject(Error('OCR-Ladezeit überschritten.'));},15000);
+            script.src=src;script.async=true;script.referrerPolicy='no-referrer';
+            script.onload=()=>{clearTimeout(timeout);root.Tesseract?.createWorker?resolve():reject(Error('OCR-Modul nicht gestartet.'));};
+            script.onerror=()=>{clearTimeout(timeout);script.remove();reject(Error('OCR-Modul konnte nicht geladen werden.'));};
+            document.head.appendChild(script);
+          });
+          return root.Tesseract;
+        }catch(error){lastError=error;}
+      }
+      throw lastError||Error('Die lokale Texterkennung ist nicht verfügbar.');
+    })().catch(error=>{ocrLibraryPromise=null;throw error;});
+    return ocrLibraryPromise;
+  }
+  async function barcodeTextCrops(file){
+    // Crops from several vertical areas catch numbers printed both above and
+    // below a barcode, regardless of the barcode's position in the photo.
+    const src=URL.createObjectURL(file);
+    try{
+      const img=new Image();
+      await new Promise((resolve,reject)=>{
+        img.onload=resolve;img.onerror=()=>reject(Error('Das Bild konnte nicht geöffnet werden.'));img.src=src;
+      });
+      const width=img.naturalWidth,height=img.naturalHeight;
+      if(!width||!height)throw Error('Das Barcodebild hat keine gültige Größe.');
+      const positions=[[0,.35],[.25,.60],[.52,.87],[.70,1]];
+      const result=[];
+      for(const [top,bottom] of positions){
+        const y=Math.floor(height*top),h=Math.max(1,Math.floor(height*bottom)-y);
+        const scale=Math.min(2,1800/width,850/h);
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(width*scale));
+        canvas.height=Math.max(1,Math.round(h*scale));
+        const context=canvas.getContext('2d',{willReadFrequently:true});
+        if(!context)continue;
+        context.filter='grayscale(100%) contrast(160%)';
+        context.drawImage(img,0,y,width,h,0,0,canvas.width,canvas.height);
+        result.push(canvas);
+      }
+      return result;
+    }finally{URL.revokeObjectURL(src);}
+  }
+  async function recognizePrintedNumber(file){
+    const tesseract=await loadTesseract();
+    let worker;
+    try{
+      worker=await tesseract.createWorker('eng');
+      await worker.setParameters({
+        tessedit_char_whitelist:'0123456789',
+        tessedit_pageseg_mode:String(tesseract.PSM?.SPARSE_TEXT||11)
+      });
+      const full=await worker.recognize(file);
+      const fullCodes=extractPrintedCodes(full?.data?.text||'');
+      if(fullCodes.length===1)return fullCodes[0];
+      if(fullCodes.length>1)throw Error('Mehrere gültige Nummern erkannt. Bitte die Barcode-Ziffern auf der Verpackung kontrollieren und manuell auswählen.');
+      const crops=await barcodeTextCrops(file);
+      const hits=new Set();
+      await worker.setParameters({tessedit_pageseg_mode:String(tesseract.PSM?.SINGLE_LINE||7)});
+      for(const crop of crops){
+        const result=await worker.recognize(crop);
+        for(const code of extractPrintedCodes(result?.data?.text||''))hits.add(code);
+        if(hits.size>1)break;
+      }
+      if(hits.size>1)throw Error('Mehrere gültige Nummern erkannt. Bitte die richtige Barcode-Nummer manuell eingeben.');
+      return [...hits][0]||null;
+    }finally{
+      if(worker)await worker.terminate();
+    }
+  }
   async function scanPhoto(file){
     if(typeof Blob==='undefined'||!(file instanceof Blob)||!file.size||file.size>20*1024*1024)
       throw Error('Bitte ein Foto des Barcodes mit höchstens 20 MB auswählen.');
@@ -174,21 +281,33 @@
       throw Error('Unterstützt: JPEG, PNG, WebP oder auf deinem Gerät lesbare HEIC-Fotos.');
     const native=await detectNative(file);
     if(native)return native;
-    const quagga=await loadQuagga();
-    const url=URL.createObjectURL(file);
+    // The usual barcode-reader remains fast for clear bars. When it cannot
+    // decode the bars, also read the printed EAN/GTIN digits on this same photo.
+    let scanFailure=null;
     try{
-      const direct=await decodeQuagga(quagga,url,{size:1800});
-      if(direct)return direct;
-      const smaller=await decodeQuagga(quagga,url,{size:1100,halfSample:false});
-      if(smaller)return smaller;
-      let enhanced;
-      try{enhanced=await highContrastSource(file);}catch(_){}
-      if(enhanced){
-        const contrast=await decodeQuagga(quagga,enhanced,{size:1600,grayscale:true});
-        if(contrast)return contrast;
-      }
-      throw Error('Kein gut lesbarer Barcode erkannt. Bitte den Strichcode nah, gerade und bei gutem Licht fotografieren. Alternativ Ziffern eingeben.');
-    }finally{URL.revokeObjectURL(url);}
+      const quagga=await loadQuagga();
+      const url=URL.createObjectURL(file);
+      try{
+        for(const options of [{size:1800},{size:1100,halfSample:false}]){
+          try{const code=await decodeQuagga(quagga,url,options);if(code)return code;}
+          catch(error){scanFailure=error;}
+        }
+        try{
+          const enhanced=await highContrastSource(file);
+          const code=await decodeQuagga(quagga,enhanced,{size:1600,grayscale:true});
+          if(code)return code;
+        }catch(error){scanFailure=error;}
+      }finally{URL.revokeObjectURL(url);}
+    }catch(error){scanFailure=error;}
+    try{
+      const printed=await recognizePrintedNumber(file);
+      if(printed)return printed;
+    }catch(error){
+      if(/Mehrere gültige Nummern/.test(error.message))throw error;
+      scanFailure=error;
+    }
+    throw Error('Weder Strichcode noch aufgedruckte Barcode-Nummer konnten sicher erkannt werden. Bitte die Nummer ober- oder unterhalb des Strichcodes gut lesbar fotografieren oder die Ziffern eingeben.'+
+      (scanFailure?' Die lokale Texterkennung benötigt beim ersten Mal eine Internetverbindung.':''));
   }
-  root.FitBarcode=Object.freeze({normalizeCode,sameCode,parseProduct,lookup,scanPhoto});
+  root.FitBarcode=Object.freeze({normalizeCode,sameCode,parseProduct,lookup,scanPhoto,extractPrintedCodes,recognizePrintedNumber});
 })(typeof window!=='undefined'?window:globalThis);
