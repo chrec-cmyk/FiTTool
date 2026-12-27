@@ -22,7 +22,7 @@ function makeApp(){
   for(const name of ['core.js','vault.js','foods.js','intake.js','../barcode.js'])
     vm.runInContext(fs.readFileSync(path.join(base,name),'utf8'),ctx);
   let scanned=0,lookups=0;
-  sandbox.FitBarcode={...sandbox.FitBarcode,scanPhoto:async()=>{scanned++;return '4006381333931';}};
+  sandbox.FitBarcode={...sandbox.FitBarcode,scanPhotoDetailed:async()=>{scanned++;return {code:'4006381333931',method:'printed-and-bars'};}};
   sandbox.FitBarcode.lookup=async code=>{
     lookups++;assert.equal(code,'4006381333931');
     return {code,name:'Produkt aus Foto',brand:'Testmarke',packaging:'500 g',unit:'g',
@@ -57,6 +57,7 @@ test('photo preview requires an explicit process click, lookup shows grams, save
   assert.equal(a.stats().scanned,1);
   assert.equal(a.stats().lookups,1);
   assert.match(a.html(),/Produkt aus Foto/);
+  assert.match(a.html(),/Aufdruck und Strichcode stimmen überein/);
   assert.match(a.html(),/Verzehrte Menge \(g\)/);
   // The headless DOM mock does not parse input markup into nodes, unlike a browser.
   a.node('#barcode-code').value='4006381333931';

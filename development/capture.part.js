@@ -91,7 +91,7 @@
     const c=$('#barcode-code');
     if(c){
       const code=c.value.replace(/[\s-]/g,'');
-      if(code!==barcodeState.code){barcodeState.code=code;barcodeState.product=null;barcodeState.reviewed=false;barcodeToken++;}
+      if(code!==barcodeState.code){barcodeState.method='';barcodeState.code=code;barcodeState.product=null;barcodeState.reviewed=false;barcodeToken++;}
     }
     const q=$('#barcode-quantity');if(q)barcodeState.quantity=q.value;
     const ok=$('#barcode-confirm');if(ok)barcodeState.reviewed=ok.checked;
@@ -107,10 +107,11 @@
     return `<div class="capture-form barcode-workflow">
       <div class="notice info"><strong>1 · Barcode fotografieren</strong><p>Fotografiere den Strichcode mitsamt der aufgedruckten Nummer darüber oder darunter. Das Foto bleibt auf deinem Gerät. Danach genügt ein Klick auf „Foto verarbeiten“.</p></div>
       <div class="capture-camera-actions"><label class="btn secondary" for="barcode-camera">${icon('camera')}Foto aufnehmen<input class="sr-only" type="file" id="barcode-camera" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment"></label><label class="btn ghost" for="barcode-gallery">${icon('upload')}Bild auswählen<input class="sr-only" type="file" id="barcode-gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label></div>
-      ${b.previewURL?`<div class="barcode-photo-preview"><img src="${esc(b.previewURL)}" alt="Gewähltes Barcodefoto"><p class="fineprint">Foto ausgewählt, noch nicht verarbeitet</p></div>`:''}
+      ${b.previewURL?`<div class="barcode-photo-preview"><img src="${esc(b.previewURL)}" alt="Gewähltes Barcodefoto"><p class="fineprint">${b.processing?'Foto wird lokal verarbeitet':b.method?'Foto verarbeitet':'Foto ausgewählt'}</p></div>`:''}
       <p class="small-text" role="status" aria-live="polite">${esc(b.status||'Bitte den Barcode aufnehmen.')}</p>
       ${btn(b.processing?'Verarbeitung läuft …':'Foto verarbeiten','barcode-process','primary',b.photoFile&&!b.processing?'':'disabled','search')}
-      <details class="barcode-manual-entry"><summary>Alternativ: Barcode-Nummer eintippen</summary>${field('EAN-8, EAN-13 oder UPC-A','barcode-code',b.code,'text','inputmode="numeric" maxlength="24" autocomplete="off"')}${btn('Produkt anhand der Nummer suchen','barcode-lookup','secondary','','search')}</details>
+      <details class="barcode-manual-entry" ${b.warning&&!p?'open':''}><summary>Alternativ: Barcode-Nummer eintippen</summary>${field('EAN-8, EAN-13 oder UPC-A','barcode-code',b.code,'text','inputmode="numeric" maxlength="24" autocomplete="off"')}${btn('Produkt anhand der Nummer suchen','barcode-lookup','secondary','','search')}</details>
+      ${b.code?`<p class="small-text"><strong>Produktnummer: ${esc(b.code)}</strong>${b.method==='printed-and-bars'?' · Aufdruck und Strichcode stimmen überein.':b.method==='printed'?' · Aufgedruckte Nummer erkannt.':b.method==='bars'?' · Nur Strichcode erkannt; bitte die Nummer auf der Verpackung prüfen.':''}</p>`:''}
       ${b.warning?`<div class="notice warning"><p>${esc(b.warning)}</p></div>`:''}
       ${p?`<div class="barcode-result card"><span class="badge green">2 · Produkt gefunden</span><h3>${esc(p.name)}</h3><p class="small-text">${esc([p.brand,p.packaging,p.serving,'Barcode: '+p.code].filter(Boolean).join(' · '))}</p><p class="fineprint">${p.fromLocal?'Bereits lokal bestätigt':'Open Food Facts'} · Nährwerte je ${p.seed?.nutritionBasis?.quantity||100} ${p.unit}. Angaben mit der Verpackung vergleichen!</p>
         <div class="capture-preview-values">${['kcal','protein','carbs','fat'].map(k=>`<div><span>${nutrientNames[k]}</span><strong>${fmt(p.nutrients[k],k==='kcal'?0:1)} <small>${k==='kcal'?'kcal':'g'}</small></strong></div>`).join('')}</div>
@@ -162,11 +163,12 @@
     barcodeRead();if(!barcodeState.photoFile)throw Error('Bitte zuerst einen Barcode fotografieren.');
     const B=window.FitBarcode;if(!B)throw Error('Barcode-Leser nicht verfügbar. Bitte FiTTool mit Internet neu öffnen.');
     const file=barcodeState.photoFile,token=++barcodeToken;
-    barcodeState.processing=true;barcodeState.product=null;barcodeState.reviewed=false;barcodeState.warning='';barcodeState.status='Barcode wird im Foto erkannt …';renderModal();
+    barcodeState.processing=true;barcodeState.product=null;barcodeState.reviewed=false;barcodeState.warning='';barcodeState.status='Aufgedruckte Nummer und Strichcode werden lokal gelesen …';renderModal();
     try{
-      const code=await B.scanPhoto(file);
+      const recognized=await B.scanPhotoDetailed(file);
+      const code=recognized.code;
       if(token!==barcodeToken||modal?.kind!=='barcode')return;
-      barcodeState.code=code;barcodeState.processing=false;barcodeState.status='Barcode erkannt: '+code;
+      barcodeState.code=code;barcodeState.method=recognized.method;barcodeState.processing=false;barcodeState.status='Barcode erkannt: '+code;
       renderModal();await barcodeLookup(false,code);
     }catch(err){
       if(token!==barcodeToken||modal?.kind!=='barcode')return;
@@ -235,7 +237,7 @@
       const category=target?.dataset?.category||(fromChoose?draft?.category:null);
       if(C.CATEGORIES.includes(category))draft.category=category;
       if(!fromEditor)draft.source='barcode';
-      barcodeState={code:'',quantity:'',product:null,status:'',warning:'',fromEditor,photoFile:null,previewURL:'',processing:false,reviewed:false};
+      barcodeState={code:'',method:'',quantity:'',product:null,status:'',warning:'',fromEditor,photoFile:null,previewURL:'',processing:false,reviewed:false};
       openModal('barcode');return true;
     }
     if(action==='barcode-lookup'||action==='barcode-online'){await barcodeLookup(action==='barcode-online');return true;}

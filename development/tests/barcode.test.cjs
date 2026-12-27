@@ -127,3 +127,38 @@ test('printed-code OCR does not silently pick between two valid different number
     await assert.rejects(()=>barcode.recognizePrintedNumber(new Blob(['photo'],{type:'image/jpeg'})),/Mehrere gültige Nummern/);
   }finally{globalThis.Tesseract=before;}
 });
+
+
+test('printed digits are always read even when the native scanner succeeds', async () => {
+  const previous={BarcodeDetector:globalThis.BarcodeDetector,createImageBitmap:globalThis.createImageBitmap,Tesseract:globalThis.Tesseract};
+  let calls=0;
+  try {
+    globalThis.BarcodeDetector=class {static async getSupportedFormats(){return ['ean_13'];} async detect(){return [{rawValue:'4006381333931'}];}};
+    globalThis.createImageBitmap=async()=>({close(){}});
+    globalThis.Tesseract={async createWorker(){return {async setParameters(){},async recognize(){calls++;return {data:{text:'4 006381 333931'}};},async terminate(){}};}};
+    assert.deepEqual(await barcode.scanPhotoDetailed(new Blob(['photo'],{type:'image/png'})),{code:'4006381333931',method:'printed-and-bars'});
+    assert.equal(calls,1);
+    globalThis.Tesseract={async createWorker(){return {async setParameters(){},async recognize(){return {data:{text:'96385074'}};},async terminate(){}};}};
+    await assert.rejects(()=>barcode.scanPhotoDetailed(new Blob(['photo'],{type:'image/png'})),/stimmen nicht überein/);
+  }finally{Object.assign(globalThis,previous);}
+});
+test('code resolution labels fallback and refuses mismatches',()=>{
+  assert.deepEqual(barcode.selectPhotoCode('036000291452','0036000291452'),{code:'036000291452',method:'printed-and-bars'});
+  assert.deepEqual(barcode.selectPhotoCode('96385074',null),{code:'96385074',method:'printed'});
+  assert.deepEqual(barcode.selectPhotoCode(null,'96385074'),{code:'96385074',method:'bars'});
+  assert.throws(()=>barcode.selectPhotoCode('96385074','4006381333931'),/stimmen nicht überein/);
+  assert.throws(()=>barcode.selectPhotoCode(null,null),/sicher erkannt/);
+  assert.deepEqual(barcode.extractPrintedCodes('Charge 1000 Packung 123456789'),[]);
+});
+
+test('published CSP allows local scanner resources and only the intended external product endpoint',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const base=path.resolve(__dirname,'../..');
+  const shell=fs.readFileSync(path.join(base,'development/shell.html'),'utf8');
+  assert.match(shell,/connect-src 'self' blob: https:\/\/world\.openfoodfacts\.org\/api\/v2\/product\/;/);
+  assert.match(shell,/script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self';/);
+  const script=fs.readFileSync(path.join(base,'barcode.js'),'utf8');
+  assert.doesNotMatch(script,/cdn\.jsdelivr\.net|unpkg\.com/);
+  for(const name of ['quagga.min.js','tesseract.min.js','worker.min.js','tesseract-core-lstm.js','tesseract-core-lstm.wasm','eng.traineddata.gz'])
+    assert.ok(fs.statSync(path.join(base,'vendor/barcode',name)).size>1000,name);
+});

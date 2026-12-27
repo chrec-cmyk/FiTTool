@@ -1,12 +1,13 @@
-/* FiTTool 0.7. Only public app files enter this cache; diary data stays in its encrypted local vault. */
+/* FiTTool 0.8. Only public app files enter this cache; diary data stays in its encrypted local vault. */
 'use strict';
 const BASE = new URL('./', self.location.href);
-const VERSION = '2026-12-21-7';
+const VERSION = '2026-12-27-8';
 const CACHE_PREFIX = 'fittool-app:' + encodeURIComponent(BASE.pathname) + ':';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const INDEX = new URL('index.html', BASE).href;
 const ASSETS = ['index.html', 'barcode.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].map(path => new URL(path, BASE).href);
-const ALLOWED = new Set(ASSETS);
+const OPTIONAL = ['quagga.min.js','tesseract.min.js','worker.min.js','tesseract-core-lstm.js','tesseract-core-lstm.wasm','eng.traineddata.gz'].map(file=>new URL('vendor/barcode/'+file,BASE).href);
+const ALLOWED = new Set([...ASSETS,...OPTIONAL]);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);

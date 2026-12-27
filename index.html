@@ -2,7 +2,7 @@
 <html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#f4f7f5">
 <meta name="description" content="FiTTool: dein lokales Ernährungs- und Gewichtstagebuch. Demo ohne zusätzliche Dienste.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://world.openfoodfacts.org/api/v2/product/; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FiTTool"><title>FiTTool · Dein Tag im Blick</title><style>:root {
   color-scheme: light;
   --page: #f3f6fb;
@@ -2416,7 +2416,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(mode==='locked'){renderAuth();return;}
     const title=page==='today'?'Dein Tag im Blick':page==='week'?'Deine Woche im Blick':page==='history'?'Deine Entwicklung':'Dein FiTTool';
     const nav=`${[['today','home','Heute'],['week','calendar','Woche'],['history','chart','Verlauf'],['profile','user','Profil']].map(([p,i,l])=>`<button class="nav-btn ${page===p?'active':''}" data-action="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}`;
-    $('#app').innerHTML=`<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-symbol">${icon('leaf')}</div><div class="brand-name">FiTTool<small>DEIN TAG. DEIN RHYTHMUS.</small></div></div><nav class="nav-links" aria-label="Hauptnavigation">${nav}</nav><div class="side-foot"><div class="coming-soon-icon">${icon('shield')}<strong>Für dich gemacht.</strong></div><p class="mini">Dein Ernährungstagebuch.<br>Auf deinem Gerät.</p><span class="badge muted">Version 0.7 · Dezember 2026</span></div></aside><div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">DEIN PERSÖNLICHER ÜBERBLICK</span><strong>FiTTool</strong></div><div class="topbar-actions"><span class="secure-label">${icon('lock')}${mode==='personal'?'Lokal verschlüsselt':'Beispielansicht'}</span>${mode==='personal'?btn('Sperren','lock','ghost small','','lock'):btn(hasVault()?'Tagebuch öffnen':'Eigenes Tagebuch starten','personal','primary small','','lock')}</div></header><main id="page" class="page-content"><div class="demo-banner" ${mode!=='example'?'hidden':''}><div><strong>Du probierst gerade Beispieldaten aus.</strong><span> Alle Werte sind fiktiv und von deinem persönlichen Tagebuch getrennt.</span></div>${btn('Mit eigenen Daten starten','personal','ghost small')}</div>${workspaceBanner()}<div class="page-header"><div><h1>${title}</h1><p class="page-subtitle">${page==='today'?dateLabel(selectedDate,true):page==='week'?'Sieben Tage. Ein klarer Überblick.':page==='history'?'Muster erkennen. Deinen Fortschritt verstehen.':'Deine Angaben, deine Vorlagen und deine Sicherung.'}</p></div>${page==='today'?dateControls():''}</div>${page==='today'?todayPage():page==='week'?weekPage():page==='history'?historyPage():profilePage()}${deviceHelp()}<footer class="footer-note">FiTTool · ${mode==='personal'?'Deine Daten werden in diesem Browser verschlüsselt gespeichert.':'Beispieldemo ohne persönliche Angaben.'} Keine automatische Übertragung.</footer></main></div></div>`;
+    $('#app').innerHTML=`<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-symbol">${icon('leaf')}</div><div class="brand-name">FiTTool<small>DEIN TAG. DEIN RHYTHMUS.</small></div></div><nav class="nav-links" aria-label="Hauptnavigation">${nav}</nav><div class="side-foot"><div class="coming-soon-icon">${icon('shield')}<strong>Für dich gemacht.</strong></div><p class="mini">Dein Ernährungstagebuch.<br>Auf deinem Gerät.</p><span class="badge muted">Version 0.8 · Dezember 2026</span></div></aside><div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">DEIN PERSÖNLICHER ÜBERBLICK</span><strong>FiTTool</strong></div><div class="topbar-actions"><span class="secure-label">${icon('lock')}${mode==='personal'?'Lokal verschlüsselt':'Beispielansicht'}</span>${mode==='personal'?btn('Sperren','lock','ghost small','','lock'):btn(hasVault()?'Tagebuch öffnen':'Eigenes Tagebuch starten','personal','primary small','','lock')}</div></header><main id="page" class="page-content"><div class="demo-banner" ${mode!=='example'?'hidden':''}><div><strong>Du probierst gerade Beispieldaten aus.</strong><span> Alle Werte sind fiktiv und von deinem persönlichen Tagebuch getrennt.</span></div>${btn('Mit eigenen Daten starten','personal','ghost small')}</div>${workspaceBanner()}<div class="page-header"><div><h1>${title}</h1><p class="page-subtitle">${page==='today'?dateLabel(selectedDate,true):page==='week'?'Sieben Tage. Ein klarer Überblick.':page==='history'?'Muster erkennen. Deinen Fortschritt verstehen.':'Deine Angaben, deine Vorlagen und deine Sicherung.'}</p></div>${page==='today'?dateControls():''}</div>${page==='today'?todayPage():page==='week'?weekPage():page==='history'?historyPage():profilePage()}${deviceHelp()}<footer class="footer-note">FiTTool · ${mode==='personal'?'Deine Daten werden in diesem Browser verschlüsselt gespeichert.':'Beispieldemo ohne persönliche Angaben.'} Keine automatische Übertragung.</footer></main></div></div>`;
     armAutoLock();
   }
   function earliestDate(){return mode==='personal'&&workspace==='tracking'?fullState.trackingStartDate:'1900-01-01';}
@@ -2750,7 +2750,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     const c=$('#barcode-code');
     if(c){
       const code=c.value.replace(/[\s-]/g,'');
-      if(code!==barcodeState.code){barcodeState.code=code;barcodeState.product=null;barcodeState.reviewed=false;barcodeToken++;}
+      if(code!==barcodeState.code){barcodeState.method='';barcodeState.code=code;barcodeState.product=null;barcodeState.reviewed=false;barcodeToken++;}
     }
     const q=$('#barcode-quantity');if(q)barcodeState.quantity=q.value;
     const ok=$('#barcode-confirm');if(ok)barcodeState.reviewed=ok.checked;
@@ -2766,10 +2766,11 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     return `<div class="capture-form barcode-workflow">
       <div class="notice info"><strong>1 · Barcode fotografieren</strong><p>Fotografiere den Strichcode mitsamt der aufgedruckten Nummer darüber oder darunter. Das Foto bleibt auf deinem Gerät. Danach genügt ein Klick auf „Foto verarbeiten“.</p></div>
       <div class="capture-camera-actions"><label class="btn secondary" for="barcode-camera">${icon('camera')}Foto aufnehmen<input class="sr-only" type="file" id="barcode-camera" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment"></label><label class="btn ghost" for="barcode-gallery">${icon('upload')}Bild auswählen<input class="sr-only" type="file" id="barcode-gallery" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label></div>
-      ${b.previewURL?`<div class="barcode-photo-preview"><img src="${esc(b.previewURL)}" alt="Gewähltes Barcodefoto"><p class="fineprint">Foto ausgewählt, noch nicht verarbeitet</p></div>`:''}
+      ${b.previewURL?`<div class="barcode-photo-preview"><img src="${esc(b.previewURL)}" alt="Gewähltes Barcodefoto"><p class="fineprint">${b.processing?'Foto wird lokal verarbeitet':b.method?'Foto verarbeitet':'Foto ausgewählt'}</p></div>`:''}
       <p class="small-text" role="status" aria-live="polite">${esc(b.status||'Bitte den Barcode aufnehmen.')}</p>
       ${btn(b.processing?'Verarbeitung läuft …':'Foto verarbeiten','barcode-process','primary',b.photoFile&&!b.processing?'':'disabled','search')}
-      <details class="barcode-manual-entry"><summary>Alternativ: Barcode-Nummer eintippen</summary>${field('EAN-8, EAN-13 oder UPC-A','barcode-code',b.code,'text','inputmode="numeric" maxlength="24" autocomplete="off"')}${btn('Produkt anhand der Nummer suchen','barcode-lookup','secondary','','search')}</details>
+      <details class="barcode-manual-entry" ${b.warning&&!p?'open':''}><summary>Alternativ: Barcode-Nummer eintippen</summary>${field('EAN-8, EAN-13 oder UPC-A','barcode-code',b.code,'text','inputmode="numeric" maxlength="24" autocomplete="off"')}${btn('Produkt anhand der Nummer suchen','barcode-lookup','secondary','','search')}</details>
+      ${b.code?`<p class="small-text"><strong>Produktnummer: ${esc(b.code)}</strong>${b.method==='printed-and-bars'?' · Aufdruck und Strichcode stimmen überein.':b.method==='printed'?' · Aufgedruckte Nummer erkannt.':b.method==='bars'?' · Nur Strichcode erkannt; bitte die Nummer auf der Verpackung prüfen.':''}</p>`:''}
       ${b.warning?`<div class="notice warning"><p>${esc(b.warning)}</p></div>`:''}
       ${p?`<div class="barcode-result card"><span class="badge green">2 · Produkt gefunden</span><h3>${esc(p.name)}</h3><p class="small-text">${esc([p.brand,p.packaging,p.serving,'Barcode: '+p.code].filter(Boolean).join(' · '))}</p><p class="fineprint">${p.fromLocal?'Bereits lokal bestätigt':'Open Food Facts'} · Nährwerte je ${p.seed?.nutritionBasis?.quantity||100} ${p.unit}. Angaben mit der Verpackung vergleichen!</p>
         <div class="capture-preview-values">${['kcal','protein','carbs','fat'].map(k=>`<div><span>${nutrientNames[k]}</span><strong>${fmt(p.nutrients[k],k==='kcal'?0:1)} <small>${k==='kcal'?'kcal':'g'}</small></strong></div>`).join('')}</div>
@@ -2821,11 +2822,12 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     barcodeRead();if(!barcodeState.photoFile)throw Error('Bitte zuerst einen Barcode fotografieren.');
     const B=window.FitBarcode;if(!B)throw Error('Barcode-Leser nicht verfügbar. Bitte FiTTool mit Internet neu öffnen.');
     const file=barcodeState.photoFile,token=++barcodeToken;
-    barcodeState.processing=true;barcodeState.product=null;barcodeState.reviewed=false;barcodeState.warning='';barcodeState.status='Barcode wird im Foto erkannt …';renderModal();
+    barcodeState.processing=true;barcodeState.product=null;barcodeState.reviewed=false;barcodeState.warning='';barcodeState.status='Aufgedruckte Nummer und Strichcode werden lokal gelesen …';renderModal();
     try{
-      const code=await B.scanPhoto(file);
+      const recognized=await B.scanPhotoDetailed(file);
+      const code=recognized.code;
       if(token!==barcodeToken||modal?.kind!=='barcode')return;
-      barcodeState.code=code;barcodeState.processing=false;barcodeState.status='Barcode erkannt: '+code;
+      barcodeState.code=code;barcodeState.method=recognized.method;barcodeState.processing=false;barcodeState.status='Barcode erkannt: '+code;
       renderModal();await barcodeLookup(false,code);
     }catch(err){
       if(token!==barcodeToken||modal?.kind!=='barcode')return;
@@ -2894,7 +2896,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
       const category=target?.dataset?.category||(fromChoose?draft?.category:null);
       if(C.CATEGORIES.includes(category))draft.category=category;
       if(!fromEditor)draft.source='barcode';
-      barcodeState={code:'',quantity:'',product:null,status:'',warning:'',fromEditor,photoFile:null,previewURL:'',processing:false,reviewed:false};
+      barcodeState={code:'',method:'',quantity:'',product:null,status:'',warning:'',fromEditor,photoFile:null,previewURL:'',processing:false,reviewed:false};
       openModal('barcode');return true;
     }
     if(action==='barcode-lookup'||action==='barcode-online'){await barcodeLookup(action==='barcode-online');return true;}
@@ -3190,7 +3192,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
         barcodeToken++;
         if(barcodeState.previewURL)URL.revokeObjectURL(barcodeState.previewURL);
         barcodeState.photoFile=file;barcodeState.previewURL=URL.createObjectURL(file);
-        barcodeState.product=null;barcodeState.code='';barcodeState.quantity='';barcodeState.reviewed=false;
+        barcodeState.product=null;barcodeState.method='';barcodeState.code='';barcodeState.quantity='';barcodeState.reviewed=false;
         barcodeState.processing=false;barcodeState.warning='';
         barcodeState.status='Foto ausgewählt. Jetzt „Foto verarbeiten“ antippen.';
         renderModal();return;
@@ -3242,7 +3244,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   'use strict';
   let offlineReady=false;
   function status(message){window.FitPWAStatus=message;document.querySelectorAll('.pwa-status').forEach(el=>{el.textContent=message;});}
-  function updateStatus(){status(offlineReady?(navigator.onLine?'Für Offline-Nutzung vorbereitet · FiTTool 0.7':'Offline · Einträge bleiben auf diesem Gerät'):'Offline-Nutzung wird vorbereitet …');}
+  function updateStatus(){status(offlineReady?(navigator.onLine?'Für Offline-Nutzung vorbereitet · FiTTool 0.8':'Offline · Einträge bleiben auf diesem Gerät'):'Offline-Nutzung wird vorbereitet …');}
   window.addEventListener('online',updateStatus);window.addEventListener('offline',updateStatus);
   if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:'){status('Offline-Installation benötigt die HTTPS-Webadresse.');return;}
   window.addEventListener('load',async()=>{
