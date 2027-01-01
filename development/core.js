@@ -392,10 +392,10 @@
     for (const key of RECORD_KEYS) {
       if (workspace === 'test') next.testData[key] = clone(view[key]);
       else if (key === 'days') {
-        if (Object.keys(view.days).some(d => d < next.trackingStartDate)) fail('Tage vor dem Trackingstart gehören in den Testbereich.');
+        if (Object.keys(view.days).some(d => d < next.trackingStartDate)) fail('Tage vor dem Trackingstart können nicht eingetragen werden.');
         next.days = {...legacy.days, ...view.days};
       } else {
-        if (view[key].some(e => beforeStart(e, next.trackingStartDate, key))) fail('Einträge vor dem Trackingstart gehören in den Testbereich.');
+        if (view[key].some(e => beforeStart(e, next.trackingStartDate, key))) fail('Einträge vor dem Trackingstart können nicht eingetragen werden.');
         next[key] = [...legacy[key], ...view[key]];
       }
     }

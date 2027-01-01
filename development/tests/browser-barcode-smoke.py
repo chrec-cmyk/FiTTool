@@ -5,6 +5,7 @@ Uses synthetic label photos and a deterministic fictional API response, never a 
 import functools
 import http.server
 import os
+import secrets
 from pathlib import Path
 import tempfile
 import threading
@@ -53,6 +54,10 @@ def run():
             ctx.route('https://world.openfoodfacts.org/api/v2/product/**', product)
             page=ctx.new_page()
             page.goto('http://127.0.0.1:'+str(server.server_port)+'/',wait_until='domcontentloaded')
+            password=secrets.token_urlsafe(24)
+            page.locator('#new-password').fill(password)
+            page.locator('#confirm-password').fill(password)
+            page.get_by_role('button',name='Tagebuch anlegen').click()
             modal=page.locator('#modal-root')
             def open_barcode(): page.get_by_role('button',name='Barcode Produkt + Menge').click()
             def wait_result(): page.locator('.barcode-result, .barcode-workflow .notice.warning').first.wait_for(state='visible',timeout=65000)

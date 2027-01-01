@@ -1,14 +1,32 @@
 # FiTTool
 
-## Version 0.9 – Mahlzeiten aus dem Chat
+## FiTTool 1.0 · Dein persönliches Tagebuch
 
-1. Öffne den privaten FiTTool-Link aus deiner Unterhaltung. Wenn dein Tagebuch in diesem Browser eingerichtet ist, entsperre es. Die Mahlzeit erscheint als Entwurf.
-2. Falls du die Beispielansicht siehst, liegt dein Tagebuch möglicherweise in der App auf dem Home-Bildschirm. Tippe auf **Link kopieren**, öffne deine übliche FiTTool-App und wähle unter **Heute → Was hast du gegessen? → Chat-Link einfügen**. Falls das automatische Einfügen nicht möglich ist, setze den Link in das Feld ein und tippe auf **Mahlzeit prüfen**.
-3. Prüfe Datum, Kategorie, Mengen und Kalorien. Erst **Mahlzeit speichern** legt einen Eintrag an. Beim erneuten Öffnen erkennt FiTTool die gleiche Auswertungskennung im Tagebuch. Bei einer neuen, separat erstellten Auswertung kann die Kennung abweichen.
+Seit **1. Jänner 2027** öffnet FiTTool ausschließlich das persönliche Tagebuch. Bei der ersten Verwendung legst du ein leeres Tagebuch an. Bei einem vorhandenen Tagebuch genügt das bisherige Passwort. Die Beispielansicht und der Wechsel in den Testmodus sind entfernt.
 
-Der Link ist **privat zu behandeln**. Wer ihn erhält, kann die enthaltene Mahlzeit lesen. Die Angaben stehen hinter dem `#` und werden bei der Seitenanfrage nicht an den Webserver übermittelt. FiTTool entfernt den Zusatz beim Öffnen nach Möglichkeit aus der Adressleiste. Kopien können im Chat, der Zwischenablage oder im Verlauf verbleiben. Der Entwurf bleibt bis zum Speichern im Arbeitsspeicher. Ein Neuladen kann ihn verwerfen. Du kannst den ursprünglichen Link wieder öffnen.
+Vorhandene Testdaten bleiben getrennt im verschlüsselten Bestand und in Sicherungen. Auch frühere Einträge vor dem Startdatum bleiben erhalten. Beide zählen weder für Tageswerte noch für Wochenstatistiken, Gewicht, Verlauf und Vorlagen. Falls ein Archiv vorhanden ist, findest du unter **Profil → Sichern & wiederherstellen → Archivierte Daten** eine Übersicht. Die Löschfunktion betrifft nur den früheren Testbestand und verlangt eine eigene Bestätigung.
 
-Die App liest die Zwischenablage nur, wenn du auf **Chat-Link einfügen** tippst. Alternativ akzeptiert das Feld den bisherigen JSON-Ergebnisblock. Bei JSON gelten der in der App ausgewählte Tag und die aktuelle Mahlzeitenkategorie. Ein Link enthält Datum und Kategorie ausdrücklich. Installation, Passwort, Tagebuchformat und Sicherungen bleiben unverändert.
+## Vom Tagebuch in den Chat und zurück
+
+**Heute** zeigt die Woche, die erfassten Kalorien, das Tagesziel und die Makronährstoffe. Unter **Mahlzeiten** öffnet das Plus die Erfassung für die jeweilige Mahlzeit. Bei vorhandenen Einträgen zeigt ein Tipp auf den Namen die Details. **Zeitverlauf** sortiert nach Uhrzeit und lässt sich nach Mahlzeitenart filtern. Hinweise zur Installation auf dem iPhone findest du unter **Profil**.
+
+### Eine Mahlzeit mit ChatGPT erfassen
+
+1. Öffne dein persönliches Tagebuch und wähle den Tag. Tippe auf das Plus bei der gewünschten Mahlzeit oder auf **Mit ChatGPT erfassen**. Prüfe die Mahlzeitenart und tippe auf **ChatGPT öffnen**.
+2. ChatGPT öffnet sich mit einem vorbereiteten Starttext, sofern dein Gerät die Übergabe unterstützt. Sende den Text, falls er noch im Eingabefeld steht. Bleibt der Chat leer, füge den kopierten Starttext ein. Über **Starttext kopieren** kannst du ihn ebenso in einer laufenden Unterhaltung verwenden. Wenn das Kopieren gesperrt ist, zeigt FiTTool den Text zur manuellen Auswahl.
+3. Schick Fotos oder beschreibe dein Essen. Ergänze Getränke, Mengen, Reste und Nachschlag im selben Chat. Schreib **Fertig**. Der Starttext bittet ChatGPT um eine Schätzung und den Link **In FiTTool übernehmen**. Mit **Code** kannst du den Link als kopierbaren Text anfordern.
+4. Öffne den Link, entsperre bei Bedarf das Tagebuch und prüfe Datum, Uhrzeit, Mengen und kcal. Erst **Mahlzeit speichern** legt den Eintrag an. Bei einer erneuten Übernahme derselben Kennung schützt FiTTool vor einem Duplikat.
+
+**Auf dem iPhone** können Safari, der Browser in ChatGPT und deine Home-Bildschirm-App verschiedene Tagebücher öffnen. Siehst du trotz vorhandenem Tagebuch „Tagebuch einrichten“, kopiere den Link und wähle **Heute → Chat-Link einfügen** in der App, in der du sonst dokumentierst. Du kannst einen Link, die Antwort mit genau einem FiTTool-Link oder das bisherige JSON-Ergebnis einfügen. Für eine vorhandene JSON-Datei gibt es dort **Ergebnisdatei öffnen**. Ein Link enthält Datum und Mahlzeitenart. Bei JSON ohne Link wählst du zuerst den Tag und die Mahlzeit oder korrigierst beides in der Vorschau.
+
+### Was übergeben wird
+
+Beim Öffnen entsteht ein neuer ChatGPT-Aufruf mit Starttext, ausgewähltem Datum, Mahlzeitenart, einer zufälligen Kennung und bei heutigen Einträgen der aktuellen Uhrzeit. Der Text wird beim Öffnen auch in die Zwischenablage kopiert, sofern der Browser es zulässt. Fotos und Essensangaben sendest du selbst im Chat. Es gibt keinen automatischen Zugriff auf dein Profil, andere Einträge oder deine Chats. Für die Schätzung nutzt du deinen vorhandenen ChatGPT-Zugang mit dessen Nutzungslimits. FiTTool benötigt keinen API-Schlüssel.
+
+Behandle den Rücklink vertraulich. Wer ihn erhält, kann die enthaltene Mahlzeit lesen. Die Angaben stehen hinter dem `#`. FiTTool entfernt den Zusatz beim Öffnen nach Möglichkeit aus der Adressleiste. Kopien können im Chat, in der Zwischenablage oder im Verlauf verbleiben. Ein Entwurf bleibt bis zum Speichern im Arbeitsspeicher. Bei einem Neuladen oder nach der automatischen Sperre kannst du den Link erneut öffnen.
+
+Die App liest die Zwischenablage nur, wenn du auf **Chat-Link einfügen** tippst. Ein unvollständiger Link oder eine abweichende Kaloriensumme wird abgewiesen. Bitte ChatGPT in diesem Fall um einen korrigierten Link. Angaben und Schätzungen müssen weiterhin inhaltlich geprüft werden.
+
 
 ### Links für weitere Mahlzeiten erstellen
 
@@ -16,11 +34,11 @@ Für die lokale Umwandlung dient `node development/meal-link.cjs JJJJ-MM-TT Mahl
 
 Das Format lautet `#fit1=Datum~Art~Kennung~Titel~Position~Position~Gesamtkalorien`. Der Tag ist im ISO-Format, optional gefolgt von `THH:MM` in Wiener Ortszeit. F steht für Frühstück, M für Mittagessen, A für Abendessen, S für Snack und G für Getränk. Jede der 1 bis 30 Positionen hat mindestens Name, Menge mit Einheit (g, ml oder p für Portion) und kcal. Darauf können Eiweiß, Fett, verfügbare Kohlenhydrate, Ballaststoffe, Zucker, gesättigte Fettsäuren, Salz, Quellenname und eine Annahme folgen. Werte gelten für die verzehrte Menge, mit Dezimalpunkt. Trenne Felder durch Kommas und nutze einen Bindestrich für unbekannte Nährwerte. Texte einzeln URL-kodieren, auch Kommas und Tilden. Die abschließende Summe ist auf ganze kcal gerundet. Sie hilft beim Erkennen unvollständiger Angaben. Die Vorschau bleibt für die inhaltliche Prüfung entscheidend.
 
-## Version 0.8 – lokale Texterkennung und funktionierende Produktabfrage
+## Ernährung und Auswertungen
 
-Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erfasste Kalorien, Rest beziehungsweise Überschreitung und Makronährstoffe. Die neue Timeline ordnet nach Essenszeit; alternativ lassen sich Einträge nach Frühstück, Mittagessen, Abendessen, Snack und Getränk gruppieren oder filtern. Die Angaben sind dein Ernährungstagebuch, keine Messung deines Energieverbrauchs.
+Das voreingestellte Ziel sind **2.000 kcal pro Tag**. Du kannst dein Tagesziel unter **Profil** ändern. Unbekannte Nährwerte bleiben offen. Bei teilweise bekannten Werten zeigt „≥“ die Summe der bekannten Anteile an.
 
-### Vier Erfassungswege
+### Weitere Erfassungswege
 
 1. **Essen fotografieren:** Kamera oder Mediathek auswählen. Die externe Fotoanalyse erfolgt weiterhin bewusst und manuell über den vorbereiteten ChatGPT-Text. Ergebnisse werden geprüft übernommen. Ein Foto kann auch zunächst als offener Eintrag gespeichert und später ausgewertet werden.
 2. **Nährwerttabelle:** Etikettfoto hinzufügen, die Werte je 100 g, 100 ml oder bekannter Herstellerportion eintragen und die verzehrte Menge angeben. Alternativ kopierten Etiketttext übernehmen, beispielsweise über Live Text auf dem iPhone. Die App liest diesen eingefügten Text lokal; eine automatische OCR des Bildes in der App ist nicht enthalten. Mehrdeutige Tabellen erfordern eine manuelle Prüfung. Originalwerte bleiben für spätere Mengenänderungen erhalten.
@@ -32,11 +50,11 @@ Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erf
 
 ### Datenerhalt und Aktualisierung
 
-Der getrennte Testbereich und der Trackingstart **1. Jänner 2027** bleiben erhalten. Die innere Datenversion wird auf v3 aktualisiert. Vorhandene v1-/v2-Daten und verschlüsselte Sicherungen werden gelesen; die Verschlüsselung, das Passwort und der Browser-Speicherschlüssel bleiben gleich. Alte App-Versionen verweigern v3-Daten, statt neue Felder unbemerkt zu verwerfen. Verwende deshalb auf beiden Geräten die aktuelle Version.
+Die innere Datenversion bleibt v3. Vorhandene v1-/v2-Daten und verschlüsselte Sicherungen werden gelesen; die Verschlüsselung, das Passwort und der Browser-Speicherschlüssel bleiben gleich. Alte App-Versionen verweigern v3-Daten, statt neue Felder unbemerkt zu verwerfen. Verwende deshalb auf beiden Geräten die aktuelle Version.
 
 Das persönliche Kalorienziel wird bei der einmaligen Migration auf 2.000 kcal mit Gültigkeit ab 20. Dezember 2026 gesetzt. Ein früherer undatierter Zielwert bleibt als Referenz erhalten, ohne ihm erfundene historische Gültigkeitsdaten zuzuweisen. Weitere Zieländerungen werden mit einem Gültigkeitsdatum gespeichert.
 
-Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.9**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
+Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die App zeigt **FiTTool 1.0** auf der Startseite und im Fußbereich. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
 
 ### Entwicklung und Prüfung
 
@@ -50,9 +68,9 @@ Dein privates Ernährungs- und Gewichtstagebuch auf HTML-Basis. Die Oberfläche 
 
 ## Auf dem iPhone starten
 
-1. Öffne **https://chrec-cmyk.github.io/FiTTool/** in Safari, sobald GitHub Pages veröffentlicht ist.
+1. Öffne [FiTTool](https://chrec-cmyk.github.io/FiTTool/) in Safari.
 2. Wähle **Teilen → Zum Home-Bildschirm**. Falls angeboten, aktiviere **Als Web-App öffnen** und tippe auf **Hinzufügen**.
-3. Öffne FiTTool über das neue Symbol. Lege erst dort mit **Eigenes Tagebuch starten** dein persönliches Tagebuch an oder stelle eine Sicherung wieder her. Safari und eine installierte Web-App können getrennte Speicherbereiche verwenden.
+3. Öffne FiTTool über das neue Symbol. Nutze dein vorhandenes Passwort oder wähle bei der ersten Verwendung **Tagebuch anlegen**. Eine vorhandene Sicherung kannst du anschließend unter **Profil** wiederherstellen. Safari und eine installierte Web-App können getrennte Speicherbereiche verwenden.
 4. Warte beim ersten Start online, bis die App den Offlinebetrieb vorbereitet hat. Einträge, Berechnungen und Auswertungen laufen danach lokal. Für die bewusste Übergabe eines Essensfotos an ChatGPT ist Internet nötig.
 
 ## iPhone als Hauptgerät, Windows zur Einsicht und Verwaltung
@@ -94,25 +112,6 @@ Persönliche Gesundheitsdaten, Fotos, Sicherungsdateien und Zugangsdaten gehöre
 - [GitHub Pages einrichten](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 - [Website auf dem iPhone als App verwenden](https://support.apple.com/de-at/guide/iphone/iphea86e5236/ios)
 
-## Entwicklungsstand
-
-Die gemeinsame HTML-App wird um die für die Handy-Installation und Offline-Nutzung nötigen Dateien ergänzt. Ein Test im Browser ersetzt keinen Test auf einem echten iPhone. Die Withings-Anbindung ist vorerst zurückgestellt.
-
-
-
-## Version 0.3 – Testphase und Tracking ab 1. Jänner 2027
-
-Das persönliche Tagebuch enthält einen getrennten, ebenfalls verschlüsselten Testbereich. Vor dem 1. Jänner 2027 startet die App nach dem Entsperren dort. Ab diesem Datum öffnet sie standardmäßig das reguläre Tracking; maßgeblich ist Europe/Vienna. Der Wechsel wird beim nächsten Öffnen/Entsperren oder bei laufender App ohne offenen Entwurf erkannt. Ein offener Testentwurf bleibt ein Testeintrag. Über die Bereichsschaltfläche kann man jederzeit bewusst wechseln.
-
-Testmahlzeiten, Fotos, Vorlagen, Notizen, Korrekturstände, Gewichte und Tagesbestätigungen werden von regulären Auswertungen getrennt. Profil und Ziele gelten gemeinsam. Im Fotoablauf kann ein Testfoto auch ohne Nährwertauswertung gespeichert werden; unbekannte Werte werden nicht als null Kalorien behandelt.
-
-**Testdaten löschen** zeigt zuerst den Umfang und verlangt eine Bestätigung. Dabei wird nur der Testbereich auf diesem Gerät geleert. Reguläre Daten, Profil, Ziele und Passwort bleiben erhalten. Die Testdaten werden am Startdatum nicht ungefragt gelöscht. Kopien in exportierten Sicherungen, der Fotos-App oder externen Chats sind separat zu entfernen.
-
-Bereits vorhandene Einträge vor dem Startdatum bleiben bei der Aktualisierung erhalten und werden aus der regulären Ansicht ausgeschlossen. Über **Frühere Einträge prüfen** kann man sie nach Vorschau ausdrücklich in den Testbereich verschieben und dort gesammelt löschen. Reguläre Einträge ab dem Startdatum bleiben erhalten.
-
-Sicherungen enthalten beide Bereiche. Bisherige Daten und Sicherungen aus Version 0.2 lassen sich öffnen. Die innere Datenversion wird auf v2 aktualisiert, damit ältere App-Versionen die neuen Testdaten nicht versehentlich überschreiben. Verwende die aktuelle App auf beiden Geräten. Der Browser-Speicherschlüssel und das Passwort bleiben erhalten.
-
-
-### Gedruckte Barcode-Nummer erkennen (0.8)
+## Gedruckte Barcode-Nummer erkennen
 
 FiTTool versucht bei „Foto verarbeiten“ immer die **lokale Texterkennung** der Ziffern ober- oder unterhalb und parallel den Strichcode. Wenn beide gültige, aber unterschiedliche Codes liefern oder mehrere Aufdrucke erkannt werden, wird keine automatische Produktsuche gestartet. Ein nur aus den Balken gelesener Code wird entsprechend gekennzeichnet und muss mit der Verpackung abgeglichen werden. Die Zahlen werden ohne Leerstellen geprüft; nur EAN-8, EAN-13 und UPC-A mit gültiger Prüfziffer werden verwendet. Die Texterkennung basiert auf Tesseract.js 6.0.1, Core 6.0.0 und einem englischen Ziffernmodell aus @tesseract.js-data/eng 1.0.0. Alle Dateien werden lokal auf der App-Domain ausgeliefert; beim ersten Laden werden die öffentlichen Erkennungsdateien heruntergeladen. Die Produktsuche ist auf den Open-Food-Facts-Produktendpunkt beschränkt. Text und Foto werden dafür auf dem Gerät verarbeitet; an Open Food Facts geht anschließend nur die Barcode-Nummer. Ist der Aufdruck unscharf, abgeschnitten oder ergibt die Erkennung mehrere gültige Codes, muss die Nummer manuell bestätigt bzw. eingegeben werden. Ein Gerätetest in Safari bzw. auf dem iPhone ist noch offen.

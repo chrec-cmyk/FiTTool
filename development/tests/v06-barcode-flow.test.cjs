@@ -6,7 +6,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 const base=path.resolve(__dirname,'..');
 
-function makeApp(){
+async function makeApp(){
   const handlers={},nodes={},stored=new Map(),urls=[];
   const node=key=>nodes[key]||(nodes[key]={innerHTML:'',textContent:'',value:'',checked:false,style:{},dataset:{},
     focus(){},select(){},appendChild(){},remove(){},setAttribute(){},scrollIntoView(){}});
@@ -38,11 +38,15 @@ function makeApp(){
   async function click(action,extra={}){await handlers.click({target:{closest:()=>({dataset:{action,...extra}})}});}
   async function change(id,file){const el=node('#'+id);el.id=id;el.files=file?[file]:[];await handlers.change({target:el});}
   async function input(id,value){const el=node('#'+id);el.id=id;el.value=String(value);handlers.input({target:el});}
+  const pw=require('node:crypto').randomUUID();
+  node('#new-password').value=node('#confirm-password').value=pw;
+  await handlers.submit({preventDefault(){},target:{closest:()=>({dataset:{form:'setup'},querySelector:node})}});
+  assert.equal(JSON.parse(sandbox.qa.state()).dataset,'personal');
   return {sandbox,node,click,change,input,qa:sandbox.qa,stats:()=>({scanned,lookups}),html:()=>node('#modal-root').innerHTML};
 }
 
 test('photo preview requires an explicit process click, lookup shows grams, saves once',async()=>{
-  const a=makeApp();
+  const a=await makeApp();
   const baseline=JSON.parse(a.qa.state()).entries.length;
   await a.click('entry-barcode',{category:'Frühstück'});
   assert.equal(a.qa.modal(),'barcode');
