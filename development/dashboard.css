@@ -35,3 +35,17 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .meal-card .meal-actions{flex-direction:row}.photo-options{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.photo-options label{cursor:pointer}.editor-photo .btn{margin-right:5px;margin-bottom:5px}
 @media(max-width:760px){.sidebar .nav-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.page-content{padding:0}.topbar-actions .secure-label{display:none}}
+
+/* Private meal import from a chat. */
+.btn.chat-paste{width:100%;margin-top:10px;background:var(--primary-light);color:var(--primary-dark);border-color:#cfe6dc;font-weight:650}
+.btn.chat-paste:hover{background:#d6ebe2}
+.chat-notice,.chat-summary{padding:16px 18px;background:#eaf5ee;border:1px solid #cde7da;border-radius:16px;margin:12px 0 18px;line-height:1.45;color:var(--ink);text-align:left}
+.chat-notice p{font-size:.92rem;margin:5px 0 12px}
+.chat-notice small,.chat-summary small{display:block;color:#4e6760;font-size:.81rem;margin-top:5px}
+.chat-notice .button-row{gap:6px;flex-wrap:wrap}
+.chat-notice .btn{min-width:0;white-space:normal}
+.chat-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.chat-summary b{font-size:1.2rem;color:var(--primary-dark);white-space:nowrap;letter-spacing:-.03em}
+.chat-summary:focus-visible{outline:2px solid var(--primary)}
+#chat-copy-value,#chat-input{font-size:16px;overflow-wrap:anywhere;resize:vertical}
+#chat-copy-help:not(:empty){margin:12px 0}

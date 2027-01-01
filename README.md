@@ -1,5 +1,21 @@
 # FiTTool
 
+## Version 0.9 – Mahlzeiten aus dem Chat
+
+1. Öffne den privaten FiTTool-Link aus deiner Unterhaltung. Wenn dein Tagebuch in diesem Browser eingerichtet ist, entsperre es. Die Mahlzeit erscheint als Entwurf.
+2. Falls du die Beispielansicht siehst, liegt dein Tagebuch möglicherweise in der App auf dem Home-Bildschirm. Tippe auf **Link kopieren**, öffne deine übliche FiTTool-App und wähle unter **Heute → Was hast du gegessen? → Chat-Link einfügen**. Falls das automatische Einfügen nicht möglich ist, setze den Link in das Feld ein und tippe auf **Mahlzeit prüfen**.
+3. Prüfe Datum, Kategorie, Mengen und Kalorien. Erst **Mahlzeit speichern** legt einen Eintrag an. Beim erneuten Öffnen erkennt FiTTool die gleiche Auswertungskennung im Tagebuch. Bei einer neuen, separat erstellten Auswertung kann die Kennung abweichen.
+
+Der Link ist **privat zu behandeln**. Wer ihn erhält, kann die enthaltene Mahlzeit lesen. Die Angaben stehen hinter dem `#` und werden bei der Seitenanfrage nicht an den Webserver übermittelt. FiTTool entfernt den Zusatz beim Öffnen nach Möglichkeit aus der Adressleiste. Kopien können im Chat, der Zwischenablage oder im Verlauf verbleiben. Der Entwurf bleibt bis zum Speichern im Arbeitsspeicher. Ein Neuladen kann ihn verwerfen. Du kannst den ursprünglichen Link wieder öffnen.
+
+Die App liest die Zwischenablage nur, wenn du auf **Chat-Link einfügen** tippst. Alternativ akzeptiert das Feld den bisherigen JSON-Ergebnisblock. Bei JSON gelten der in der App ausgewählte Tag und die aktuelle Mahlzeitenkategorie. Ein Link enthält Datum und Kategorie ausdrücklich. Installation, Passwort, Tagebuchformat und Sicherungen bleiben unverändert.
+
+### Links für weitere Mahlzeiten erstellen
+
+Für die lokale Umwandlung dient `node development/meal-link.cjs JJJJ-MM-TT Mahlzeitenart [HH:MM]`. Übergib die Auswertung im Format `fittool-analysis-v1` auf der Standardeingabe. Verwende für dieselbe Auswertung stets die gleiche eindeutige `analysisId`. Der Konverter prüft die Werte mit dem Import der App und gibt den privaten Link aus. Benutze dafür keine öffentlichen Workflows, Issues, Protokolle oder externen Kurzlinkdienste.
+
+Das Format lautet `#fit1=Datum~Art~Kennung~Titel~Position~Position~Gesamtkalorien`. Der Tag ist im ISO-Format, optional gefolgt von `THH:MM` in Wiener Ortszeit. F steht für Frühstück, M für Mittagessen, A für Abendessen, S für Snack und G für Getränk. Jede der 1 bis 30 Positionen hat mindestens Name, Menge mit Einheit (g, ml oder p für Portion) und kcal. Darauf können Eiweiß, Fett, verfügbare Kohlenhydrate, Ballaststoffe, Zucker, gesättigte Fettsäuren, Salz, Quellenname und eine Annahme folgen. Werte gelten für die verzehrte Menge, mit Dezimalpunkt. Trenne Felder durch Kommas und nutze einen Bindestrich für unbekannte Nährwerte. Texte einzeln URL-kodieren, auch Kommas und Tilden. Die abschließende Summe ist auf ganze kcal gerundet. Sie hilft beim Erkennen unvollständiger Angaben. Die Vorschau bleibt für die inhaltliche Prüfung entscheidend.
+
 ## Version 0.8 – lokale Texterkennung und funktionierende Produktabfrage
 
 Die Startseite **Heute** zeigt dein gewähltes Tagesziel von **2.000 kcal**, erfasste Kalorien, Rest beziehungsweise Überschreitung und Makronährstoffe. Die neue Timeline ordnet nach Essenszeit; alternativ lassen sich Einträge nach Frühstück, Mittagessen, Abendessen, Snack und Getränk gruppieren oder filtern. Die Angaben sind dein Ernährungstagebuch, keine Messung deines Energieverbrauchs.
@@ -20,7 +36,7 @@ Der getrennte Testbereich und der Trackingstart **1. Jänner 2027** bleiben erha
 
 Das persönliche Kalorienziel wird bei der einmaligen Migration auf 2.000 kcal mit Gültigkeit ab 20. Dezember 2026 gesetzt. Ein früherer undatierter Zielwert bleibt als Referenz erhalten, ohne ihm erfundene historische Gültigkeitsdaten zuzuweisen. Weitere Zieländerungen werden mit einem Gültigkeitsdatum gespeichert.
 
-Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.8**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
+Für das Update FiTTool mit Internet neu öffnen beziehungsweise die Seite neu laden. Keine Browserdaten löschen. Die Offlinevorbereitung nennt die Version **0.9**. Ein gerade geöffneter Eingabeentwurf wird durch die Aktualisierung nicht automatisch neu geladen.
 
 ### Entwicklung und Prüfung
 

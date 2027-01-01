@@ -632,6 +632,20 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
 .meal-card .meal-actions{flex-direction:row}.photo-options{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.photo-options label{cursor:pointer}.editor-photo .btn{margin-right:5px;margin-bottom:5px}
 @media(max-width:760px){.sidebar .nav-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.page-content{padding:0}.topbar-actions .secure-label{display:none}}
 
+/* Private meal import from a chat. */
+.btn.chat-paste{width:100%;margin-top:10px;background:var(--primary-light);color:var(--primary-dark);border-color:#cfe6dc;font-weight:650}
+.btn.chat-paste:hover{background:#d6ebe2}
+.chat-notice,.chat-summary{padding:16px 18px;background:#eaf5ee;border:1px solid #cde7da;border-radius:16px;margin:12px 0 18px;line-height:1.45;color:var(--ink);text-align:left}
+.chat-notice p{font-size:.92rem;margin:5px 0 12px}
+.chat-notice small,.chat-summary small{display:block;color:#4e6760;font-size:.81rem;margin-top:5px}
+.chat-notice .button-row{gap:6px;flex-wrap:wrap}
+.chat-notice .btn{min-width:0;white-space:normal}
+.chat-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.chat-summary b{font-size:1.2rem;color:var(--primary-dark);white-space:nowrap;letter-spacing:-.03em}
+.chat-summary:focus-visible{outline:2px solid var(--primary)}
+#chat-copy-value,#chat-input{font-size:16px;overflow-wrap:anywhere;resize:vertical}
+#chat-copy-help:not(:empty){margin:12px 0}
+
 /* Capture workflows share the main form controls and spacing. */
 .capture-form .dialog-content-note{margin-top:0}.capture-label-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px}.capture-label-photo,.capture-label-fields{min-width:0}.capture-camera-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.capture-camera-actions .btn{min-height:44px;white-space:normal;line-height:1.3}.capture-photo-empty{min-height:144px;border:1px dashed #c8d6d3;border-radius:16px;background:#f4f8f6;display:flex;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:#637772;font-size:13px}.capture-photo-empty svg{flex-shrink:0}.capture-zoom{border:1px solid #e0e9e5;border-radius:16px;background:#f5f8f6;overflow:hidden}.capture-zoom>summary{list-style:none;padding:0;cursor:zoom-in;text-align:center}.capture-zoom>summary::-webkit-details-marker{display:none}.capture-zoom>summary>img{width:100%;height:160px;object-fit:contain;display:block;background:#edf2ef}.capture-zoom>summary>span{display:block;font-size:12px;padding:8px;font-weight:600}.capture-zoom[open]>summary>img{height:80px}.capture-zoom-scroll{overflow:auto;max-height:58vh;overscroll-behavior:contain;background:#fff}.capture-zoom-scroll img{display:block;max-width:none;width:max(100%,760px);height:auto}.capture-text-import{margin-top:16px;background:#f5f8f7;border-radius:14px;padding:14px}.capture-text-import summary,.capture-more summary{font-weight:600;font-size:13px;cursor:pointer;min-height:32px}.capture-text-import label{display:block;font-size:12px;font-weight:600;margin-bottom:7px}.capture-text-import .btn{margin-top:10px}.capture-more{margin-top:8px}.capture-preview{background:#edf5f2;border:1px solid #d6e8df;border-radius:18px;padding:18px;margin:20px 0 16px}.capture-preview h3{margin:0 0 12px;font-size:14px;color:#245747}.capture-preview-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.capture-preview-values span{font-size:11px;color:#536d64;display:block;margin-bottom:5px}.capture-preview-values strong{font-size:20px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}.capture-preview-values small{font-size:11px;font-weight:500;letter-spacing:0}.capture-preview .fineprint{margin-bottom:0}.capture-form>.notice{margin-top:16px}.capture-form .notice ul{margin:0;padding-left:18px;font-size:12px;line-height:1.6}.capture-text-results{display:grid;gap:9px;margin:12px 0}.capture-text-row{border:1px solid #e0e8e4;border-radius:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#fbfcfb}.capture-text-row>div:first-child{min-width:0}.capture-text-row strong{display:block;font-size:14px;overflow-wrap:anywhere}.capture-text-row small{display:block;font-size:12px;color:#667772;margin-top:3px}.capture-source{display:inline-block;font-size:10px;font-weight:650;color:#3e7660;margin-top:5px}.capture-source.needs-review,.capture-text-row .needs-review{color:#94641b}.capture-row-actions{display:flex;align-items:center;gap:2px;flex-shrink:0}.capture-row-actions .btn{min-height:44px}.capture-text-empty{padding:24px 12px;text-align:center;color:#697b75}.capture-text-empty>span{display:inline-flex;padding:13px;background:#f0f5f2;border-radius:15px;color:#50836d}.capture-text-empty h3{font-size:16px;color:#314e41;margin:12px 0 8px}.capture-text-empty p{font-size:13px;line-height:1.6;max-width:380px;margin:0 auto}
 @media(max-width:680px){.capture-label-layout{grid-template-columns:1fr;gap:18px}.capture-label-photo{padding-bottom:18px;border-bottom:1px solid #e2ebe6}.capture-camera-actions .btn{flex:1;font-size:12px;padding:10px 12px}.capture-camera-actions svg{width:19px;height:19px;flex-shrink:0}.capture-photo-empty{min-height:90px;padding:16px}.capture-zoom>summary>img{height:120px}.capture-label-fields .form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.capture-label-fields .field label{font-size:11px;line-height:1.5}.capture-preview{padding:15px}.capture-preview-values{gap:7px}.capture-preview-values strong{font-size:18px}.capture-preview-values span{font-size:10px}.capture-text-row{padding:12px}.capture-row-actions .btn.small{font-size:11px;padding:9px}.capture-row-actions .btn.icon{width:36px}.capture-text-row strong{font-size:13px}}
@@ -1112,6 +1126,50 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
       analysisId: text(data.analysisId, 'Analysekennung', 160, false, uuid()),
       analysisProvider: text(data.analysisProvider, 'Analysedienst', 300, false, 'ChatGPT – manuell übernommen')};
   }
+  // Only short data fields are allowed in a link. No profile, actions, photos or URLs.
+  // #fit1=date[THH:MM]~F/M/A/S/G~id~title~item[~item…]~rounded total
+  function parseMealLink(hash) {
+    const invalid = () => fail('Der FiTTool-Link ist ungültig oder unvollständig. Bitte den ganzen Link aus dem Chat kopieren.');
+    if (typeof hash !== 'string' || hash.length > 12000 || !hash.startsWith('#fit1=')) invalid();
+    const fields = hash.slice(6).split('~');
+    if (fields.length < 6 || fields.length > 35) invalid();
+    const [when, code, analysisId, title, ...rows] = fields;
+    const category = CATEGORIES['FMASG'.indexOf(code)];
+    if (code.length !== 1 || !category || !/^[a-zA-Z0-9_-]{6,100}$/.test(analysisId)) invalid();
+    const stamp = when.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?$/);
+    if (!stamp || !validDate(stamp[1])) invalid();
+    const total = rows.pop();
+    if (!/^\d{1,6}$/.test(total)) invalid();
+    function decode(s) {
+      let value;
+      try { value = decodeURIComponent(s.replace(/\+/g,' ')); } catch (_) { invalid(); }
+      if (/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(value)) invalid();
+      return value.trim();
+    }
+    function amount(s) {
+      if (!/^\d{1,6}(?:\.\d{1,6})?$/.test(s)) invalid();
+      return Number(s);
+    }
+    const items = rows.map(row => {
+      const [label, portion, ...values] = row.split(',');
+      const parts = /^(\d+(?:\.\d+)?)(g|ml|p)$/.exec(portion || '');
+      if (!parts || !values.length || values.length > NUTRIENTS.length + 2) invalid();
+      const quantity = amount(parts[1]), unit = parts[2] === 'p' ? 'portion' : parts[2];
+      if (!quantity || quantity > 10000) invalid();
+      const nutrients = Object.fromEntries(NUTRIENTS.map((key,i) => [key,
+        i > 0 && (values[i] === undefined || values[i] === '-') ? null : amount(values[i])]));
+      const sourceName = decode(values[NUTRIENTS.length] || '') || 'Schätzung aus dem Chat';
+      const note = decode(values[NUTRIENTS.length+1] || '');
+      return {name:decode(label), estimated:true, nutrients,
+        consumedQuantity:{unit,quantity}, nutritionBasis:{unit,quantity,nutrients,preparation:'Verzehrfertig'},
+        source:{name:sourceName,basis:'Geschätzte Werte für die angegebene Portion'},
+        assumptions:note ? [note] : []};
+    });
+    const analysis = parseAnalysis(JSON.stringify({schema:ANALYSIS_SCHEMA, title:decode(title), analysisId,
+      analysisProvider:'Chat · Übernahmelink', items, assumptions:items.flatMap(item=>item.assumptions)}));
+    if (Math.round(itemsTotals(analysis.items).kcal) !== Number(total)) invalid();
+    return {date:stamp[1], time:stamp[2] ? time(stamp[2]) : '', category, analysis};
+  }
   function rawItemsTotals(items, factor) {
     const out = {known: {}, completeness: {}};
     for (const nutrient of NUTRIENTS) {
@@ -1256,7 +1314,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
       return {date: day, kg: measured, measurements: values, trend: measured !== null && daily.length >= 2 ? round(daily.reduce((s, kg) => s + kg, 0) / daily.length) : null, trendCount: measured === null ? 0 : daily.length, trendStart: start7, trendEnd: day};
     });
   }
-  return Object.freeze({TRACKING_START, GOAL_START, DEFAULT_KCAL_GOAL, emptyTestData, recommendedWorkspace, workspaceState, mergeWorkspace, testDataSummary, legacyTestSummary, clearTestData, moveLegacyToTest, SCHEMA, ANALYSIS_SCHEMA, NUTRIENTS, CATEGORIES, SOURCES, MAX_PHOTO_LENGTH, uuid, localDate, localTime, validDate, shiftDate, dateRange, emptyState, validateState, nutritionItem, rescaleItem, createEntry, validateEntry, parseAnalysis, itemsTotals, entryTotals, daySummary, periodSummary, weekStart, weekSummary, goalForDate, setGoal, updateProfile, upsertEntry, deleteEntry, setDayComplete, reuseEntry, saveTemplate, templateEntry, deleteTemplate, addWeight, deleteWeight, weightSeries, clone});
+  return Object.freeze({TRACKING_START, GOAL_START, DEFAULT_KCAL_GOAL, emptyTestData, recommendedWorkspace, workspaceState, mergeWorkspace, testDataSummary, legacyTestSummary, clearTestData, moveLegacyToTest, SCHEMA, ANALYSIS_SCHEMA, NUTRIENTS, CATEGORIES, SOURCES, MAX_PHOTO_LENGTH, uuid, localDate, localTime, validDate, shiftDate, dateRange, emptyState, validateState, nutritionItem, rescaleItem, createEntry, validateEntry, parseAnalysis, parseMealLink, itemsTotals, entryTotals, daySummary, periodSummary, weekStart, weekSummary, goalForDate, setGoal, updateProfile, upsertEntry, deleteEntry, setDayComplete, reuseEntry, saveTemplate, templateEntry, deleteTemplate, addWeight, deleteWeight, weightSeries, clone});
 });
 
 
@@ -2298,7 +2356,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   const icon = (name) => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]||icons.meal}"/></svg>`;
   const btn = (label, action, cls='secondary', attrs='', ic='') => `<button type="button" class="btn ${cls}" data-action="${action}" ${attrs}>${ic?icon(ic):''}${label}</button>`;
   const field = (label, name, value='', type='text', extra='') => `<div class="field"><label for="${name}">${label}</label><input id="${name}" name="${name}" type="${type}" class="text-input" value="${esc(value)}" ${extra}></div>`;
-  const sourceNames = {'barcode':'Barcode · Produkt','manual':'Manuell erfasst','catalog':'Nährwertkatalog','chat-photo':'Foto · im Chat ausgewertet','template':'Wiederverwendete Mahlzeit','example':'Beispieldaten','label':'Nährwerttabelle','text':'Schriftlich erfasst'};
+  const sourceNames = {'barcode':'Barcode · Produkt','manual':'Manuell erfasst','catalog':'Nährwertkatalog','chat-photo':'Aus dem Chat','template':'Wiederverwendete Mahlzeit','example':'Beispieldaten','label':'Nährwerttabelle','text':'Schriftlich erfasst'};
   const nutrientNames = {kcal:'Kalorien',protein:'Eiweiß',fat:'Fett',carbs:'Kohlenhydrate',fiber:'Ballaststoffe',sugar:'Zucker',saturatedFat:'Gesättigte Fettsäuren',salt:'Salz'};
   const nutrition = ['protein','fat','carbs'];
   let mode = hasVault() ? 'locked' : 'example', S = null, page='today', selectedDate=C.localDate(), range=7, modal=null, draft=null, dirty=false, busy=false, modalError='', restoreState=null, photoTemp=null, lastFocus=null;
@@ -2346,7 +2404,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     }catch(err){modalError=errorMessage(err);toast(modalError,true);if(modal)renderModal();return false;}
     finally{announceBusy(false);}
   }
-  function openModal(kind,data={}){lastFocus=document.activeElement;modal={kind,data};modalError='';renderModal();document.body.style.overflow='hidden';setTimeout(()=>{const first=$('#modal-root [autofocus]')||$('#modal-root input:not([type=file])')||$('#modal-root button');first?.focus();},30);}
+  function openModal(kind,data={}){lastFocus=document.activeElement;modal={kind,data};modalError='';renderModal();document.body.style.overflow='hidden';setTimeout(()=>{const first=$('#modal-root [data-chat-summary]')||$('#modal-root [autofocus]')||$('#modal-root input:not([type=file])')||$('#modal-root button');first?.focus();},30);}
   function closeModal(force=false){
     if(busy)return;
     if(captureClose(force))return;
@@ -2357,8 +2415,8 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(modal?.kind==='editor'&&dirty&&!force){readDraft();openModal('discard',{restore:{kind:'editor',data:{}}});return;}
     captureReset();barcodeReset();modal=null;modalError='';restoreState=null;photoTemp=null;photoResultText='';draft=null;dirty=false;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;lastFocus?.focus?.();
   }
-  function switchExample(){sessionVersion++;vault.lock();draft=null;fullState=null;mode='example';S=exampleState();selectedDate=C.localDate();page='today';lastSaved='';closeModal(true);render();}
-  function lockNow(){captureReset();barcodeReset();sessionVersion++;vault.lock();fullState=null;S=null;mode='locked';draft=null;photoTemp=null;restoreState=null;itemSeed=null;photoContext='';photoPhase='empty';photoResultText='';modalError='';lastFocus=null;dirty=false;modal=null;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;render();}
+  function switchExample(){pendingChat=null;sessionVersion++;vault.lock();draft=null;fullState=null;mode='example';S=exampleState();selectedDate=C.localDate();page='today';lastSaved='';closeModal(true);render();}
+  function lockNow(){pendingChat=null;captureReset();barcodeReset();sessionVersion++;vault.lock();fullState=null;S=null;mode='locked';draft=null;photoTemp=null;restoreState=null;itemSeed=null;photoContext='';photoPhase='empty';photoResultText='';modalError='';lastFocus=null;dirty=false;modal=null;$('#modal-root').innerHTML='';document.body.style.overflow='';$('#app').inert=false;render();}
   function armAutoLock(){clearTimeout(autoLockTimer);if(mode==='personal'){const minutes=S.preferences.autoLockMinutes;autoLockTimer=setTimeout(()=>{lockNow();toast(`Das Tagebuch wurde nach ${minutes} Minuten Pause gesperrt. Ungespeicherte Eingaben wurden verworfen.`);},minutes*60*1000);}}
   const displayTotal=(t,k,dec=k==='kcal'?0:1)=>t[k]===null?(t.completeness[k].knownCount?`≥ ${fmt(t.known[k],dec)}`:'—'):fmt(t[k],dec);
   const emptyCard=(title,text,action,label)=>`<div class="empty-state"><span class="icon-tile">${icon('meal')}</span><h3>${title}</h3><p>${text}</p>${action?btn(label,action,'secondary'):''}</div>`;
@@ -2416,7 +2474,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(mode==='locked'){renderAuth();return;}
     const title=page==='today'?'Dein Tag im Blick':page==='week'?'Deine Woche im Blick':page==='history'?'Deine Entwicklung':'Dein FiTTool';
     const nav=`${[['today','home','Heute'],['week','calendar','Woche'],['history','chart','Verlauf'],['profile','user','Profil']].map(([p,i,l])=>`<button class="nav-btn ${page===p?'active':''}" data-action="nav" data-page="${p}" ${page===p?'aria-current="page"':''}>${icon(i)}<span>${l}</span></button>`).join('')}`;
-    $('#app').innerHTML=`<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-symbol">${icon('leaf')}</div><div class="brand-name">FiTTool<small>DEIN TAG. DEIN RHYTHMUS.</small></div></div><nav class="nav-links" aria-label="Hauptnavigation">${nav}</nav><div class="side-foot"><div class="coming-soon-icon">${icon('shield')}<strong>Für dich gemacht.</strong></div><p class="mini">Dein Ernährungstagebuch.<br>Auf deinem Gerät.</p><span class="badge muted">Version 0.8 · Dezember 2026</span></div></aside><div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">DEIN PERSÖNLICHER ÜBERBLICK</span><strong>FiTTool</strong></div><div class="topbar-actions"><span class="secure-label">${icon('lock')}${mode==='personal'?'Lokal verschlüsselt':'Beispielansicht'}</span>${mode==='personal'?btn('Sperren','lock','ghost small','','lock'):btn(hasVault()?'Tagebuch öffnen':'Eigenes Tagebuch starten','personal','primary small','','lock')}</div></header><main id="page" class="page-content"><div class="demo-banner" ${mode!=='example'?'hidden':''}><div><strong>Du probierst gerade Beispieldaten aus.</strong><span> Alle Werte sind fiktiv und von deinem persönlichen Tagebuch getrennt.</span></div>${btn('Mit eigenen Daten starten','personal','ghost small')}</div>${workspaceBanner()}<div class="page-header"><div><h1>${title}</h1><p class="page-subtitle">${page==='today'?dateLabel(selectedDate,true):page==='week'?'Sieben Tage. Ein klarer Überblick.':page==='history'?'Muster erkennen. Deinen Fortschritt verstehen.':'Deine Angaben, deine Vorlagen und deine Sicherung.'}</p></div>${page==='today'?dateControls():''}</div>${page==='today'?todayPage():page==='week'?weekPage():page==='history'?historyPage():profilePage()}${deviceHelp()}<footer class="footer-note">FiTTool · ${mode==='personal'?'Deine Daten werden in diesem Browser verschlüsselt gespeichert.':'Beispieldemo ohne persönliche Angaben.'} Keine automatische Übertragung.</footer></main></div></div>`;
+    $('#app').innerHTML=`<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="brand-symbol">${icon('leaf')}</div><div class="brand-name">FiTTool<small>DEIN TAG. DEIN RHYTHMUS.</small></div></div><nav class="nav-links" aria-label="Hauptnavigation">${nav}</nav><div class="side-foot"><div class="coming-soon-icon">${icon('shield')}<strong>Für dich gemacht.</strong></div><p class="mini">Dein Ernährungstagebuch.<br>Auf deinem Gerät.</p><span class="badge muted">Version 0.9 · Jänner 2027</span></div></aside><div class="workspace"><header class="topbar"><div class="topbar-title"><span class="eyebrow">DEIN PERSÖNLICHER ÜBERBLICK</span><strong>FiTTool</strong></div><div class="topbar-actions"><span class="secure-label">${icon('lock')}${mode==='personal'?'Lokal verschlüsselt':'Beispielansicht'}</span>${mode==='personal'?btn('Sperren','lock','ghost small','','lock'):btn(hasVault()?'Tagebuch öffnen':'Eigenes Tagebuch starten','personal','primary small','','lock')}</div></header><main id="page" class="page-content"><div id="chat-status" aria-live="polite">${chatNotice()}</div><div class="demo-banner" ${mode!=='example'?'hidden':''}><div><strong>Du probierst gerade Beispieldaten aus.</strong><span> Alle Werte sind fiktiv und von deinem persönlichen Tagebuch getrennt.</span></div>${btn('Mit eigenen Daten starten','personal','ghost small')}</div>${workspaceBanner()}<div class="page-header"><div><h1>${title}</h1><p class="page-subtitle">${page==='today'?dateLabel(selectedDate,true):page==='week'?'Sieben Tage. Ein klarer Überblick.':page==='history'?'Muster erkennen. Deinen Fortschritt verstehen.':'Deine Angaben, deine Vorlagen und deine Sicherung.'}</p></div>${page==='today'?dateControls():''}</div>${page==='today'?todayPage():page==='week'?weekPage():page==='history'?historyPage():profilePage()}${deviceHelp()}<footer class="footer-note">FiTTool · ${mode==='personal'?'Deine Daten werden in diesem Browser verschlüsselt gespeichert.':'Beispieldemo ohne persönliche Angaben.'} Keine automatische Übertragung.</footer></main></div></div>`;
     armAutoLock();
   }
   function earliestDate(){return mode==='personal'&&workspace==='tracking'?fullState.trackingStartDate:'1900-01-01';}
@@ -2455,7 +2513,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     const headline=goal?(known?(over?`${fmt(rest)} kcal über deinem Tagesziel`:`Noch ${fmt(rest)} kcal bis zu deinem Tagesziel`):has?'Kalorien fehlen noch bei einzelnen Bestandteilen.':'Dein Tag beginnt mit dem ersten Eintrag.'):'Für dieses Datum ist kein Tagesziel hinterlegt.';
     const visible=mealFilter==='Alle'?entries:entries.filter(e=>e.category===mealFilter);
     const openCount=entries.filter(e=>C.entryTotals(e).kcal===null).length;
-    return `${weekStrip()}<div class="page-grid dashboard-grid"><div class="main-column">${S.profile.focus==='weight'?weightCard():''}<section class="card daily-energy ${over?'energy-over':''}" aria-labelledby="energy-title"><div class="card-header"><div><span class="eyebrow">${selectedDate===C.localDate()?'DEIN TAG':'DEIN TAGEBUCH'}</span><h2 id="energy-title">Gut im Blick.</h2></div><span class="badge ${confirmed?'green':'muted'}">${status}</span></div><div class="energy-overview"><div class="energy-numbers"><span class="energy-caption">Bisher erfasst</span><div class="daily-total">${kcal}<small> kcal</small></div><div class="goal-pill">${icon('target')} Tagesziel <strong>${goal?fmt(goal)+' kcal':'nicht hinterlegt'}</strong></div></div>${ring}</div><div class="energy-message ${over?'above-goal':''}">${headline}</div><div class="energy-footnote"><span>${entries.length} ${entries.length===1?'Mahlzeit':'Mahlzeiten'}</span><span>${openCount?`${openCount} noch ohne vollständige Kalorien`:confirmed?'Alle Mahlzeiten bestätigt':'Deine Angaben für diesen Tag'}</span></div></section><div class="macro-grid">${['protein','carbs','fat'].map(k=>{const g=S.profile[k+'Goal'];return `<section class="macro-card ${k}" aria-label="${nutrientNames[k]}"><span class="macro-label"><i></i>${nutrientNames[k]}</span><div class="macro-value">${has?displayTotal(t,k):'—'} <small>g</small></div>${g?`<div class="macro-track"><span style="width:${t[k]!==null?Math.min(t[k]/g*100,100):0}%"></span></div>`:''}<div class="macro-note">${has&&t[k]===null?'teilweise bekannt':g?'Ziel '+fmt(g)+' g':'erfasst'}</div></section>`;}).join('')}</div><section class="capture-section"><div class="section-header"><h2>Was hast du gegessen?</h2>${btn('Wie zuletzt','repeat','ghost small','','repeat')}</div>${captureActions(mealFilter==='Alle'?'':mealFilter)}</section><section class="diary-section"><div class="section-header"><div><span class="eyebrow">DEIN TAGESVERLAUF</span><h2>Mahlzeit für Mahlzeit</h2></div></div><div class="diary-toolbar"><div class="segmented" aria-label="Ansicht"><button type="button" data-action="diary-view" data-view="timeline" class="${diaryView==='timeline'?'active':''}" aria-pressed="${diaryView==='timeline'}">${icon('clock')}Timeline</button><button type="button" data-action="diary-view" data-view="meals" class="${diaryView==='meals'?'active':''}" aria-pressed="${diaryView==='meals'}">${icon('meal')}Mahlzeiten</button></div></div><div class="meal-filters" aria-label="Nach Mahlzeit filtern">${['Alle',...C.CATEGORIES].map(c=>`<button type="button" data-action="meal-filter" data-category="${c}" class="filter-chip ${mealFilter===c?'active':''}" aria-pressed="${mealFilter===c}">${c}</button>`).join('')}</div>${diaryView==='timeline'?`<div class="timeline">${visible.length?visible.map(mealCard).join(''):`<div class="card diary-empty">${icon('meal')}<h3>${has?'Hier ist noch Platz.':'Dein erster Eintrag wartet.'}</h3><p>${has?'Für diese Mahlzeit ist noch nichts erfasst.':'Foto, Nährwerttabelle oder Text: Wähle oben den Weg, der gerade passt.'}</p>${btn('Eintrag hinzufügen','entry-text','secondary small',mealFilter==='Alle'?'':`data-category="${mealFilter}"`,'plus')}</div>`}</div>`:groupedMeals(entries)}</section><section class="card status-strip"><div class="complete-control"><label><input type="checkbox" data-change="day-complete" ${confirmed?'checked':''} ${!has||!known||selectedDate>C.localDate()?'disabled':''}><span>Tag vollständig erfasst</span></label>${confirmed?'<span class="badge green">Bestätigt</span>':''}</div><p class="status-explanation">${selectedDate>C.localDate()?'Ein zukünftiger Tag kann noch nicht abgeschlossen werden.':!known&&has?'Bitte zuerst die offenen Kalorienangaben ergänzen.':confirmed?'Spätere Änderungen setzen diese Bestätigung zurück.':'Bestätige, sobald du alle Mahlzeiten eingetragen hast. Du kannst danach weiter bearbeiten.'}</p></section><details class="card storage-details"><summary>Weitere Nährwerte & Aussagekraft</summary><div class="detail-grid margintop">${['fiber','sugar','saturatedFat','salt'].map(k=>`<div class="stat-row"><span>${nutrientNames[k]}</span><strong>${has?displayTotal(t,k,k==='salt'?2:1):'—'} g</strong><small>${!has?'Keine Einträge':t[k]===null?'Angaben unvollständig':'Alle Bestandteile enthalten diesen Wert'}</small></div>`).join('')}</div><p class="fineprint">„≥“ zeigt bekannte Anteile. „—“ bedeutet unbekannt. Ein Zielvergleich ist keine Berechnung deines Energieverbrauchs. Sportkalorien werden nicht zum Tagesziel addiert.</p></details></div><aside class="side-column">${miniWeekCard()}${S.profile.focus!=='weight'?weightCard():''}<section class="card quick-routine"><span class="routine-icon">${icon('repeat')}</span><h2 class="card-title">Deine guten Routinen</h2><p class="small-text">Eine bekannte Mahlzeit übernehmen und nur die Menge anpassen.</p>${btn('Vorlagen & letzte Mahlzeiten','repeat','secondary small')}</section></aside></div>`;
+    return `${weekStrip()}<div class="page-grid dashboard-grid"><div class="main-column">${S.profile.focus==='weight'?weightCard():''}<section class="card daily-energy ${over?'energy-over':''}" aria-labelledby="energy-title"><div class="card-header"><div><span class="eyebrow">${selectedDate===C.localDate()?'DEIN TAG':'DEIN TAGEBUCH'}</span><h2 id="energy-title">Gut im Blick.</h2></div><span class="badge ${confirmed?'green':'muted'}">${status}</span></div><div class="energy-overview"><div class="energy-numbers"><span class="energy-caption">Bisher erfasst</span><div class="daily-total">${kcal}<small> kcal</small></div><div class="goal-pill">${icon('target')} Tagesziel <strong>${goal?fmt(goal)+' kcal':'nicht hinterlegt'}</strong></div></div>${ring}</div><div class="energy-message ${over?'above-goal':''}">${headline}</div><div class="energy-footnote"><span>${entries.length} ${entries.length===1?'Mahlzeit':'Mahlzeiten'}</span><span>${openCount?`${openCount} noch ohne vollständige Kalorien`:confirmed?'Alle Mahlzeiten bestätigt':'Deine Angaben für diesen Tag'}</span></div></section><div class="macro-grid">${['protein','carbs','fat'].map(k=>{const g=S.profile[k+'Goal'];return `<section class="macro-card ${k}" aria-label="${nutrientNames[k]}"><span class="macro-label"><i></i>${nutrientNames[k]}</span><div class="macro-value">${has?displayTotal(t,k):'—'} <small>g</small></div>${g?`<div class="macro-track"><span style="width:${t[k]!==null?Math.min(t[k]/g*100,100):0}%"></span></div>`:''}<div class="macro-note">${has&&t[k]===null?'teilweise bekannt':g?'Ziel '+fmt(g)+' g':'erfasst'}</div></section>`;}).join('')}</div><section class="capture-section"><div class="section-header"><h2>Was hast du gegessen?</h2>${btn('Wie zuletzt','repeat','ghost small','','repeat')}</div>${captureActions(mealFilter==='Alle'?'':mealFilter)}${mode==='personal'&&workspace==='tracking'?btn('Chat-Link einfügen','chat-paste','secondary chat-paste','','copy'):''}</section><section class="diary-section"><div class="section-header"><div><span class="eyebrow">DEIN TAGESVERLAUF</span><h2>Mahlzeit für Mahlzeit</h2></div></div><div class="diary-toolbar"><div class="segmented" aria-label="Ansicht"><button type="button" data-action="diary-view" data-view="timeline" class="${diaryView==='timeline'?'active':''}" aria-pressed="${diaryView==='timeline'}">${icon('clock')}Timeline</button><button type="button" data-action="diary-view" data-view="meals" class="${diaryView==='meals'?'active':''}" aria-pressed="${diaryView==='meals'}">${icon('meal')}Mahlzeiten</button></div></div><div class="meal-filters" aria-label="Nach Mahlzeit filtern">${['Alle',...C.CATEGORIES].map(c=>`<button type="button" data-action="meal-filter" data-category="${c}" class="filter-chip ${mealFilter===c?'active':''}" aria-pressed="${mealFilter===c}">${c}</button>`).join('')}</div>${diaryView==='timeline'?`<div class="timeline">${visible.length?visible.map(mealCard).join(''):`<div class="card diary-empty">${icon('meal')}<h3>${has?'Hier ist noch Platz.':'Dein erster Eintrag wartet.'}</h3><p>${has?'Für diese Mahlzeit ist noch nichts erfasst.':'Foto, Nährwerttabelle oder Text: Wähle oben den Weg, der gerade passt.'}</p>${btn('Eintrag hinzufügen','entry-text','secondary small',mealFilter==='Alle'?'':`data-category="${mealFilter}"`,'plus')}</div>`}</div>`:groupedMeals(entries)}</section><section class="card status-strip"><div class="complete-control"><label><input type="checkbox" data-change="day-complete" ${confirmed?'checked':''} ${!has||!known||selectedDate>C.localDate()?'disabled':''}><span>Tag vollständig erfasst</span></label>${confirmed?'<span class="badge green">Bestätigt</span>':''}</div><p class="status-explanation">${selectedDate>C.localDate()?'Ein zukünftiger Tag kann noch nicht abgeschlossen werden.':!known&&has?'Bitte zuerst die offenen Kalorienangaben ergänzen.':confirmed?'Spätere Änderungen setzen diese Bestätigung zurück.':'Bestätige, sobald du alle Mahlzeiten eingetragen hast. Du kannst danach weiter bearbeiten.'}</p></section><details class="card storage-details"><summary>Weitere Nährwerte & Aussagekraft</summary><div class="detail-grid margintop">${['fiber','sugar','saturatedFat','salt'].map(k=>`<div class="stat-row"><span>${nutrientNames[k]}</span><strong>${has?displayTotal(t,k,k==='salt'?2:1):'—'} g</strong><small>${!has?'Keine Einträge':t[k]===null?'Angaben unvollständig':'Alle Bestandteile enthalten diesen Wert'}</small></div>`).join('')}</div><p class="fineprint">„≥“ zeigt bekannte Anteile. „—“ bedeutet unbekannt. Ein Zielvergleich ist keine Berechnung deines Energieverbrauchs. Sportkalorien werden nicht zum Tagesziel addiert.</p></details></div><aside class="side-column">${miniWeekCard()}${S.profile.focus!=='weight'?weightCard():''}<section class="card quick-routine"><span class="routine-icon">${icon('repeat')}</span><h2 class="card-title">Deine guten Routinen</h2><p class="small-text">Eine bekannte Mahlzeit übernehmen und nur die Menge anpassen.</p>${btn('Vorlagen & letzte Mahlzeiten','repeat','secondary small')}</section></aside></div>`;
   }
   function mealCard(e){
     const t=C.entryTotals(e),style=mealStyles[e.category],units=e.items.map(it=>entryUnit(it,e.portionFactor)).filter(Boolean);
@@ -2535,7 +2593,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     return `<div class="profile-grid"><section class="card"><div class="profile-summary"><span class="profile-avatar">${icon('user')}</span><div><h2 class="card-title">${mode==='example'?'Dein Beispielprofil':p.name?esc(p.name):'Dein persönliches Profil'}</h2><p class="tagline">Alle Angaben sind freiwillig. Das Tagebuch funktioniert auch ohne sie.</p></div></div><form data-form="profile" class="margintop"><div class="form-grid two">${field('Dein Name (optional)','profile-name',p.name,'text','maxlength="100" autocomplete="given-name"')}${field('Körpergröße (cm)','profile-height',p.heightCm,'number','min="50" max="260" step="0.1" inputmode="decimal"')}${field('Geburtsjahr (optional)','profile-year',p.birthYear,'number','min="1900" max="'+new Date().getFullYear()+'" inputmode="numeric"')}${field('Zielgewicht (kg)','profile-weight-goal',p.weightGoalKg,'number','min="20" max="500" step="0.1" inputmode="decimal"')}<div class="field span-all"><label>Letztes Gewicht</label><div class="button-row"><strong>${latest?fmt(latest.kg,1)+' kg · '+dateLabel(latest.date):'Noch kein Gewicht eingetragen'}</strong>${btn('Gewicht erfassen','weight','ghost small','','plus')}</div></div></div><div class="divider"></div><h3 class="subheading">Deine Ziele</h3><p class="hint">Du legst diese Werte selbst fest. Es wird kein Energiebedarf berechnet und kein Verbrauch automatisch dazugerechnet.</p><div class="form-grid two">${field('Kalorienziel pro Tag (kcal)','profile-kcal',p.kcalGoal,'number','min="1" max="15000" step="1" inputmode="numeric"')}${field('Kalorienziel gültig ab','profile-goal-from',C.localDate(),'date','required min="1900-01-01" max="2200-12-31"')}<div class="field"><label for="profile-focus">Dein Fokus auf der Startseite</label><select class="select" id="profile-focus"><option value="nutrition" ${p.focus!=='weight'?'selected':''}>Ernährung</option><option value="weight" ${p.focus==='weight'?'selected':''}>Gewicht zuerst anzeigen</option></select></div></div><details><summary>Optionale Nährstoffziele</summary><div class="form-grid three margintop">${nutrition.map(k=>field(nutrientNames[k]+' (g)','profile-'+k,p[k+'Goal'],'number','min="0" max="'+(k==='carbs'?2000:1000)+'" step="1" inputmode="numeric"')).join('')}</div></details><div class="divider"></div><h3 class="subheading">Fotos & Geräteschutz</h3><label class="checkbox-row"><input type="checkbox" id="store-photos" ${S.preferences.storePhotos?'checked':''}><span>Neue Fotos verkleinert im Tagebuch speichern und in Sicherungen einschließen. Bereits gespeicherte Fotos bleiben erhalten.</span></label><div class="field margintop"><label for="auto-lock">Automatisch sperren nach</label><select class="select" id="auto-lock">${[5,10,15,30,60].map(n=>`<option value="${n}" ${S.preferences.autoLockMinutes===n?'selected':''}>${n} Minuten ohne Bedienung</option>`).join('')}</select><small>Ungespeicherte Eingaben werden beim Sperren verworfen.</small></div><button type="submit" class="btn primary" data-save-action>${icon('check')}Einstellungen speichern</button></form></section><div class="setting-stack">${testSettingsCard()}<section class="card"><div class="card-header"><h2 class="card-title">Deine Daten bleiben bei dir</h2><span class="metric-icon">${icon('shield')}</span></div><div class="storage-info"><p>${mode==='personal'?'Dein Tagebuch wird mit deinem Passwort verschlüsselt in diesem Browser gespeichert.':'Die Beispielansicht bleibt getrennt. Für eigene Einträge legst du ein verschlüsseltes Tagebuch an.'}</p><p>Persönliche Daten werden nicht automatisch übertragen. Bei einer bewussten Barcode-Produktsuche wird nur die Nummer an Open Food Facts übermittelt; nicht deine Mahlzeiten oder Mengen. Für eine Essensfotoauswertung lädst du ein ausgewähltes Foto selbst in ChatGPT hoch.</p></div><span class="badge ${mode==='personal'?'green':'muted'}">${mode==='personal'?'Lokale Verschlüsselung aktiv':'Beispieldaten · nur in dieser Sitzung'}</span><details class="storage-details"><summary>Was bedeutet „lokal“?</summary><div class="storage-info"><p>Die verschlüsselten Daten liegen im Speicher dieses Browsers auf diesem Gerät. Sie sind an diese Datei bzw. Adresse und das Browserprofil gebunden. Ein anderer Browser oder Gerätewechsel übernimmt sie nicht automatisch.</p><p>Browserdaten löschen, Privatmodus, ein Geräteverlust oder ein geänderter Dateipfad können den Zugriff unterbrechen. Sichere deshalb regelmäßig eine verschlüsselte Datei. Ohne Passwort gibt es keine Wiederherstellung.</p><p>Solange das Tagebuch entsperrt ist, sind deine Angaben auf dem Bildschirm sichtbar. Die automatische Sperre schützt nach einer Pause. Geräteschutz und Bildschirmsperre bleiben sinnvoll.</p></div></details></section><section class="card"><div class="card-header"><h2 class="card-title">Sichern & wiederherstellen</h2>${icon('download')}</div><p class="small-text">Eine vollständige, verschlüsselte Datei mit regulärem Tagebuch und getrenntem Testbereich, einschließlich aller Fotos, Vorlagen, Korrekturen, Ziele, Quellen und Gewichte.</p><div class="button-row">${btn('Sicherung erstellen','backup','primary small',mode!=='personal'?'disabled':'','download')}${btn('Wiederherstellen','restore','secondary small',mode!=='personal'?'disabled':'','upload')}</div><p class="fineprint">${mode==='personal'?'Beim Wiederherstellen siehst du vorab den Umfang und bestätigst das Ersetzen. Bewahre Sicherungen auch außerhalb dieses Geräts auf.':'Diese Funktionen werden im persönlichen Tagebuch aktiv. Die mitgelieferten Beispiele werden nicht in deine Sicherung übernommen.'}</p><div class="divider"></div><h3 class="subheading">Dein iPhone als Haupttagebuch</h3><p class="small-text">Auf deinem iPhone erfasst du deine Mahlzeiten und führst deine Dokumentation. Am Windows-Laptop kannst du denselben Stand ansehen und bearbeiten, sobald du ihn mit einer verschlüsselten Sicherung übertragen hast.</p><details class="storage-details"><summary>So überträgst du deine Daten zwischen iPhone und Windows</summary><ol class="details-list"><li><strong>Vom iPhone zum Laptop:</strong> Speichere deine letzten Eingaben und verwende oben „Sicherung erstellen“. Speichere die verschlüsselte .fitbackup-Datei und übertrage sie auf deinen Windows-Laptop.</li><li><strong>Am Laptop öffnen:</strong> Öffne FiTTool. Lege bei der ersten Nutzung dort ein leeres persönliches Tagebuch an. Wähle anschließend „Wiederherstellen“, öffne die übertragene Datei und gib das Sicherungspasswort ein. Danach kannst du diesen Stand ansehen und bearbeiten.</li><li><strong>Änderungen zurück aufs iPhone:</strong> Hast du am Laptop etwas geändert, erstelle dort eine neue Sicherung. Übertrage sie aufs iPhone und verwende dort „Wiederherstellen“. Führe erst anschließend dein Haupttagebuch auf dem iPhone weiter.</li></ol><p class="small-text"><strong>Vor jedem Ersetzen:</strong> Erstelle auf dem Zielgerät zuerst eine Sicherung des bisherigen Standes. „Wiederherstellen“ ersetzt das ganze dortige Tagebuch.</p><p class="small-text"><strong>Immer nur auf einem Gerät ändern:</strong> Während du am Laptop arbeitest, erfasse am iPhone keine neuen Einträge. FiTTool synchronisiert die Geräte nicht automatisch und führt unterschiedliche Änderungen nicht zusammen. Wenn du am Laptop nur nachsiehst, ist keine Rückübertragung erforderlich.</p></details></section><section class="card"><div class="card-header"><h2 class="card-title">Deine Vorlagen</h2><span class="badge muted">${S.templates.length}</span></div>${S.templates.length?`<div>${S.templates.map(t=>`<div class="list-row"><div><strong>${esc(t.title)}</strong><small>${fmt(C.entryTotals(t).kcal)} kcal · ${esc(t.category)}</small></div><div class="button-row">${btn('Übernehmen','use-template','ghost small',`data-id="${t.id}"`)}${btn('<span class="sr-only">Vorlage '+esc(t.title)+' löschen</span>','delete-template','ghost icon',`data-id="${t.id}"`,'trash')}</div></div>`).join('')}</div>`:'<p class="small-text">Speichere eine Mahlzeit beim Erfassen als Vorlage. Änderungen an einzelnen Einträgen verändern diese Vorlage nicht.</p>'}</section><section class="card"><div class="coming-soon-icon">${icon('watch')}<h2 class="card-title">Withings · nach der Demo</h2></div><p class="small-text">Deine ScanWatch Nova 42 mm bleibt mit der Withings-App gekoppelt. Eine Verbindung zu FiTTool ist noch nicht eingerichtet.</p><p class="small-text">Später prüfen wir alle verfügbaren Datenarten und dein Konto. Danach wählst du ab, was du nicht übernehmen möchtest.</p><span class="badge muted">Keine Kontofreigabe angefordert</span></section><section class="card"><h2 class="card-title">Datenbasis & Grenzen</h2><p class="small-text">20 Lebensmittel aus USDA FoodData Central, SR Legacy. Fester Offlinebestand, alle Werte pro 100 g und mit Quelle am Eintrag.</p><p class="fineprint">Verfügbare Kohlenhydrate = Gesamtkohlenhydrate minus Ballaststoffe. Salzäquivalent = Natrium × 2,5. Portionsvorschläge sind keine Messungen. Marken und Zubereitung können abweichen.</p>${btn('Quellen & Fotoablauf','about','ghost small','','info')}</section></div></div>`;
   }
   function renderAuth(){
-    $('#app').innerHTML=`<main class="auth-screen"><section class="auth-card"><div class="auth-brand"><div class="brand-symbol">${icon('leaf')}</div><span class="brand-name">FiTTool</span></div><span class="badge blue">Dein persönliches Tagebuch</span><h1>Schön, dass du da bist.</h1><p class="unlock-lead">Entsperre deine lokal gespeicherten Einträge mit deinem Passwort.</p><form data-form="unlock">${field('Dein Passwort','unlock-password','','password','required autocomplete="current-password" autofocus')}<div class="dialog-error" id="auth-error" role="alert"></div><button type="submit" class="btn primary" data-save-action>${icon('lock')}Tagebuch entsperren</button></form><p class="fineprint">Das Passwort wird nicht gespeichert und kann nicht zurückgesetzt werden. Eine Sicherungsdatei benötigt ihr eigenes Sicherungspasswort.</p><div class="auth-option">${btn('Beispielansicht öffnen','example','ghost small')}</div></section></main>`;
+    $('#app').innerHTML=`<main class="auth-screen"><section class="auth-card"><div class="auth-brand"><div class="brand-symbol">${icon('leaf')}</div><span class="brand-name">FiTTool</span></div><span class="badge blue">Dein persönliches Tagebuch</span><h1>Schön, dass du da bist.</h1><p class="unlock-lead">Entsperre deine lokal gespeicherten Einträge mit deinem Passwort.</p><div id="chat-status" aria-live="polite">${chatNotice()}</div><form data-form="unlock">${field('Dein Passwort','unlock-password','','password','required autocomplete="current-password" autofocus')}<div class="dialog-error" id="auth-error" role="alert"></div><button type="submit" class="btn primary" data-save-action>${icon('lock')}Tagebuch entsperren</button></form><p class="fineprint">Das Passwort wird nicht gespeichert und kann nicht zurückgesetzt werden. Eine Sicherungsdatei benötigt ihr eigenes Sicherungspasswort.</p><div class="auth-option">${btn('Beispielansicht öffnen','example','ghost small')}</div></section></main>`;
   }
   function renderModal(){
     if(!modal){$('#modal-root').innerHTML='';return;}
@@ -2546,6 +2604,12 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
       const create=kind==='setup';title=create?'Dein Testbereich & Tagebuch':'Tagebuch entsperren';
       body=`<p class="dialog-content-note">${create?'Du startest mit einem leeren Testbereich und einem getrennten Tagebuch für dein Tracking ab 1. Jänner 2027. Dein Passwort schützt beide Bereiche. Vor dem Startdatum öffnet sich der Testbereich automatisch.':'Deine verschlüsselten Einträge sind in diesem Browser gespeichert.'}</p><form data-form="${create?'setup':'unlock'}" id="auth-modal-form">${field('Passwort (mindestens 10 Zeichen)',create?'new-password':'unlock-password','','password',`required minlength="10" autocomplete="${create?'new-password':'current-password'}"`)}${create?field('Passwort wiederholen','confirm-password','','password','required minlength="10" autocomplete="new-password"'):''}<div class="notice info"><p>Merke dir dein Passwort gut. Es gibt keine Passwort-Zurücksetzung. Eine verschlüsselte Sicherungsdatei schützt zusätzlich vor Geräteverlust.</p></div></form>`;
       footer=`<button type="submit" form="auth-modal-form" class="btn primary" data-save-action>${icon('lock')}${create?'Leeres Tagebuch anlegen':'Entsperren'}</button>`;
+    }else if(kind==='chat-input'){
+      title='Chat-Link einfügen';
+      body='<p class="dialog-content-note">Falls dein iPhone nachfragt, erlaube das Einfügen. Du kannst den Link oder das FiTTool-Ergebnis auch direkt in das Feld einsetzen.</p>'+
+        '<div class="field"><label for="chat-input">Link oder Ergebnis aus dem Chat</label><textarea id="chat-input" class="text-input" rows="4" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="300000" placeholder="Hier einfügen"></textarea></div>'+
+        '<p class="fineprint">Die Angaben werden auf diesem Gerät geprüft. Gespeichert wird erst nach deiner Bestätigung.</p>';
+      footer=btn('Zurück','close-modal','secondary')+btn('Mahlzeit prüfen','chat-confirm','primary','','check');
     }else if(kind==='choose-entry'){title=draft.category+' erfassen';body=captureActions(draft.category);footer=btn('Lebensmittel direkt auswählen','manual','ghost small',`data-category="${draft.category}"`);
     }else if(kind==='editor'){
       title=draft.history?.length||S.entries.some(e=>e.id===draft.id)?'Mahlzeit bearbeiten':'Mahlzeit prüfen & speichern';wide=true;body=editorBody();
@@ -2594,7 +2658,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     $('#modal-root').innerHTML=`<div class="dialog-overlay" data-overlay="true"><section class="dialog ${wide?'wide':''}" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><header class="dialog-header"><h2 id="dialog-title">${title}</h2>${btn('<span class="sr-only">Schließen</span>','close-modal','icon ghost dialog-close','','close')}</header><div class="dialog-body">${workspaceDialogNote()}${body}<div class="dialog-error" role="alert">${esc(modalError)}</div></div>${footer?`<footer class="dialog-footer">${footer}</footer>`:''}</section></div>`;
   }
   function editorBody(){
-    return `${duplicateNotice()}<form id="entry-form" data-form="entry">${draft.photo?`<div class="editor-photo"><img src="${draft.photo}" alt="Foto dieser Mahlzeit"><div><strong>Dein ausgewähltes Foto</strong><p class="file-size-note">Verkleinert gespeichert · Bildmetadaten entfernt</p>${draft.items.some(it=>it.nutrients.kcal===null)?btn('Foto jetzt auswerten','resume-photo','secondary small'):''}${btn('Foto entfernen','remove-photo','ghost small')}</div></div>`:''}<div class="form-grid two"><div class="field span-all"><label for="entry-title">Bezeichnung</label><input class="text-input" id="entry-title" required maxlength="200" value="${esc(draft.title)}" placeholder="Zum Beispiel mein Frühstück"></div><div class="field"><label for="entry-category">Mahlzeit</label><select class="select" id="entry-category">${C.CATEGORIES.map(c=>`<option ${draft.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="form-grid two">${field('Datum','entry-date',draft.date,'date','required min="1900-01-01" max="2200-12-31"')}${field('Essenszeit (optional)','entry-time',draft.time,'time')}</div></div><div class="section-header"><h3>Bestandteile</h3>${btn('Barcode','entry-barcode','ghost small','','barcode')}${btn('Hinzufügen','add-food','ghost small','','plus')}</div><div class="ingredient-list">${draft.items.length?draft.items.map((it,i)=>`<div class="ingredient-row"><div class="ingredient-description"><strong>${esc(it.name)}</strong><small>${entryUnit(it)?esc(entryUnit(it))+' · ':''}${it.nutrients.kcal!=null?fmt(it.nutrients.kcal)+' kcal':'Kalorien unbekannt'} · ${it.estimated?'geschätzt':'eigene Angabe'}</small><small>${esc(it.source.name||'Eigene Eingabe')}</small></div><div class="ingredient-buttons">${btn('<span class="sr-only">'+esc(it.name)+' bearbeiten</span>','edit-item','ghost icon',`data-index="${i}"`,'edit')}${btn('<span class="sr-only">'+esc(it.name)+' entfernen</span>','remove-item','ghost icon',`data-index="${i}"`,'trash')}</div></div>`).join(''):'<p class="hint">Füge Lebensmittel aus dem Katalog hinzu oder trage bekannte Nährwerte ein.</p>'}</div><div class="divider"></div><h3 class="subheading">Anteil der angegebenen Mengen</h3><p class="hint">Wenn die Mengen oben bereits deinem Verzehr entsprechen, lass 100 % eingestellt. Passe den Anteil nur für Reste oder Nachschlag an.</p><div class="portion-pills">${[[1,'Alles'],[.75,'Drei Viertel'],[.5,'Die Hälfte'],[1.5,'Mit Nachschlag']].map(([f,l])=>`<button type="button" class="btn secondary small" data-action="portion" data-factor="${f}" aria-pressed="${draft.portionFactor===f}">${l}</button>`).join('')}</div><div class="portion-input-row"><label class="small-text" for="entry-factor">Portion in %</label><input type="number" id="entry-factor" class="text-input" min="5" max="500" step="1" value="${fmtInput(draft.portionFactor*100)}" inputmode="decimal"><span class="fineprint">100 % = alle angegebenen Bestandteile</span></div><div id="editor-summary">${editorSummary()}</div><details class="editor-disclosure" ${draft.assumptions.length||draft.notes?'open':''}><summary>Notizen, Annahmen & Quellen</summary><div class="field"><label for="entry-notes">Deine Notiz (optional)</label><textarea class="text-input" id="entry-notes" maxlength="10000">${esc(draft.notes||'')}</textarea></div><div class="field"><label for="entry-assumptions">Annahmen – eine pro Zeile</label><textarea class="text-input" id="entry-assumptions" maxlength="20000">${esc(draft.assumptions.join('\n'))}</textarea></div>${draft.uncertainty?`<p class="source-warning small-text">${esc(draft.uncertainty)}</p>`:''}${draft.question?`<p class="small-text"><strong>Offene Rückfrage:</strong> ${esc(draft.question)}</p>`:''}<ul class="source-list">${draft.items.map(it=>`<li><strong>${esc(it.name)}</strong>: ${esc(it.source.name||'Eigene Eingabe')}${it.source.url?` · <a href="${esc(it.source.url)}" target="_blank" rel="noopener noreferrer">Quelle öffnen</a>`:''}<br>${esc(it.source.basis||'Werte für diese Portion')}${it.source.reference?' · '+esc(it.source.reference):''}${it.assumptions.length?'<br>'+it.assumptions.map(esc).join(' · '):''}</li>`).join('')}</ul>${draft.history?.length?`<p class="fineprint">${draft.history.length} frühere Versionen dieses Eintrags sind mit Zeitstempel in der Sicherung enthalten.</p>`:''}</details><div class="divider"></div><label class="checkbox-row"><input type="checkbox" id="save-template" ${draft._saveTemplate?'checked':''}><span>Als persönliche Vorlage speichern</span></label><div class="field margintop" id="template-name-wrap" ${draft._saveTemplate?'':'hidden'}><label for="template-name">Name der Vorlage</label><input id="template-name" class="text-input" maxlength="200" value="${esc(draft._templateName||draft.title)}"></div><p class="fineprint">${mode==='example'?'Du bearbeitest fiktive Beispieldaten. ':''}Schätzwerte bleiben als solche erkennbar. Unbekannte Nährwerte bleiben unbekannt.</p></form>`;
+    return `${chatReviewSummary()}${duplicateNotice()}<form id="entry-form" data-form="entry">${draft.photo?`<div class="editor-photo"><img src="${draft.photo}" alt="Foto dieser Mahlzeit"><div><strong>Dein ausgewähltes Foto</strong><p class="file-size-note">Verkleinert gespeichert · Bildmetadaten entfernt</p>${draft.items.some(it=>it.nutrients.kcal===null)?btn('Foto jetzt auswerten','resume-photo','secondary small'):''}${btn('Foto entfernen','remove-photo','ghost small')}</div></div>`:''}<div class="form-grid two"><div class="field span-all"><label for="entry-title">Bezeichnung</label><input class="text-input" id="entry-title" required maxlength="200" value="${esc(draft.title)}" placeholder="Zum Beispiel mein Frühstück"></div><div class="field"><label for="entry-category">Mahlzeit</label><select class="select" id="entry-category">${C.CATEGORIES.map(c=>`<option ${draft.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="form-grid two">${field('Datum','entry-date',draft.date,'date','required min="1900-01-01" max="2200-12-31"')}${field('Essenszeit (optional)','entry-time',draft.time,'time')}</div></div><div class="section-header"><h3>Bestandteile</h3>${btn('Barcode','entry-barcode','ghost small','','barcode')}${btn('Hinzufügen','add-food','ghost small','','plus')}</div><div class="ingredient-list">${draft.items.length?draft.items.map((it,i)=>`<div class="ingredient-row"><div class="ingredient-description"><strong>${esc(it.name)}</strong><small>${entryUnit(it)?esc(entryUnit(it))+' · ':''}${it.nutrients.kcal!=null?fmt(it.nutrients.kcal)+' kcal':'Kalorien unbekannt'} · ${it.estimated?'geschätzt':'eigene Angabe'}</small><small>${esc(it.source.name||'Eigene Eingabe')}</small></div><div class="ingredient-buttons">${btn('<span class="sr-only">'+esc(it.name)+' bearbeiten</span>','edit-item','ghost icon',`data-index="${i}"`,'edit')}${btn('<span class="sr-only">'+esc(it.name)+' entfernen</span>','remove-item','ghost icon',`data-index="${i}"`,'trash')}</div></div>`).join(''):'<p class="hint">Füge Lebensmittel aus dem Katalog hinzu oder trage bekannte Nährwerte ein.</p>'}</div><div class="divider"></div><h3 class="subheading">Anteil der angegebenen Mengen</h3><p class="hint">Wenn die Mengen oben bereits deinem Verzehr entsprechen, lass 100 % eingestellt. Passe den Anteil nur für Reste oder Nachschlag an.</p><div class="portion-pills">${[[1,'Alles'],[.75,'Drei Viertel'],[.5,'Die Hälfte'],[1.5,'Mit Nachschlag']].map(([f,l])=>`<button type="button" class="btn secondary small" data-action="portion" data-factor="${f}" aria-pressed="${draft.portionFactor===f}">${l}</button>`).join('')}</div><div class="portion-input-row"><label class="small-text" for="entry-factor">Portion in %</label><input type="number" id="entry-factor" class="text-input" min="5" max="500" step="1" value="${fmtInput(draft.portionFactor*100)}" inputmode="decimal"><span class="fineprint">100 % = alle angegebenen Bestandteile</span></div><div id="editor-summary">${editorSummary()}</div><details class="editor-disclosure" ${draft.assumptions.length||draft.notes?'open':''}><summary>Notizen, Annahmen & Quellen</summary><div class="field"><label for="entry-notes">Deine Notiz (optional)</label><textarea class="text-input" id="entry-notes" maxlength="10000">${esc(draft.notes||'')}</textarea></div><div class="field"><label for="entry-assumptions">Annahmen – eine pro Zeile</label><textarea class="text-input" id="entry-assumptions" maxlength="20000">${esc(draft.assumptions.join('\n'))}</textarea></div>${draft.uncertainty?`<p class="source-warning small-text">${esc(draft.uncertainty)}</p>`:''}${draft.question?`<p class="small-text"><strong>Offene Rückfrage:</strong> ${esc(draft.question)}</p>`:''}<ul class="source-list">${draft.items.map(it=>`<li><strong>${esc(it.name)}</strong>: ${esc(it.source.name||'Eigene Eingabe')}${it.source.url?` · <a href="${esc(it.source.url)}" target="_blank" rel="noopener noreferrer">Quelle öffnen</a>`:''}<br>${esc(it.source.basis||'Werte für diese Portion')}${it.source.reference?' · '+esc(it.source.reference):''}${it.assumptions.length?'<br>'+it.assumptions.map(esc).join(' · '):''}</li>`).join('')}</ul>${draft.history?.length?`<p class="fineprint">${draft.history.length} frühere Versionen dieses Eintrags sind mit Zeitstempel in der Sicherung enthalten.</p>`:''}</details><div class="divider"></div><label class="checkbox-row"><input type="checkbox" id="save-template" ${draft._saveTemplate?'checked':''}><span>Als persönliche Vorlage speichern</span></label><div class="field margintop" id="template-name-wrap" ${draft._saveTemplate?'':'hidden'}><label for="template-name">Name der Vorlage</label><input id="template-name" class="text-input" maxlength="200" value="${esc(draft._templateName||draft.title)}"></div><p class="fineprint">${mode==='example'?'Du bearbeitest fiktive Beispieldaten. ':''}Schätzwerte bleiben als solche erkennbar. Unbekannte Nährwerte bleiben unbekannt.</p></form>`;
   }
   function fmtInput(n){return n==null?'':String(Math.round(n*1000000)/1000000);}
   function editorSummary(){
@@ -2649,6 +2713,121 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
       const data=canvas.toDataURL('image/jpeg',.76);if(data.length>1500000)throw Error('Das Foto bleibt nach dem Verkleinern zu groß. Bitte ein kleineres Foto wählen.');return data;
     }finally{URL.revokeObjectURL(url);}
   }
+  // Only keep an incoming link in this tab's memory. A link never triggers a save.
+  let pendingChat = null;
+  function chatNotice() {
+    if (!pendingChat) return '';
+    const canReview = mode==='personal' && workspace==='tracking';
+    const hint = canReview ? 'Prüfe die Angaben, bevor du die Mahlzeit speicherst.'
+      : mode==='locked' ? 'Entsperre dein Tagebuch, um die Angaben zu prüfen.'
+      : mode==='personal' ? 'Wechsle ins Tracking, um die Mahlzeit zu prüfen.'
+      : hasVault() ? 'Öffne dein persönliches Tagebuch, um die Mahlzeit zu prüfen.'
+      : 'Hier ist kein Tagebuch eingerichtet. Nutzt du FiTTool auf dem Home-Bildschirm? Kopiere den Link, öffne dort dein Tagebuch und tippe auf „Chat-Link einfügen“.';
+    return '<section class="chat-notice" aria-label="Mahlzeit aus dem Chat">'+
+      '<strong>Mahlzeit aus dem Chat</strong><p>'+hint+'</p><div class="button-row">'+
+      (canReview ? btn('Mahlzeit prüfen','chat-review','primary small','','check') : '')+
+      btn('Link kopieren','chat-copy','secondary small','','copy')+
+      btn('Verwerfen','chat-dismiss','ghost small')+'</div><div id="chat-copy-help"></div>'+
+      '<small>Der Link enthält deine Essensdaten. Halte ihn privat.</small></section>';
+  }
+  function refreshChatNotice() {
+    const node=$('#chat-status');
+    if(node)node.innerHTML=chatNotice();
+  }
+  function discardChat() {
+    pendingChat=null;
+    refreshChatNotice();
+  }
+  async function copyChatLink() {
+    const current=pendingChat;
+    if(!current)return;
+    const value=new URL('./',window.location.href).href+current.hash;
+    try {
+      await navigator.clipboard.writeText(value);
+      if(pendingChat===current)toast('Link kopiert. Öffne dein Tagebuch und tippe auf „Chat-Link einfügen“.');
+    } catch (_) {
+      if(pendingChat!==current)return;
+      const help=$('#chat-copy-help');
+      if(!help)return;
+      help.innerHTML='<label for="chat-copy-value">Den markierten Link manuell kopieren</label><textarea class="text-input" id="chat-copy-value" readonly rows="2" spellcheck="false"></textarea>';
+      const area=$('#chat-copy-value');
+      area.value=value;area.focus();area.select();
+    }
+  }
+  function chatPreview(meal) {
+    if(mode!=='personal'||workspace!=='tracking')throw Error('Öffne dein persönliches Tagebuch im Bereich Tracking.');
+    if(busy||dirty||(modal&&modal.kind!=='chat-input'))throw Error('Schließe zuerst die aktuelle Eingabe ab.');
+    const {analysis,date,time,category}=meal;
+    if(date<earliestDate())throw Error('Das Datum der Mahlzeit liegt vor deinem Trackingstart.');
+    if(S.entries.some(e=>e.analysisId===analysis.analysisId)){
+      throw Error('Diese Mahlzeit ist schon in deinem Tagebuch. Es wurde nichts doppelt eingetragen.');
+    }
+    newDraft('chat-photo');
+    draft={...draft,date,time,category,title:analysis.title,items:analysis.items,
+      analysisProvider:analysis.analysisProvider,analysisId:analysis.analysisId,
+      assumptions:analysis.assumptions,notes:analysis.notes,uncertainty:analysis.uncertainty,
+      question:analysis.question,_chatReview:true};
+    dirty=true;
+    openModal('editor');
+  }
+  function tryChatPreview() {
+    if(!pendingChat||mode!=='personal'||workspace!=='tracking'||busy||dirty||modal)return;
+    const meal=pendingChat;
+    discardChat();
+    try {chatPreview(meal);} catch(err){toast(errorMessage(err),true);}
+  }
+  function receiveChatLink() {
+    const loc=window.location;
+    if(!loc?.hash?.startsWith('#fit1='))return;
+    const hash=loc.hash;
+    try {window.history.replaceState(window.history.state,'',loc.pathname+loc.search);}
+    catch(_){toast('Bitte den privaten Link nach dem Import aus der Adressleiste entfernen.',true);}
+    if(pendingChat&&pendingChat.hash!==hash){
+      toast('Ein anderer Link wartet noch. Bitte zuerst prüfen oder verwerfen und den neuen Link erneut öffnen.',true);
+      return;
+    }
+    try {
+      pendingChat={hash,...C.parseMealLink(hash)};
+      refreshChatNotice();
+      tryChatPreview();
+      if(pendingChat&&modal)toast('Die Mahlzeit wartet, bis du mit der aktuellen Eingabe fertig bist.');
+    } catch(err){toast(errorMessage(err),true);}
+  }
+  function chatFromText(text) {
+    const raw=text.trim();
+    if(raw.startsWith('{')||raw.startsWith('```')){
+      return {analysis:C.parseAnalysis(raw),date:selectedDate,time:'',category:mealFilter==='Alle'?guessCategory():mealFilter};
+    }
+    if(raw.startsWith('#fit1='))return C.parseMealLink(raw);
+    let link;
+    try {link=new URL(raw);} catch(_){}
+    const base=new URL('./',window.location.href);
+    if(!link||link.origin!==base.origin||link.username||link.password||
+       ![base.pathname,base.pathname+'index.html'].includes(link.pathname)||!link.hash.startsWith('#fit1=')){
+      throw Error('Bitte den vollständigen FiTTool-Link aus dem Chat einfügen.');
+    }
+    return C.parseMealLink(link.hash);
+  }
+  async function pasteChatLink() {
+    if(mode!=='personal'||workspace!=='tracking'||modal||dirty||busy)return;
+    if(pendingChat){tryChatPreview();return;}
+    const generation=sessionVersion;
+    openModal('chat-input');
+    const original=modal;
+    let value;
+    try {value=await navigator.clipboard.readText();} catch(_){return;}
+    if(sessionVersion!==generation||modal!==original||val('#chat-input').trim()||!value)return;
+    // Do not display unrelated clipboard contents.
+    if(!/^(?:https?:\/\/|#fit1=|\{|```)/i.test(value.trim()))return;
+    chatPreview(chatFromText(value));
+  }
+  function chatReviewSummary(){
+    if(!draft?._chatReview)return '';
+    const total=C.itemsTotals(draft.items,draft.portionFactor);
+    return '<div class="chat-summary" tabindex="-1" data-chat-summary><div><strong>Mahlzeit aus dem Chat</strong>'+
+      '<small>Prüfe die Mengen vor dem Speichern.</small></div><b id="chat-kcal">'+displayTotal(total,'kcal')+' kcal</b></div>';
+  }
+
   function importAnalysis(text){
     const result=C.parseAnalysis(text);
     if(result.analysisId&&S.entries.some(e=>e.id!==draft.id&&e.analysisId===result.analysisId))throw Error('Diese Auswertung ist bereits gespeichert. Nutze „Wie zuletzt“, wenn du dieselbe Mahlzeit erneut gegessen hast.');
@@ -3010,6 +3189,11 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(!target){if(event.target.matches('[data-overlay]'))closeModal();return;}
     const a=target.dataset.action;checkTrackingDate();if(busy&&!['lock'].includes(a))return;
     try{
+      if(a==='chat-copy')return await copyChatLink();
+      if(a==='chat-dismiss')return discardChat();
+      if(a==='chat-review')return tryChatPreview();
+      if(a==='chat-paste')return await pasteChatLink();
+      if(a==='chat-confirm'&&modal?.kind==='chat-input')return chatPreview(chatFromText(val('#chat-input')));
       if(await captureAction(a,target))return;
       if(a==='prev-week'||a==='next-week'){selectedDate=displayDate(C.shiftDate(selectedDate,a==='prev-week'?-7:7));render();}
       else if(a==='current-week'){selectedDate=displayDate(C.localDate());render();}
@@ -3024,7 +3208,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
       else if(a==='personal'){
         if(storageProblem)throw Error(storageProblem);if(!V.available())throw Error('Die sichere Verschlüsselung ist hier nicht verfügbar. Öffne FiTTool über seine HTTPS-Adresse in einem aktuellen Safari, Chrome oder Edge.');openModal(hasVault()?'unlock':'setup');
       }
-      else if(a==='workspace')setWorkspace(target.dataset.workspace);
+      else if(a==='workspace'){setWorkspace(target.dataset.workspace);tryChatPreview();}
       else if(a==='clear-tests'&&mode==='personal')openModal('clear-tests');
       else if(a==='move-legacy'&&mode==='personal')openModal('move-legacy');
       else if(a==='confirm-clear-tests'&&modal?.kind==='clear-tests'){
@@ -3114,15 +3298,16 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
           const next=kind==='setup'?await vault.create(password,C.emptyState()):await vault.unlock(password);
           if(generation!==sessionVersion)return;
           if(next.dataset!=='personal'){vault.lock();throw Error('Dieser Datenbestand ist kein persönliches Tagebuch.');}
-          fullState=next;mode='personal';workspaceDay=C.localDate();workspace=C.recommendedWorkspace(workspaceDay,next.trackingStartDate);S=C.workspaceState(fullState,workspace);sessionVersion++;selectedDate=workspaceDay;page='today';announceBusy(false);closeModal(true);render();toast(kind==='setup'?'Dein verschlüsselter Testbereich und dein Tagebuch sind bereit.':'Tagebuch entsperrt.');
+          fullState=next;mode='personal';workspaceDay=C.localDate();workspace=C.recommendedWorkspace(workspaceDay,next.trackingStartDate);S=C.workspaceState(fullState,workspace);sessionVersion++;selectedDate=workspaceDay;page='today';announceBusy(false);closeModal(true);render();toast(kind==='setup'?'Dein verschlüsselter Testbereich und dein Tagebuch sind bereit.':'Tagebuch entsperrt.');tryChatPreview();
         }finally{announceBusy(false);}
       }else if(kind==='entry'){
         readDraft();if(!draft.items.length)throw Error('Bitte mindestens einen Bestandteil hinzufügen.');
         if(!draft.title)throw Error('Bitte gib der Mahlzeit einen Namen.');
         const useTemplate=checked('#save-template'),templateName=val('#template-name').trim()||draft.title;
+        if(draft.analysisId&&S.entries.some(e=>e.id!==draft.id&&e.analysisId===draft.analysisId))throw Error('Diese Auswertung ist schon in deinem Tagebuch.');
         const entry=C.validateEntry(draft);let next=C.upsertEntry(S,entry);
         if(useTemplate)next=C.saveTemplate(next,entry,templateName);
-        if(await commit(next,useTemplate?'Mahlzeit und Vorlage gespeichert.':'Mahlzeit gespeichert.')){selectedDate=entry.date;page='today';dirty=false;closeModal(true);render();}
+        if(await commit(next,useTemplate?'Mahlzeit und Vorlage gespeichert.':'Mahlzeit gespeichert.')){if(draft?._chatReview)mealFilter='Alle';selectedDate=entry.date;page='today';dirty=false;closeModal(true);render();}
       }else if(kind==='item'){
         const grams=cleanNum(val('#item-grams')),basis=val('#item-basis');
         if(basis==='100'&&(grams===null||grams<=0))throw Error('Für Werte je 100 g bitte eine Portionsmenge in Gramm eintragen.');
@@ -3180,7 +3365,7 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
     if(captureInput(el))return;
     if(el.id==='analysis-json')photoResultText=el.value;
     if(el.id==='photo-context')photoContext=el.value;
-    if(el.closest('#entry-form')){dirty=true;if(el.id==='entry-factor'){readDraft();try{$('#editor-summary').innerHTML=editorSummary();document.querySelectorAll('[data-action=portion]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.factor)===draft.portionFactor)));}catch(_){}}}
+    if(el.closest('#entry-form')){dirty=true;if(el.id==='entry-factor'){readDraft();try{$('#editor-summary').innerHTML=editorSummary();if(draft._chatReview)$('#chat-kcal').textContent=displayTotal(C.itemsTotals(draft.items,draft.portionFactor),'kcal')+' kcal';document.querySelectorAll('[data-action=portion]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.factor)===draft.portionFactor)));}catch(_){}}}
     if(el.id==='item-grams'&&itemSeed?.catalogId){const food=FOODS.find(f=>f.id===itemSeed.catalogId),g=cleanNum(el.value);if(food&&g!==null&&g>=0){C.NUTRIENTS.forEach(k=>{const value=food.per100[k];$('#item-'+k).value=value===null?'':fmtInput(value*(val('#item-basis')==='100'?1:g/100));});}}
   });
   document.addEventListener('change',async(event)=>{
@@ -3238,13 +3423,15 @@ dialog.dialog::backdrop { background: rgba(20,33,57,.38); backdrop-filter: blur(
   document.addEventListener('pointerdown',armAutoLock,{passive:true});
   render();
   if(storageProblem)toast(storageProblem+' Die Beispielansicht funktioniert weiterhin.',true);
+  window.addEventListener('hashchange',receiveChatLink);
+  receiveChatLink();
 })();
 </script><script>
 (function(){
   'use strict';
   let offlineReady=false;
   function status(message){window.FitPWAStatus=message;document.querySelectorAll('.pwa-status').forEach(el=>{el.textContent=message;});}
-  function updateStatus(){status(offlineReady?(navigator.onLine?'Für Offline-Nutzung vorbereitet · FiTTool 0.8':'Offline · Einträge bleiben auf diesem Gerät'):'Offline-Nutzung wird vorbereitet …');}
+  function updateStatus(){status(offlineReady?(navigator.onLine?'Für Offline-Nutzung vorbereitet · FiTTool 0.9':'Offline · Einträge bleiben auf diesem Gerät'):'Offline-Nutzung wird vorbereitet …');}
   window.addEventListener('online',updateStatus);window.addEventListener('offline',updateStatus);
   if(!('serviceWorker' in navigator)||!window.isSecureContext||location.protocol==='file:'){status('Offline-Installation benötigt die HTTPS-Webadresse.');return;}
   window.addEventListener('load',async()=>{

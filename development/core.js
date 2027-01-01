@@ -454,6 +454,50 @@
       analysisId: text(data.analysisId, 'Analysekennung', 160, false, uuid()),
       analysisProvider: text(data.analysisProvider, 'Analysedienst', 300, false, 'ChatGPT – manuell übernommen')};
   }
+  // Only short data fields are allowed in a link. No profile, actions, photos or URLs.
+  // #fit1=date[THH:MM]~F/M/A/S/G~id~title~item[~item…]~rounded total
+  function parseMealLink(hash) {
+    const invalid = () => fail('Der FiTTool-Link ist ungültig oder unvollständig. Bitte den ganzen Link aus dem Chat kopieren.');
+    if (typeof hash !== 'string' || hash.length > 12000 || !hash.startsWith('#fit1=')) invalid();
+    const fields = hash.slice(6).split('~');
+    if (fields.length < 6 || fields.length > 35) invalid();
+    const [when, code, analysisId, title, ...rows] = fields;
+    const category = CATEGORIES['FMASG'.indexOf(code)];
+    if (code.length !== 1 || !category || !/^[a-zA-Z0-9_-]{6,100}$/.test(analysisId)) invalid();
+    const stamp = when.match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?$/);
+    if (!stamp || !validDate(stamp[1])) invalid();
+    const total = rows.pop();
+    if (!/^\d{1,6}$/.test(total)) invalid();
+    function decode(s) {
+      let value;
+      try { value = decodeURIComponent(s.replace(/\+/g,' ')); } catch (_) { invalid(); }
+      if (/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(value)) invalid();
+      return value.trim();
+    }
+    function amount(s) {
+      if (!/^\d{1,6}(?:\.\d{1,6})?$/.test(s)) invalid();
+      return Number(s);
+    }
+    const items = rows.map(row => {
+      const [label, portion, ...values] = row.split(',');
+      const parts = /^(\d+(?:\.\d+)?)(g|ml|p)$/.exec(portion || '');
+      if (!parts || !values.length || values.length > NUTRIENTS.length + 2) invalid();
+      const quantity = amount(parts[1]), unit = parts[2] === 'p' ? 'portion' : parts[2];
+      if (!quantity || quantity > 10000) invalid();
+      const nutrients = Object.fromEntries(NUTRIENTS.map((key,i) => [key,
+        i > 0 && (values[i] === undefined || values[i] === '-') ? null : amount(values[i])]));
+      const sourceName = decode(values[NUTRIENTS.length] || '') || 'Schätzung aus dem Chat';
+      const note = decode(values[NUTRIENTS.length+1] || '');
+      return {name:decode(label), estimated:true, nutrients,
+        consumedQuantity:{unit,quantity}, nutritionBasis:{unit,quantity,nutrients,preparation:'Verzehrfertig'},
+        source:{name:sourceName,basis:'Geschätzte Werte für die angegebene Portion'},
+        assumptions:note ? [note] : []};
+    });
+    const analysis = parseAnalysis(JSON.stringify({schema:ANALYSIS_SCHEMA, title:decode(title), analysisId,
+      analysisProvider:'Chat · Übernahmelink', items, assumptions:items.flatMap(item=>item.assumptions)}));
+    if (Math.round(itemsTotals(analysis.items).kcal) !== Number(total)) invalid();
+    return {date:stamp[1], time:stamp[2] ? time(stamp[2]) : '', category, analysis};
+  }
   function rawItemsTotals(items, factor) {
     const out = {known: {}, completeness: {}};
     for (const nutrient of NUTRIENTS) {
@@ -598,7 +642,7 @@
       return {date: day, kg: measured, measurements: values, trend: measured !== null && daily.length >= 2 ? round(daily.reduce((s, kg) => s + kg, 0) / daily.length) : null, trendCount: measured === null ? 0 : daily.length, trendStart: start7, trendEnd: day};
     });
   }
-  return Object.freeze({TRACKING_START, GOAL_START, DEFAULT_KCAL_GOAL, emptyTestData, recommendedWorkspace, workspaceState, mergeWorkspace, testDataSummary, legacyTestSummary, clearTestData, moveLegacyToTest, SCHEMA, ANALYSIS_SCHEMA, NUTRIENTS, CATEGORIES, SOURCES, MAX_PHOTO_LENGTH, uuid, localDate, localTime, validDate, shiftDate, dateRange, emptyState, validateState, nutritionItem, rescaleItem, createEntry, validateEntry, parseAnalysis, itemsTotals, entryTotals, daySummary, periodSummary, weekStart, weekSummary, goalForDate, setGoal, updateProfile, upsertEntry, deleteEntry, setDayComplete, reuseEntry, saveTemplate, templateEntry, deleteTemplate, addWeight, deleteWeight, weightSeries, clone});
+  return Object.freeze({TRACKING_START, GOAL_START, DEFAULT_KCAL_GOAL, emptyTestData, recommendedWorkspace, workspaceState, mergeWorkspace, testDataSummary, legacyTestSummary, clearTestData, moveLegacyToTest, SCHEMA, ANALYSIS_SCHEMA, NUTRIENTS, CATEGORIES, SOURCES, MAX_PHOTO_LENGTH, uuid, localDate, localTime, validDate, shiftDate, dateRange, emptyState, validateState, nutritionItem, rescaleItem, createEntry, validateEntry, parseAnalysis, parseMealLink, itemsTotals, entryTotals, daySummary, periodSummary, weekStart, weekSummary, goalForDate, setGoal, updateProfile, upsertEntry, deleteEntry, setDayComplete, reuseEntry, saveTemplate, templateEntry, deleteTemplate, addWeight, deleteWeight, weightSeries, clone});
 });
 
 

@@ -37,3 +37,6 @@ test('real app handlers keep both areas through saves, backups, deletion and rel
   assert.equal(JSON.parse(sandbox.qa.view()).entries[0].title,'REAL_RECORD');
   assert.equal(stored.size,1);assert.equal([...stored.values()][0].includes('REAL_RECORD'),false);
 });
+
+// Include the meal-link integration suite in the existing app-state CI target.
+require("./meal-link.cjs");

@@ -1,7 +1,7 @@
-/* FiTTool 0.8. Only public app files enter this cache; diary data stays in its encrypted local vault. */
+/* FiTTool 0.9. Only public app files enter this cache; diary data stays in its encrypted local vault. */
 'use strict';
 const BASE = new URL('./', self.location.href);
-const VERSION = '2026-12-27-8';
+const VERSION = '2027-01-01-9';
 const CACHE_PREFIX = 'fittool-app:' + encodeURIComponent(BASE.pathname) + ':';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const INDEX = new URL('index.html', BASE).href;
